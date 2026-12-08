@@ -31,7 +31,7 @@ BASE = "https://api.gleif.org/api/v1"
 USER_AGENT = "parent-check-agent-eval/0.1 (hackathon research; keyless, low rate)"
 CACHE_DIR = Path(os.environ.get("GLEIF_CACHE_DIR", Path(__file__).resolve().parent / "cache"))
 MIN_INTERVAL = float(os.environ.get("GLEIF_MIN_INTERVAL", "0.6"))
-MAX_PAGE_SIZE = 100
+MAX_PAGE_SIZE = 200  # the live API accepts page[size] 1 to 200 (round 1 capped it at 100)
 STATS = {"live": 0, "cached": 0}
 
 
@@ -256,13 +256,13 @@ def build_server():
     @mcp.tool(name="get_direct_children")
     def get_direct_children_tool(lei: str, page: int = 1, page_size: int = 50) -> dict:
         """One page of entities that report `lei` as their direct parent. Returns total, page and last_page;
-        request further pages yourself. page_size max 100."""
+        request further pages yourself. page_size max 200."""
         return get_direct_children(lei, page, page_size)
 
     @mcp.tool(name="get_ultimate_children")
     def get_ultimate_children_tool(lei: str, page: int = 1, page_size: int = 50) -> dict:
         """One page of entities that report `lei` as their ultimate parent. Returns total, page and
-        last_page; request further pages yourself. page_size max 100."""
+        last_page; request further pages yourself. page_size max 200."""
         return get_ultimate_children(lei, page, page_size)
 
     @mcp.tool(name="get_reporting_exception")

@@ -1,0 +1,24 @@
+{
+ "api_checked": true,
+ "dropped": [
+  {
+   "type": "big_group",
+   "by": "lei",
+   "lei": "784F5XWPLTWKTBV3E584",
+   "who": "Goldman Sachs Group",
+   "where": "api",
+   "why": "api chain 439 vs 438 (missing 0, extra 1)"
+  },
+  {
+   "type": "big_group",
+   "by": "lei",
+   "lei": "7LTWFZYICNSX8D621K86",
+   "who": "Deutsche Bank",
+   "where": "api",
+   "why": "api chain 401 vs 400 (missing 0, extra 1)"
+  }
+ ],
+ "dropped_by_where": {
+  "api": 2
+ }
+}

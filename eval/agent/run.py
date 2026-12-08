@@ -17,7 +17,9 @@ Usage
   .venv/bin/python eval/agent/run.py --models haiku --ids chain_top-lei-01,group_count-lei-01 --arms A,B
   .venv/bin/python eval/agent/run.py --models haiku                      # all questions, both arms
   .venv/bin/python eval/agent/run.py --models sonnet --subset 30         # stratified subset
+  .venv/bin/python eval/agent/run.py --models haiku --questions eval/agent/questions_big.jsonl   # round 2: large groups
   --limit N caps the number of new runs; --concurrency defaults to 3; --dry-run lists the jobs.
+Run files are masked on write (home path -> `~`, session_id and uuid values -> "x").
 """
 
 from __future__ import annotations
@@ -188,6 +190,22 @@ def run_one(job: dict, cfgs: dict[str, Path]) -> dict:
     }
 
 
+HOME = os.path.expanduser("~")
+MASK_KEYS = ("session_id", "uuid")
+
+
+def mask(x):
+    """Remove private details from a run record before it is written: the home path becomes `~`, and
+    session_id / uuid values become "x". Returns a new structure."""
+    if isinstance(x, dict):
+        return {k: ("x" if k in MASK_KEYS and isinstance(v, str) else mask(v)) for k, v in x.items()}
+    if isinstance(x, list):
+        return [mask(v) for v in x]
+    if isinstance(x, str):
+        return x.replace(HOME, "~")
+    return x
+
+
 def path_for(job: dict) -> Path:
     return RUNS / job["model"] / job["arm"] / f"{job['q']['id']}.json"
 
@@ -239,7 +257,7 @@ def main() -> None:
                 continue
             f = path_for(j)
             f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_text(json.dumps(r, ensure_ascii=False))
+            f.write_text(json.dumps(mask(r), ensure_ascii=False))
             done += 1
             ok += r["correct"]
             print(f"[{done}/{len(todo)}] {r['model']} {r['arm']} {r['qid']} {r['status']} "

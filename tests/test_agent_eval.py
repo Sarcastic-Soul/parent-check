@@ -12,6 +12,7 @@ sys.path.insert(0, str(AG))
 import gleif_api_mcp as api  # noqa: E402
 import grade  # noqa: E402
 import questions as Q  # noqa: E402
+import questions_big as QB  # noqa: E402
 import run  # noqa: E402
 
 
@@ -220,7 +221,7 @@ def test_api_missing_parent_and_children(fake_api):
     c = api.get_direct_children("L1", page=1, page_size=500)
     assert c["total"] == 2 and [x["lei"] for x in c["records"]] == ["L1", "L2"]
     assert set(c["records"][0]) == {"lei", "name", "country", "registration_status"}
-    assert "page%5Bsize%5D=100" in fake_api[-1]  # page size is capped
+    assert "page%5Bsize%5D=200" in fake_api[-1]  # page size is capped at the live API maximum
 
 
 def test_api_server_registers_seven_tools():
@@ -228,3 +229,85 @@ def test_api_server_registers_seven_tools():
     names = {t.name for t in asyncio.run(api.build_server().list_tools())}
     assert names == {"search_by_name", "get_lei_record", "get_direct_parent", "get_ultimate_parent",
                      "get_direct_children", "get_ultimate_children", "get_reporting_exception"}
+
+
+# ---------------------------------------------------------------- round 2: large groups
+
+def test_grade_big_group_types():
+    assert grade.grade("big_group", {"count": 775}, {"count": "775"})[0]
+    assert not grade.grade("big_group", {"count": 775}, {"count": 774})[0]
+    assert grade.grade("big_group_diff", {"count": 244}, {"count": 244.0})[0]
+    exp = {"count": 4, "examples": ["A", "B", "C", "D"]}
+    ok, d = grade.grade("big_group_ev", exp, {"count": 4, "examples": ["a", "B", "D"]})
+    assert ok and d["examples"]
+    # right count, but an invented member, a duplicate, too few, or the wrong shape
+    for ex in (["A", "B", "Z"], ["A", "A", "B"], ["A", "B"], ["A", "B", "C", "D"], "A,B,C", None):
+        ok, d = grade.grade("big_group_ev", exp, {"count": 4, "examples": ex})
+        assert not ok and d["count"] and not d["examples"], ex
+    ok, d = grade.grade("big_group_ev", exp, {"count": 5, "examples": ["A", "B", "C"]})
+    assert not ok and d["examples"] and not d["count"]
+
+
+def test_outcome_separates_budget_from_wrong():
+    base = {"correct": False, "detail": {"parsed": False}, "status": "budget"}
+    assert grade.outcome(base) == "ran out of budget"
+    assert grade.outcome({**base, "status": "timeout"}) == "ran out of time"
+    assert grade.outcome({**base, "status": "ok"}) == "no answer"
+    assert grade.outcome({**base, "status": "ok", "detail": {"parsed": True}}) == "wrong answer"
+    assert grade.outcome({**base, "status": "ok", "correct": True}) == "correct"
+
+
+def test_big_truth_and_rules():
+    # head h with chain a, b, c; x reports h as ultimate parent but sits under no one (not on chain)
+    ent = {k: {"name": k, "country": "XX", "regStatus": "ISSUED"} for k in "habcx"}
+    g = Q.Graph.from_maps(ent, {"a": {"h"}, "b": {"a"}, "c": {"b"}}, {"a": {"h"}, "x": {"h"}, "c": {"h"}})
+    t = QB.truth(g, "h")
+    assert t["chain"] == {"a", "b", "c"} and t["field"] == {"a", "c", "x"} and t["only_field"] == {"x"}
+    assert QB.answer_for("big_group", t) == {"count": 3}
+    assert QB.answer_for("big_group_diff", t) == {"count": 1}
+    assert QB.answer_for("big_group_ev", t) == {"count": 3, "examples": ["a", "b", "c"]}
+    counts = Q.name_counts(g)
+    assert "outside" in QB.rule_check(g, "lei", "h", counts, t)  # a chain of 3 is not a large group
+    assert QB.rule_check(g, "lei", "a", counts, QB.truth(g, "a")) == "head has a direct parent"
+
+
+def test_big_render_and_schemas():
+    ent = {"h": {"name": "Head Corp", "country": "US", "regStatus": "ISSUED"}}
+    g = Q.Graph.from_maps(ent, {}, {})
+    for typ in QB.BIG_TYPES:
+        assert set(QB.SCHEMAS) >= {typ} and set(grade.FIELDS[typ]) <= set(json.loads(
+            QB.SCHEMAS[typ].replace("<integer>", "1").replace("<20-character LEI>", "X")))
+        by_lei, by_name = QB.render(g, typ, "lei", "h"), QB.render(g, typ, "name", "h")
+        assert "LEI h" in by_lei and "Head Corp" in by_name and "LEI h" not in by_name
+    assert "3 different example LEIs" in QB.render(g, "big_group_ev", "lei", "h")
+    assert "does NOT reach it" in QB.render(g, "big_group_diff", "lei", "h")
+
+
+def test_committed_big_questions_file_if_present():
+    f = AG / "questions_big.jsonl"
+    if not f.exists():
+        pytest.skip("questions_big.jsonl not generated yet")
+    qs = [json.loads(l) for l in f.read_text().splitlines()]
+    assert len(qs) >= 8 and len({q["id"] for q in qs}) == len(qs)
+    old = {json.loads(l)["id"] for l in (AG / "questions.jsonl").read_text().splitlines()}
+    assert not old & {q["id"] for q in qs}
+    assert {q["type"] for q in qs} == set(QB.BIG_TYPES)
+    for q in qs:
+        assert set(q["answer"]) == set(grade.FIELDS[q["type"]])
+        assert QB.LOW <= q["meta"]["chain"] <= QB.HIGH
+        if q["type"] == "big_group_ev":
+            assert len(q["answer"]["examples"]) == q["answer"]["count"]
+        if q["by"] == "name":
+            assert q["meta"]["lei"] not in q["question"]
+
+
+def test_mask_removes_home_and_session_ids():
+    home = run.HOME
+    rec = {"session_id": "abc-123", "events": [{"uuid": "u-1", "cwd": f"{home}/x/y", "n": 3,
+                                                "memory": [f"{home}/.claude"]}], "stderr_tail": f"at {home}"}
+    m = run.mask(rec)
+    assert m["session_id"] == "x" and m["events"][0]["uuid"] == "x"
+    assert m["events"][0]["cwd"] == "~/x/y" and m["events"][0]["memory"] == ["~/.claude"]
+    assert m["stderr_tail"] == "at ~" and m["events"][0]["n"] == 3
+    assert rec["session_id"] == "abc-123"  # the input is not changed
+    assert home not in json.dumps(m)

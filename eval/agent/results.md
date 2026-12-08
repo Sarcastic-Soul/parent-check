@@ -158,3 +158,135 @@ Expected: `{"reaches_ultimate": false, "top_lei": "549300RJIC678ZPVWG08"}`. Agen
 - Strict grading: a count that is off by one is wrong, and so is a right LEI with a wrong hop count.
 - Sonnet was run on a 30-question stratified subset only, so its cells are smaller than Haiku's.
 - Tools only. Neither arm can browse the web or run code. A real analyst could do more than arm A does here.
+
+# Round 2: large groups
+
+Round 1 groups were small (5 to 300 entities). Round 2 asks about the biggest groups in the store: 154 to 775 entities on the chain. Same prompt, same per-run cost cap, same time limit. Both arms can answer in principle: the live API serves the same data through `direct-children` (for the chain count, one call per parent that has children) and `ultimate-children` (the reported field), with `page[size]` up to 200. A run that hits the cost cap or time limit is reported as "ran out of budget" or "ran out of time", separately from "wrong answer".
+
+Questions:
+
+| Id | Type | Group head | Entities on chain | Name it as ultimate parent | Answer |
+|---|---|---|---:|---:|---|
+| big_group-lei-01 | big_group | Morgan Stanley | 775 | 1017 | 775 |
+| big_group-lei-02 | big_group | HSBC Holdings | 449 | 456 | 449 |
+| big_group-name-01 | big_group | Allianz | 405 | 453 | 405 |
+| big_group-name-02 | big_group | Siemens | 564 | 575 | 564 |
+| big_group-lei-03 | big_group | Aberdeen Group | 367 | 378 | 367 |
+| big_group-lei-04 | big_group | AXA | 304 | 319 | 304 |
+| big_group_ev-lei-01 | big_group_ev | Citigroup | 704 | 748 | 704 + 3 real members |
+| big_group_ev-lei-02 | big_group_ev | BNP Paribas | 519 | 525 | 519 + 3 real members |
+| big_group_ev-name-01 | big_group_ev | Lloyds Banking Group | 344 | 347 | 344 + 3 real members |
+| big_group_diff-lei-01 | big_group_diff | Morgan Stanley | 775 | 1017 | 244 |
+| big_group_diff-lei-02 | big_group_diff | Brookfield | 154 | 433 | 279 |
+| big_group_diff-name-01 | big_group_diff | Aegon | 285 | 369 | 87 |
+| big_group-lei-05 | big_group | Bank of America | 722 | 760 | 722 |
+| big_group-lei-06 | big_group | NatWest Group | 315 | 316 | 315 |
+| big_group-name-03 | big_group | UniCredit | 307 | 302 | 307 |
+| big_group-lei-07 | big_group | Munich Re | 271 | 263 | 271 |
+| big_group-name-04 | big_group | Generali | 264 | 271 | 264 |
+| big_group-lei-08 | big_group | Schroders | 262 | 289 | 262 |
+| big_group-name-05 | big_group | BPCE | 248 | 275 | 248 |
+| big_group-lei-09 | big_group | Credit Agricole | 238 | 250 | 238 |
+| big_group-name-06 | big_group | Omnicom | 233 | 236 | 233 |
+| big_group-lei-10 | big_group | Standard Chartered | 224 | 226 | 224 |
+| big_group-name-07 | big_group | Volkswagen | 192 | 210 | 192 |
+| big_group-lei-11 | big_group | Credit Mutuel | 183 | 185 | 183 |
+| big_group_ev-lei-03 | big_group_ev | Enel | 179 | 185 | 179 + 3 real members |
+| big_group_ev-name-02 | big_group_ev | Vinci | 187 | 222 | 187 + 3 real members |
+| big_group_diff-lei-03 | big_group_diff | Bank of America | 722 | 760 | 40 |
+| big_group_diff-name-02 | big_group_diff | Allianz | 405 | 453 | 49 |
+
+Types: `big_group` = count on chain; `big_group_diff` = ultimate-parent but not on chain; `big_group_ev` = count plus 3 real examples.
+
+## Round 2 accuracy
+
+| Model | Type | A: GLEIF REST API tools | B: Parent Check graph tools |
+|---|---|---|---|
+| haiku | all | 75% (21/28; 57 to 87) | 100% (28/28; 88 to 100) |
+| haiku | big_group | 83% (15/18; 61 to 94) | 100% (18/18; 82 to 100) |
+| haiku | big_group_diff | 20% (1/5; 4 to 62) | 100% (5/5; 57 to 100) |
+| haiku | big_group_ev | 100% (5/5; 57 to 100) | 100% (5/5; 57 to 100) |
+| sonnet | all | 79% (22/28; 60 to 90) | 100% (28/28; 88 to 100) |
+| sonnet | big_group | 89% (16/18; 67 to 97) | 100% (18/18; 82 to 100) |
+| sonnet | big_group_diff | 80% (4/5; 38 to 96) | 100% (5/5; 57 to 100) |
+| sonnet | big_group_ev | 40% (2/5; 12 to 77) | 100% (5/5; 57 to 100) |
+
+## Round 2 outcomes
+
+| Model | Arm | Correct | Wrong answer | Ran out of budget | Ran out of time | No answer |
+|---|---|---:|---:|---:|---:|---:|
+| haiku | A | 21 | 6 | 1 | 0 | 0 |
+| haiku | B | 28 | 0 | 0 | 0 | 0 |
+| sonnet | A | 22 | 6 | 0 | 0 | 0 |
+| sonnet | B | 28 | 0 | 0 | 0 | 0 |
+
+## Round 2 effort
+
+Medians over the runs. Cost is the list price reported by Claude Code (a run that hit the cap shows about the cap).
+
+| Model | Arm | Runs | Tool calls (median / max) | Wall time s (median / max) | Cost USD (median / total) |
+|---|---|---:|---:|---:|---:|
+| haiku | A | 28 | 276 / 777 | 274 / 859 | 0.096 / 5.01 |
+| haiku | B | 28 | 3 / 6 | 16 / 57 | 0.002 / 0.08 |
+| sonnet | A | 28 | 150 / 293 | 161 / 363 | 0.561 / 18.39 |
+| sonnet | B | 28 | 3 / 4 | 14 / 22 | 0.024 / 0.76 |
+
+Wall time leaves out haiku A `big_group_diff-lei-03` (5916 s), sonnet A `big_group_diff-lei-03` (5498 s): longer than the 900 s time limit, so the computer was paused during the run (the agent itself made 87 to 318 calls). Their tool calls and cost are counted.
+
+## Round 2 in short
+
+- Arm A: 77% (43/56; 64 to 86) correct over both models; median 219 tool calls and $0.415 per run; 1 ran out of budget, 0 ran out of time, 12 wrong answers (median miss 3.1% of the true count).
+- Arm B: 100% (56/56; 94 to 100) correct over both models; median 3 tool calls and $0.018 per run; 0 ran out of budget, 0 ran out of time, 0 wrong answers.
+
+Notes for round 2:
+
+- Arm A tool change: `get_direct_children` and `get_ultimate_children` now allow `page_size` up to 200, the live API maximum (round 1 capped it at 100). Round 1 runs used the old cap. Arm B is unchanged.
+- The chain count has no shortcut in the API: the agent must call `direct-children` on every parent that has children, so a group of 300 to 800 entities takes 200 to 800 calls. The reported-ultimate count alone would be one call (`ultimate-children` returns a total), so it is not asked here. `big_group_diff` needs both lists.
+- Heads were picked by rule (no parent of their own, status ISSUED, 150 to 1,500 on the chain, unique name for name questions), then replayed on the live API. Goldman Sachs and Deutsche Bank were dropped because the live API already lists one extra entity under each that the 2026-12-08 store does not have (`drift_big.json`); two other heads replaced them. SoftBank (53 on chain) is below the size range. Morgan Stanley and Bank of America and Allianz appear twice, once as a count and once as a difference.
+- API answers are cached on disk (`eval/agent/cache`), so wall time leaves out most live network wait. Tool calls and cost do not depend on that.
+- Every run uses the same limits as round 1: Haiku $0.60 per run, Sonnet $1.50 per run, 900 s. Both arms, both models.
+
+## Round 2 per question
+
+Each cell: outcome, tool calls, seconds. `ok` = correct; `wrong` = wrong answer; `budget` = ran out of budget; `time` = ran out of time; `none` = no answer.
+
+| Question | Head | Expected | haiku A | haiku B | sonnet A | sonnet B |
+|---|---|---|---|---|---|---|
+| big_group-lei-01 | Morgan Stanley | 775 | budget (777 calls, 557s) | ok (2 calls, 19s) | wrong (277 calls, 324s, said 945) | ok (3 calls, 16s) |
+| big_group-lei-02 | HSBC Holdings | 449 | ok (471 calls, 512s) | ok (2 calls, 19s) | ok (226 calls, 233s) | ok (3 calls, 22s) |
+| big_group-name-01 | Allianz | 405 | wrong (456 calls, 576s, said 404) | ok (4 calls, 22s) | ok (223 calls, 266s) | ok (4 calls, 17s) |
+| big_group-name-02 | Siemens | 564 | wrong (13 calls, 43s, said 552) | ok (3 calls, 30s) | ok (71 calls, 124s) | ok (3 calls, 14s) |
+| big_group-lei-03 | Aberdeen Group | 367 | ok (370 calls, 198s) | ok (2 calls, 26s) | ok (118 calls, 168s) | ok (3 calls, 13s) |
+| big_group-lei-04 | AXA | 304 | ok (328 calls, 384s) | ok (2 calls, 25s) | ok (184 calls, 254s) | ok (3 calls, 12s) |
+| big_group_ev-lei-01 | Citigroup | 704 | ok (718 calls, 455s) | ok (3 calls, 16s) | wrong (258 calls, 363s, said 696) | ok (3 calls, 14s) |
+| big_group_ev-lei-02 | BNP Paribas | 519 | ok (527 calls, 431s) | ok (3 calls, 16s) | wrong (159 calls, 257s, said 518) | ok (2 calls, 14s) |
+| big_group_ev-name-01 | Lloyds Banking Group | 344 | ok (349 calls, 200s) | ok (4 calls, 17s) | ok (67 calls, 88s) | ok (3 calls, 14s) |
+| big_group_diff-lei-01 | Morgan Stanley | 244 | wrong (13 calls, 38s, said 0) | ok (5 calls, 27s) | wrong (293 calls, 260s, said 228) | ok (3 calls, 19s) |
+| big_group_diff-lei-02 | Brookfield | 279 | ok (369 calls, 855s) | ok (5 calls, 57s) | ok (167 calls, 186s) | ok (3 calls, 18s) |
+| big_group_diff-name-01 | Aegon | 87 | wrong (215 calls, 521s, said 83) | ok (5 calls, 21s) | ok (96 calls, 130s) | ok (3 calls, 16s) |
+| big_group-lei-05 | Bank of America | 722 | ok (734 calls, 859s) | ok (2 calls, 14s) | wrong (113 calls, 161s, said 720) | ok (2 calls, 14s) |
+| big_group-lei-06 | NatWest Group | 315 | ok (316 calls, 274s) | ok (2 calls, 15s) | ok (143 calls, 122s) | ok (3 calls, 15s) |
+| big_group-name-03 | UniCredit | 307 | ok (314 calls, 431s) | ok (3 calls, 15s) | ok (77 calls, 73s) | ok (4 calls, 16s) |
+| big_group-lei-07 | Munich Re | 271 | ok (273 calls, 302s) | ok (2 calls, 13s) | ok (122 calls, 111s) | ok (3 calls, 15s) |
+| big_group-name-04 | Generali | 264 | ok (280 calls, 407s) | ok (3 calls, 15s) | ok (158 calls, 224s) | ok (3 calls, 14s) |
+| big_group-lei-08 | Schroders | 262 | ok (267 calls, 128s) | ok (2 calls, 13s) | ok (133 calls, 142s) | ok (3 calls, 13s) |
+| big_group-name-05 | BPCE | 248 | ok (253 calls, 117s) | ok (3 calls, 15s) | ok (240 calls, 148s) | ok (3 calls, 15s) |
+| big_group-lei-09 | Credit Agricole | 238 | ok (239 calls, 136s) | ok (2 calls, 13s) | ok (212 calls, 245s) | ok (2 calls, 14s) |
+| big_group-name-06 | Omnicom | 233 | ok (236 calls, 150s) | ok (3 calls, 16s) | ok (27 calls, 50s) | ok (3 calls, 16s) |
+| big_group-lei-10 | Standard Chartered | 224 | ok (226 calls, 150s) | ok (2 calls, 12s) | ok (134 calls, 142s) | ok (2 calls, 14s) |
+| big_group-name-07 | Volkswagen | 192 | ok (197 calls, 92s) | ok (3 calls, 15s) | ok (175 calls, 206s) | ok (3 calls, 13s) |
+| big_group-lei-11 | Credit Mutuel | 183 | ok (184 calls, 93s) | ok (2 calls, 13s) | ok (82 calls, 111s) | ok (2 calls, 12s) |
+| big_group_ev-lei-03 | Enel | 179 | ok (182 calls, 85s) | ok (2 calls, 13s) | ok (183 calls, 92s) | ok (3 calls, 14s) |
+| big_group_ev-name-02 | Vinci | 187 | ok (203 calls, 141s) | ok (3 calls, 14s) | wrong (278 calls, 270s, said 188) | ok (3 calls, 13s) |
+| big_group_diff-lei-03 | Bank of America | 40 | wrong (318 calls, 5916s, said 37) | ok (6 calls, 24s) | ok (87 calls, 5498s) | ok (3 calls, 19s) |
+| big_group_diff-name-02 | Allianz | 49 | wrong (254 calls, 310s, said 47) | ok (3 calls, 19s) | ok (134 calls, 111s) | ok (3 calls, 13s) |
+
+Evidence check (`big_group_ev`): the count must be right and the 3 example LEIs must all be real members of the group.
+
+| Model | Arm | Count right | 3 real examples | Both |
+|---|---|---:|---:|---:|
+| haiku | A | 5/5 | 5/5 | 5/5 |
+| haiku | B | 5/5 | 5/5 | 5/5 |
+| sonnet | A | 2/5 | 5/5 | 2/5 |
+| sonnet | B | 5/5 | 5/5 | 5/5 |
+

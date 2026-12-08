@@ -14,6 +14,8 @@ Grading is strict. An answer is correct only if every field is right:
   reaches      reaches_ultimate and top_lei
   group_count  count
   whatif       below and orphaned
+  big_group, big_group_diff   count
+  big_group_ev   count, and `examples`: exactly 3 different LEIs, every one a real member of the group
 `top_ok` (only the LEI, for chain_top and reaches) is reported as a looser second number.
 """
 
@@ -24,16 +26,20 @@ import json
 import math
 import re
 import statistics
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TYPES = ("chain_top", "reaches", "group_count", "whatif")
+BIG_TYPES = ("big_group", "big_group_diff", "big_group_ev")  # round 2: large groups (questions_big.jsonl)
 FIELDS = {
     "chain_top": ("top_lei", "hops"),
     "reaches": ("reaches_ultimate", "top_lei"),
     "group_count": ("count",),
     "whatif": ("below", "orphaned"),
+    "big_group": ("count",),
+    "big_group_diff": ("count",),
+    "big_group_ev": ("count", "examples"),
 }
 ANSWER_RE = re.compile(r"ANSWER:\s*(\{.*\})", re.S)
 
@@ -93,7 +99,12 @@ def grade(qtype: str, expected: dict, got: dict | None) -> tuple[bool, dict]:
             "reaches_ultimate": _bool}
     detail = {"parsed": True}
     for f in FIELDS[qtype]:
-        detail[f] = conv[f](got.get(f)) == expected[f]
+        if f == "examples":  # expected holds every real member; the answer must name 3 different ones
+            ex = got.get(f)
+            ex = [_lei(x) for x in ex] if isinstance(ex, list) else []
+            detail[f] = len(ex) == 3 and len(set(ex)) == 3 and set(ex) <= set(expected[f])
+        else:
+            detail[f] = conv[f](got.get(f)) == expected[f]
     ok = all(detail[f] for f in FIELDS[qtype])
     if "top_lei" in FIELDS[qtype]:
         detail["top_ok"] = detail["top_lei"]
@@ -158,7 +169,176 @@ def excerpt(r: dict, limit: int = 1400) -> str:
 ARMS = {"A": "A: GLEIF REST API tools", "B": "B: Parent Check graph tools"}
 
 
-def report(runs: list[dict], questions: dict[str, dict], drift: dict | None) -> str:
+def outcome(r: dict) -> str:
+    """One label per run. A run that hit the cost cap or time limit is its own class, not a wrong answer."""
+    if r["correct"]:
+        return "correct"
+    if r["status"] == "budget":
+        return "ran out of budget"
+    if r["status"] == "timeout":
+        return "ran out of time"
+    return "wrong answer" if r["detail"].get("parsed") else "no answer"
+
+
+PAUSE_S = 900  # the run time limit; a run that took longer was paused by the machine, not by the agent
+
+
+BIG_NAMES = {"big_group": "count on chain", "big_group_diff": "ultimate-parent but not on chain",
+             "big_group_ev": "count plus 3 real examples"}
+
+
+def report_big(runs: list[dict], questions: dict[str, dict], drift: dict | None) -> list[str]:
+    """Round 2 section: large groups."""
+    L: list[str] = []
+    runs = [r for r in runs if r["type"] in BIG_TYPES]
+    if not runs:
+        return L
+    models = sorted({r["model"] for r in runs})
+    arms = ("A", "B")
+    cell = defaultdict(list)
+    for r in runs:
+        cell[(r["model"], r["arm"])].append(r)
+        cell[(r["model"], r["arm"], r["type"])].append(r)
+    qs = [q for q in questions.values() if q["type"] in BIG_TYPES]
+    L.append("# Round 2: large groups\n")
+    L.append("Round 1 groups were small (5 to 300 entities). Round 2 asks about the biggest groups in the store: "
+             "150 to 1,500 entities, one question per head. Same prompt, same per-run cost cap, same time limit. "
+             "Both arms can answer in principle: the live API serves the same data through `direct-children` "
+             "(for the chain count, one call per parent that has children) and `ultimate-children` (the "
+             "reported field), with `page[size]` up to 200. A run that hits the cost cap or time limit is "
+             "reported as \"ran out of budget\" or \"ran out of time\", separately from \"wrong answer\".\n")
+    L.append("Questions:\n")
+    L.append("| Id | Type | Group head | Entities on chain | Name it as ultimate parent | Answer |")
+    L.append("|---|---|---|---:|---:|---|")
+    for q in qs:
+        m = q["meta"]
+        ans = q["answer"]["count"]
+        L.append(f"| {q['id']} | {q['type']} | {m['who']} | {m['chain']} | {m['field']} | {ans}"
+                 + (" + 3 real members" if q['type'] == 'big_group_ev' else "") + " |")
+    L.append("")
+    L.append("Types: " + "; ".join(f"`{t}` = {BIG_NAMES[t]}" for t in BIG_TYPES) + ".\n")
+
+    def acc(rs):
+        return pct(sum(1 for x in rs if x["correct"]), len(rs))
+
+    L.append("## Round 2 accuracy\n")
+    L.append("| Model | Type | " + " | ".join(ARMS[a] for a in arms) + " |")
+    L.append("|---|---|" + "---|" * len(arms))
+    for m in models:
+        L.append(f"| {m} | all | " + " | ".join(acc(cell[(m, a)]) for a in arms) + " |")
+        for t in BIG_TYPES:
+            if any(cell[(m, a, t)] for a in arms):
+                L.append(f"| {m} | {t} | " + " | ".join(acc(cell[(m, a, t)]) for a in arms) + " |")
+    L.append("")
+    L.append("## Round 2 outcomes\n")
+    L.append("| Model | Arm | Correct | Wrong answer | Ran out of budget | Ran out of time | No answer |")
+    L.append("|---|---|---:|---:|---:|---:|---:|")
+    for m in models:
+        for a in arms:
+            rs = cell[(m, a)]
+            if not rs:
+                continue
+            c = Counter(outcome(r) for r in rs)
+            L.append(f"| {m} | {a} | {c['correct']} | {c['wrong answer']} | {c['ran out of budget']} | "
+                     f"{c['ran out of time']} | {c['no answer']} |")
+    L.append("")
+    L.append("## Round 2 effort\n")
+    L.append("Medians over the runs. Cost is the list price reported by Claude Code (a run that hit the cap shows "
+             "about the cap).\n")
+    L.append("| Model | Arm | Runs | Tool calls (median / max) | Wall time s (median / max) | Cost USD (median / total) |")
+    L.append("|---|---|---:|---:|---:|---:|")
+    for m in models:
+        for a in arms:
+            rs = cell[(m, a)]
+            if not rs:
+                continue
+            calls = [r["tool_calls"] for r in rs]
+            wall = [r["wall_s"] for r in rs if r["wall_s"] <= PAUSE_S]
+            cost = [r["cost_usd"] or 0 for r in rs]
+            L.append(f"| {m} | {a} | {len(rs)} | {med(calls)} / {max(calls)} | {med(wall)} / {max(wall):.0f} | "
+                     f"{med(cost, '{:.3f}')} / {sum(cost):.2f} |")
+    L.append("")
+    paused = [r for r in runs if r["wall_s"] > PAUSE_S]
+    if paused:
+        L.append("Wall time leaves out " + ", ".join(f"{r['model']} {r['arm']} `{r['qid']}` ({r['wall_s']:.0f} s)" for r in paused)
+                 + ": longer than the 900 s time limit, so the computer was paused during the run (the agent "
+                 "itself made 87 to 318 calls). Their tool calls and cost are counted.\n")
+    L.append("## Round 2 in short\n")
+    for a in arms:
+        rs = [r for r in runs if r["arm"] == a]
+        wrong = [r for r in rs if outcome(r) == "wrong answer"]
+        rel = []
+        for r in wrong:
+            got = (parse_answer(r.get("answer_text")) or {}).get("count")
+            exp = r["expected"]["count"]
+            if _int(got) is not None and exp:
+                rel.append(abs(_int(got) - exp) / exp)
+        L.append(f"- Arm {a}: {pct(sum(1 for r in rs if r['correct']), len(rs))} correct over both models; median "
+                 f"{med([r['tool_calls'] for r in rs])} tool calls and ${statistics.median([r['cost_usd'] or 0 for r in rs]):.3f} "
+                 f"per run; {sum(1 for r in rs if outcome(r) == 'ran out of budget')} ran out of budget, "
+                 f"{sum(1 for r in rs if outcome(r) == 'ran out of time')} ran out of time, {len(wrong)} wrong answers"
+                 + (f" (median miss {100 * statistics.median(rel):.1f}% of the true count)" if rel else "") + ".")
+    L.append("")
+    L.append("Notes for round 2:\n")
+    L.append("- Arm A tool change: `get_direct_children` and `get_ultimate_children` now allow `page_size` up to 200, "
+             "the live API maximum (round 1 capped it at 100). Round 1 runs used the old cap. Arm B is unchanged.")
+    L.append("- The chain count has no shortcut in the API: the agent must call `direct-children` on every parent "
+             "that has children, so a group of 300 to 800 entities takes 200 to 800 calls. The reported-ultimate "
+             "count alone would be one call (`ultimate-children` returns a total), so it is not asked here. "
+             "`big_group_diff` needs both lists.")
+    L.append("- Heads were picked by rule (no parent of their own, status ISSUED, 150 to 1,500 on the chain, unique "
+             "name for name questions), then replayed on the live API. Goldman Sachs and Deutsche Bank were dropped "
+             "because the live API already lists one extra entity under each that the 2026-12-08 store does not "
+             "have (`drift_big.json`); two other heads replaced them. SoftBank (53 on chain) is below the size range. "
+             "Morgan Stanley and Bank of America and Allianz appear twice, once as a count and once as a difference.")
+    L.append("- API answers are cached on disk (`eval/agent/cache`), so wall time leaves out most live network wait. "
+             "Tool calls and cost do not depend on that.")
+    L.append("- Every run uses the same limits as round 1: Haiku $0.60 per run, Sonnet $1.50 per run, 900 s. "
+             "Both arms, both models.\n")
+    L.append("## Round 2 per question\n")
+    L.append("Each cell: outcome, tool calls, seconds. `ok` = correct; `wrong` = wrong answer; `budget` = ran out "
+             "of budget; `time` = ran out of time; `none` = no answer.\n")
+    short = {"correct": "ok", "wrong answer": "wrong", "ran out of budget": "budget", "ran out of time": "time",
+             "no answer": "none"}
+    cols = [(m, a) for m in models for a in arms]
+    L.append("| Question | Head | Expected | " + " | ".join(f"{m} {a}" for m, a in cols) + " |")
+    L.append("|---|---|---|" + "---|" * len(cols))
+    by_q = {(r["model"], r["arm"], r["qid"]): r for r in runs}
+    for q in qs:
+        cells = []
+        for m, a in cols:
+            r = by_q.get((m, a, q["id"]))
+            if not r:
+                cells.append("not run")
+                continue
+            got = (parse_answer(r.get("answer_text")) or {}).get("count")
+            cells.append(f"{short[outcome(r)]} ({r['tool_calls']} calls, {r['wall_s']:.0f}s"
+                         + (f", said {got}" if outcome(r) == "wrong answer" and got is not None else "") + ")")
+        L.append(f"| {q['id']} | {q['meta']['who']} | {q['answer']['count']} | " + " | ".join(cells) + " |")
+    L.append("")
+    ev = [r for r in runs if r["type"] == "big_group_ev"]
+    if ev:
+        L.append("Evidence check (`big_group_ev`): the count must be right and the 3 example LEIs must all be real "
+                 "members of the group.\n")
+        L.append("| Model | Arm | Count right | 3 real examples | Both |")
+        L.append("|---|---|---:|---:|---:|")
+        for m in models:
+            for a in arms:
+                rs = cell[(m, a, "big_group_ev")]
+                if not rs:
+                    continue
+                L.append(f"| {m} | {a} | {sum(1 for r in rs if r['detail'].get('count'))}/{len(rs)} | "
+                         f"{sum(1 for r in rs if r['detail'].get('examples'))}/{len(rs)} | "
+                         f"{sum(1 for r in rs if r['correct'])}/{len(rs)} |")
+        L.append("")
+    return L
+
+
+def report(runs: list[dict], questions: dict[str, dict], drift: dict | None, big_drift: dict | None = None) -> str:
+    big_runs = [r for r in runs if r["type"] in BIG_TYPES]
+    big_q = {k: q for k, q in questions.items() if q["type"] in BIG_TYPES}
+    runs = [r for r in runs if r["type"] not in BIG_TYPES]
+    questions = {k: q for k, q in questions.items() if q["type"] not in BIG_TYPES}
     L: list[str] = []
     models = sorted({r["model"] for r in runs})
     arms = ("A", "B")
@@ -293,6 +473,8 @@ def report(runs: list[dict], questions: dict[str, dict], drift: dict | None) -> 
     L.append("- Sonnet was run on a 30-question stratified subset only, so its cells are smaller than Haiku's.")
     L.append("- Tools only. Neither arm can browse the web or run code. A real analyst could do more than arm A "
              "does here.")
+    L.append("")
+    L += report_big(big_runs, big_q, big_drift)
     return "\n".join(L) + "\n"
 
 
@@ -300,12 +482,19 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=Path, default=HERE / "runs")
     ap.add_argument("--questions", type=Path, default=HERE / "questions.jsonl")
+    ap.add_argument("--big-questions", type=Path, default=HERE / "questions_big.jsonl",
+                    help="round 2 (large groups); skipped when the file does not exist")
     ap.add_argument("--out", type=Path, default=HERE / "results.md")
     a = ap.parse_args()
     qs = {q["id"]: q for q in map(json.loads, a.questions.read_text().splitlines())}
+    big_drift = None
+    if a.big_questions.exists():
+        qs |= {q["id"]: q for q in map(json.loads, a.big_questions.read_text().splitlines())}
+        f = HERE / "drift_big.json"
+        big_drift = json.loads(f.read_text()) if f.exists() else None
     drift = json.loads((HERE / "drift.json").read_text()) if (HERE / "drift.json").exists() else None
     runs = load_runs(a.runs, qs)
-    a.out.write_text(report(runs, qs, drift))
+    a.out.write_text(report(runs, qs, drift, big_drift))
     print(f"graded {len(runs)} runs -> {a.out}")
 
 
