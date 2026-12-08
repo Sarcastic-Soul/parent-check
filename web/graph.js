@@ -59,6 +59,8 @@ function defs(id) {
       s("path", { d: "M0 1L10 5L0 9z", class: "mk" })),
     s("marker", { id: `${id}-v`, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: "auto" },
       s("path", { d: "M0 1L10 5L0 9z", class: "mk mk-v" })),
+    s("marker", { id: `${id}-g`, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: "auto" },
+      s("path", { d: "M0 1L10 5L0 9z", class: "mk mk-g" })),
     s("marker", { id: `${id}-b`, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: "auto" },
       s("path", { d: "M0 1L10 5L0 9z", class: "mk mk-b" })));
 }
@@ -225,7 +227,9 @@ export function chainGraph(res, o = {}) {
   const edges = s("g", { class: "edges" });
   for (const t of all) for (const k of t.kids) {
     const gh = o.ghost && !(onChain.has(k.n.lei) && onChain.has(t.n.lei));
-    edges.append(elbow(t, k, gh ? "ghost" : "", gh ? null : "a", id));
+    const isNew = o.newEdge && t.n.lei === o.newEdge.from && k.n.lei === o.newEdge.to;
+    edges.append(elbow(t, k, isNew ? "add" : gh ? "ghost" : "", isNew ? "g" : gh ? null : "a", id));
+    if (isNew) edges.append(s("text", { class: "el g", x: Math.min(t.cx, k.cx) + 8, y: k.y + k.h + VGAP / 2 + 4 }, "new link"));
   }
   for (const h of heads) {
     const e = elbow(h.from, h, "branch", "b", id);
@@ -409,6 +413,93 @@ export function groupGraph(g) {
       svg.append(s("text", { class: "el", x: width - 28, y: fieldTop + 22, "text-anchor": "end" }, `+${fieldN - fieldShown.length} more`));
   }
   return { svg, shown, total, width, height };
+}
+
+/**
+ * History picture. g = one entry of data/history.json (nodes, edges with the publishes they appear in,
+ * verdicts per publish). Shows the changed part of the group: owners that changed verdict or lost/gained a
+ * link, plus the owners above them. Same layout for every date, so two dates can sit side by side.
+ */
+export function historyLayout(g, root, firstKey, lastKey) {
+  const nm = new Map(g.nodes.map((n) => [n[0], n]));
+  const pres = (e, k) => e[2].includes(k);
+  const changed = new Set();
+  const vf = g.verdicts[firstKey] || {}, vl = g.verdicts[lastKey] || {};
+  for (const c of new Set([...Object.keys(vf), ...Object.keys(vl)])) if (vf[c] !== vl[c]) changed.add(c);
+  for (const e of g.edges) if (pres(e, firstKey) !== pres(e, lastKey)) { changed.add(e[0]); changed.add(e[1]); }
+  const parentsOf = new Map();
+  for (const [c, p] of g.edges) (parentsOf.get(c) || parentsOf.set(c, []).get(c)).push(p);
+  const keep = new Set([root]);
+  const st = [...changed];
+  while (st.length) {
+    const x = st.pop();
+    if (keep.has(x)) continue;
+    keep.add(x);
+    for (const p of parentsOf.get(x) || []) st.push(p);
+  }
+  const kids = new Map();
+  for (const [c, p] of g.edges) if (keep.has(c) && keep.has(p)) (kids.get(p) || kids.set(p, []).get(p)).push(c);
+  const placed = new Map();
+  const walk = (lei, depth) => {
+    const t = { lei, depth, kids: [] };
+    placed.set(lei, t);
+    for (const c of (kids.get(lei) || []).sort()) if (!placed.has(c)) t.kids.push(walk(c, depth + 1));
+    return t;
+  };
+  const tree = walk(root, 0);
+  let slot = 0;
+  (function place(t) {
+    if (!t.kids.length) t.slot = slot++;
+    else { t.kids.forEach(place); t.slot = (t.kids[0].slot + t.kids[t.kids.length - 1].slot) / 2; }
+  })(tree);
+  const HW = 196, HG = 22, HH = 66, VG = 52;
+  const maxD = Math.max(...[...placed.values()].map((t) => t.depth));
+  for (const t of placed.values()) {
+    t.x = 6 + t.slot * (HW + HG); t.y = 8 + t.depth * (HH + VG); t.cx = t.x + HW / 2; t.h = HH;
+    const n = nm.get(t.lei) || [t.lei, t.lei, ""];
+    t.name = n[1] || n[0]; t.country = n[2];
+  }
+  const edges = g.edges.filter(([c, p]) => placed.has(c) && placed.has(p));
+  return { placed, edges, changed, HW, HH, width: Math.max(1, slot) * (HW + HG) - HG + 12, height: 8 + (maxD + 1) * (HH + VG) - VG + 8 };
+}
+
+export function historyGraph(g, L, key, firstKey, title) {
+  const id = "hg" + ++uid;
+  const inGroup = new Set([...(g.chain[key] || []), ...(g.field[key] || [])]);
+  const svg = s("svg", { class: "chart history", viewBox: `0 0 ${L.width} ${L.height}`, role: "img", style: `--w:${L.width}`,
+    "aria-labelledby": `${id}-t` }, s("title", { id: `${id}-t` }, title), defs(id));
+  const edges = s("g", { class: "edges" });
+  for (const [c, p, snaps] of L.edges) {
+    const a = L.placed.get(c), b = L.placed.get(p);
+    const here = snaps.includes(key);
+    let cls = "", marker = "a", label = null;
+    if (!here) {
+      const earlier = snaps.some((k) => k < key);
+      cls = earlier ? "gone" : "ghost";
+      marker = null;
+      label = earlier ? "link gone" : "link not there yet";
+    }
+    edges.append(elbow(a, b, cls, marker, id));
+    if (label) edges.append(s("text", { class: "el " + (cls === "gone" ? "v" : ""), x: a.cx + 8, y: b.y + b.h + 30 }, label));
+  }
+  svg.append(edges);
+  const boxes = s("g", { class: "boxes" });
+  for (const t of L.placed.values()) {
+    const v = (g.verdicts[key] || {})[t.lei];
+    const isRoot = t.depth === 0;
+    const was = (g.verdicts[firstKey] || {})[t.lei];
+    const changed = L.changed.has(t.lei);
+    const cls = ["gn", "hn", isRoot ? "head" : "", !isRoot && !inGroup.has(t.lei) ? "ghost" : "", changed && v !== was ? "flip" : ""].filter(Boolean).join(" ");
+    const lines = wrap(t.name, L.HW - 22, 2);
+    const kids = [s("title", {}, `${t.name} (${t.lei})`), s("rect", { class: "box", x: t.x, y: t.y, width: L.HW, height: L.HH, rx: 2 })];
+    lines.forEach((ln, i) => kids.push(s("text", { class: "nm", x: t.x + 11, y: t.y + 20 + i * 18 }, ln)));
+    const status = isRoot ? "Group top" : v ? LABELS[v] || v : inGroup.has(t.lei) ? "Not checked" : "Not in the group";
+    kids.push(s("text", { class: "tg verd hv", x: t.x + 11, y: t.y + L.HH - 9, "data-v": v || "" }, status));
+    const grp = s("g", { class: cls, "data-v": v || "" }, kids);
+    boxes.append(isRoot ? grp : s("a", { href: `#/lei/${t.lei}`, class: "gl", "aria-label": `Open ${t.name}` }, grp));
+  }
+  svg.append(boxes);
+  return { svg, width: L.width, height: L.height };
 }
 
 function isBelow(kids, top, lei) {

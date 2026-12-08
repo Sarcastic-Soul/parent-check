@@ -28,7 +28,7 @@ async function start() {
   const tData = performance.now() - t0;
   // Early peek so the page can show the examples and the full-register numbers while the database loads.
   say("meta", { bytes, early: { publishDate: slice.publishDate, register: slice.register, chips: slice.chips,
-    groups: slice.groups, whatIf: slice.whatIf, entities: slice.nodes.length } });
+    groups: slice.groups, whatIf: slice.whatIf, fixExample: slice.fixExample, entities: slice.nodes.length } });
   db = new RelateDb();
   await loadSlice(async (c, p) => exec(c, p), slice, (what, done, total) => say("load", { what, done, total }));
   const tLoad = performance.now() - t0;

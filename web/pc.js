@@ -3,7 +3,7 @@
 // It talks to Relate only through `exec(cypher, params) -> {columns, rows, ms}` and runs the same
 // .cypher files as the Python CLI (copied into web/queries/ by `python -m parent_check.export_web`).
 
-export const QUERY_NAMES = ["check", "verdicts", "group", "search", "descendants"];
+export const QUERY_NAMES = ["check", "verdicts", "group", "search", "descendants", "suggest_candidates"];
 export const VERDICTS = ["OK", "OVERSHOOT", "BENIGN_GAP", "BRANCH_GAP", "STALE", "LIVE_CONFLICT", "CYCLE"];
 export const LIVE = ["ISSUED", "PENDING_TRANSFER", "PENDING_ARCHIVAL", ""];
 export const BATCH = 2000;
@@ -180,6 +180,66 @@ export function makeApi(exec, queries) {
     },
     descendants(lei) {
       return run("descendants", { lei });
+    },
+    /**
+     * Likely missing parent links for a LIVE_CONFLICT entity. Same shape as suggest.suggest in Python:
+     * one entry per chain top and reported ultimate parent, with a capped, ordered candidate list.
+     */
+    async suggest(lei, cap = 10) {
+      const v = await api.verdicts([lei]);
+      const conflicts = v.rows.filter((r) => r.verdict === "LIVE_CONFLICT").map((r) => r.ultimate).sort();
+      const out = [];
+      let took = v.ms;
+      for (const u of conflicts) {
+        const r = await run("suggest_candidates", { lei, ultimate: u, live: LIVE, cap });
+        took += r.ms;
+        for (const x of r.rows) out.push({ top: x.top, topName: x.topName, topCountry: x.topCountry, topException: x.topException,
+          topReportsU: !!x.topReportsU, ultimate: x.ultimate, ultimateName: x.ultimateName, ultimateCountry: x.ultimateCountry,
+          total: x.total, candidates: x.candidates || [] });
+      }
+      return { suggestions: out, ms: took };
+    },
+    /**
+     * "What if `top` reported `parent` as its direct parent?" Relate WASM has no transactions, so: add the
+     * DIRECT_PARENT edge, re-check `top` and everything below it, delete the edge. Same numbers as
+     * suggest.add_link_conn. `lei` (the entity on the page) is checked before and after for the pictures.
+     */
+    async addLink(lei, top, parent) {
+      if (top === parent) throw new Error("an entity cannot be its own direct parent");
+      const stmts = [];
+      const keep = async (label, cypher, params) => {
+        const r = await exec(cypher, params);
+        stmts.push({ label, cypher, ms: r.ms });
+        return r;
+      };
+      const count = "MATCH (:Entity {lei: $a})-[r:DIRECT_PARENT]->(:Entity {lei: $b}) RETURN count(r) AS n";
+      if ((await exec(count, { a: top, b: parent })).rows[0].n > 0) throw new Error("that link already exists");
+      const below = ((await api.descendants(top)).rows[0]?.leis) || [];
+      const scope = [top, ...below];
+      const before = (await api.verdicts(scope)).rows;
+      const beforeResult = await api.check(lei);
+      let after = [], afterResult = null;
+      try {
+        await keep("1. add the link", "MATCH (a:Entity {lei: $a}), (b:Entity {lei: $b}) CREATE (a)-[:DIRECT_PARENT]->(b)", { a: top, b: parent });
+        after = (await api.verdicts(scope)).rows;
+        afterResult = await api.check(lei);
+      } finally {
+        await keep("2. take the link out again", "MATCH (:Entity {lei: $a})-[r:DIRECT_PARENT]->(:Entity {lei: $b}) DELETE r", { a: top, b: parent });
+      }
+      const was = new Map(before.map((r) => [r.child + "|" + r.ultimate, r.verdict]));
+      const now = new Map(after.map((r) => [r.child + "|" + r.ultimate, r.verdict]));
+      const AGREE = ["OK", "OVERSHOOT"];
+      const resolved = [...was].filter(([k, v]) => v === "LIVE_CONFLICT" && AGREE.includes(now.get(k))).map(([k]) => k);
+      const newConflicts = [...now].filter(([k, v]) => v === "LIVE_CONFLICT" && was.get(k) !== "LIVE_CONFLICT").map(([k]) => k);
+      const remaining = [...now].filter(([, v]) => v === "LIVE_CONFLICT").length;
+      const changed = [...new Set([...was.keys(), ...now.keys()])].filter((k) => was.get(k) !== now.get(k))
+        .map((k) => ({ child: k.split("|")[0], ultimate: k.split("|")[1], from: was.get(k), to: now.get(k) }));
+      return {
+        top, parent, entitiesBelow: below.length,
+        conflictsBefore: [...was.values()].filter((v) => v === "LIVE_CONFLICT").length, conflictsAfter: remaining,
+        resolved: resolved.length, newConflicts: newConflicts.length, changed,
+        beforeResult, afterResult, stmts,
+      };
     },
     /**
      * "What if this owner drops out of the chain?" Relate WASM has no transactions, so: save the

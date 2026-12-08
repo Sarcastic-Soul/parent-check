@@ -77,3 +77,20 @@ def test_whatif_example_is_in_the_slice(slice_data):
     leis = {n[0] for n in slice_data["nodes"]}
     ex = slice_data["whatIf"]
     assert ex["lei"] in leis and ex["removed"] in leis
+
+
+@NEEDS_SLICE
+def test_fix_and_history_examples(slice_data):
+    """"One missing link": the numbers the page must reproduce (checked in WASM by tests/web_parity.mjs), and the history file."""
+    fx = slice_data["fixExample"]
+    leis = {n[0] for n in slice_data["nodes"]}
+    assert {fx["lei"], fx["top"], fx["parent"]} <= leis
+    assert fx["resolved"] == 16 and fx["before"] == 25 and fx["after"] == 9 and fx["new"] == 0
+    assert fx["parent"] in fx["candidates"] and len(fx["candidates"]) <= 10
+    hist = WEB / "data" / "history.json"
+    if hist.exists():
+        h = json.loads(hist.read_text(encoding="utf-8"))
+        assert [s["date"] for s in h["snapshots"]] == sorted(s["date"] for s in h["snapshots"])
+        g = h["groups"]["JHE42UYNWWTJB8YTTU19"]
+        assert g["diff"]["members_from"] == 17 and g["diff"]["members_to"] == 13
+        assert len(g["diff"]["links_removed"]) == 1

@@ -64,6 +64,15 @@ const exRun = await api.whatIf(ex.lei, ex.removed);
 const edgesAfterExample = await cnt();
 const exOk = !!ex && exRun.changed.length >= 3 && exRun.beforeResult.verdict === exBefore.verdict && edgesAfterExample === edgesBefore;
 
+// "One missing link": suggestions and the add-link what-if equal the native suggest.suggest / add_link numbers
+const fx = slice.fixExample;
+const sug = await api.suggest(fx.lei);
+const sugTop = sug.suggestions.find((x) => x.top === fx.top);
+const candsOk = !!sugTop && JSON.stringify(sugTop.candidates.map((c) => c.lei)) === JSON.stringify(fx.candidates) && sugTop.total === fx.total;
+const fixRun = await api.addLink(fx.lei, fx.top, fx.parent);
+const fixOk = candsOk && fixRun.entitiesBelow === fx.below && fixRun.conflictsBefore === fx.before && fixRun.conflictsAfter === fx.after &&
+  fixRun.resolved === fx.resolved && fixRun.newConflicts === fx.new && (await cnt()) === edgesBefore;
+
 // fulltext search finds the group tops
 const searchMiss = [];
 for (const g of slice.groups) {
@@ -78,10 +87,11 @@ const summary = {
   whatIf: wi && { removed: parent, edgesRemoved: wi.removedEdges, below: wi.below, changed: wi.changed.length,
                   before: chk.verdict, after: wi.result.verdict },
   whatIfExample: { ...ex, changed: exRun.changed.length, before: exBefore.verdict, after: exRun.result.verdict, ok: exOk },
+  addLinkExample: { ...fx, candidates: undefined, wasm: { below: fixRun.entitiesBelow, before: fixRun.conflictsBefore, after: fixRun.conflictsAfter, resolved: fixRun.resolved, new: fixRun.newConflicts, candidatesMatch: candsOk, total: sugTop && sugTop.total }, ok: fixOk },
   edgesRestored: edgesBefore === edgesAfter, verdictsChangedAfterWhatIf: again,
   searchMiss, sample: fail,
 };
 console.log(JSON.stringify(summary, null, 1));
 const ok = mismatches === 0 && extra === 0 && singleBad === 0 && edgesBefore === edgesAfter && again === 0 &&
-  searchMiss.length === 0 && exOk && VERDICTS.length === parity.verdicts.length;
+  searchMiss.length === 0 && exOk && fixOk && VERDICTS.length === parity.verdicts.length;
 process.exit(ok ? 0 : 1);

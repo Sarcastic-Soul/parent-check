@@ -2,6 +2,8 @@
 
 Who really owns this company? Parent Check loads the global company-ownership register (GLEIF, 185,456 companies) into Relate, walks each company's chain of owners, and shows where that chain disagrees with the top owner the company reports, with the path as proof.
 
+[![tests](https://github.com/Sarcastic-Soul/parent-check/actions/workflows/test.yml/badge.svg)](https://github.com/Sarcastic-Soul/parent-check/actions/workflows/test.yml)
+
 - **Try it in your browser, no install:** https://sarcastic-soul.github.io/parent-check/ (WebAssembly; nothing leaves your tab)
 - **Demo video (2 min):** `<YouTube link>`
 - **The graph itself:** [`store/gleif.rl`](store/gleif.rl), one 16 MB file, committed
@@ -52,7 +54,7 @@ The relationships that matter: `DIRECT_PARENT` chains (up to 9 hops deep in this
 | Transactions (`autocommit=False` ... `rollback()`) | "What if this owner is removed / this link is added?" re-runs the verdicts, then rolls back | [`whatif.py`](src/parent_check/whatif.py), [`suggest.py`](src/parent_check/suggest.py) |
 | Read-only connections and `statement_timeout` | Agents can run their own Cypher; the engine refuses writes and stops runaway queries at 2 s | [`mcp_server.py`](src/parent_check/mcp_server.py) |
 | `relate pull` / `relate push` (Query API) | Pull one group from a central Neo4j into a local file, check it offline, push findings back. Run against real Neo4j 2026.10.2 | [`sync.py`](src/parent_check/sync.py), [`docs/neo4j-run.md`](docs/neo4j-run.md) |
-| `@relate/relate-wasm` | The same `.cypher` files in the browser on an 11k-company slice | [`web/`](web/) |
+| `@relate/relate-wasm` | The same `.cypher` files in the browser on a 12k-company slice, including suggested-fix tests and a history view | [`web/`](web/) |
 | MCP | Agent tools over the same queries | [`mcp_server.py`](src/parent_check/mcp_server.py) |
 
 Every answer in every surface (CLI, MCP, web page, tests) comes from a file in [`src/parent_check/queries/`](src/parent_check/queries/).
@@ -113,7 +115,7 @@ Tools: `search_entity`, `check_parent`, `group_members`, `connect_entities`, `wh
 
 - **Persistent store:** [`store/gleif.rl`](store/gleif.rl), with source URLs and counts in [`store/gleif.json`](store/gleif.json).
 - **History store:** [`store/history.rl`](store/history.rl) (three publishes), counts in [`store/history.json`](store/history.json).
-- Browser slice: [`web/data/`](web/data/) (11k companies: every flagged one with its chains, plus a few large groups).
+- Browser slice: [`web/data/`](web/data/) (12k companies: every flagged one with its chains, the groups they name, and a few large groups; `history.json` for the ANZ history view).
 - Evaluations: [`eval/`](eval/). Raw GLEIF files are not committed (`data/` is rebuilt by `fetch`).
 
 ## For judges
@@ -129,7 +131,7 @@ Tools: `search_entity`, `check_parent`, `group_members`, `connect_entities`, `wh
 ## How we know it is right
 
 - **Two independent implementations agree.** [`reference.py`](src/parent_check/reference.py) applies the same rules in plain Python. A test (offline, from the committed store) checks that Cypher and Python give the same verdict for all 120,366 companies. This proves the Cypher does what the rules say; the source check above tests whether the rules find real problems.
-- **Browser = native.** The WebAssembly page gives the same verdicts as native Relate on all 6,913 companies in its slice ([`tests/web_parity.mjs`](tests/web_parity.mjs)).
+- **Browser = native.** The WebAssembly page gives the same verdicts as native Relate on all 7,784 checked companies in its slice, and the suggested-fix numbers match native ([`tests/web_parity.mjs`](tests/web_parity.mjs)).
 - **Past = past.** The history store's verdicts at each of the three dates match the Python audit run on that date's files, pair for pair.
 - **Pulled group = full register.** Verdicts on a group pulled through `relate pull` from real Neo4j equal the full store's for Ventient, Tata Sons, Goldman Sachs and Morgan Stanley.
 - **Agents.** Same questions, model and prompt; only the tools differ: the public GLEIF REST API, or Parent Check's tools over Relate. On group and what-if questions the API agent needs a median of 20 to 46 tool calls (up to 250 calls or 5 minutes); with the graph it needs 2 to 3. Accuracy was close (Haiku 99% vs 100%, Sonnet 97% vs 100%), because a patient agent can walk the API one company at a time. 204 runs ([`eval/agent/results.md`](eval/agent/results.md)).

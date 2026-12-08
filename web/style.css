@@ -362,3 +362,40 @@ pre { margin: 0; overflow: auto; font: 400 0.8125rem/1.55 var(--mono); }
 @media (max-width: 700px) { .scrollhint { display: block; } }
 
 .fznote { padding: 10px 16px; font-size: 0.875rem; color: var(--muted); background: var(--paper-2); }
+
+/* add-link and history pictures */
+.mk-g { fill: var(--ok); }
+.ge.add { stroke: var(--ok); stroke-width: 3; }
+.ge.gone { stroke: var(--live); stroke-width: 2; stroke-dasharray: 6 5; }
+.el.g { fill: var(--ok); font-weight: 600; }
+.gn.hn .tg.verd { fill: var(--c); font-weight: 600; font-size: 11.5px; }
+.gn.hn .tg.hv[data-v=""] { fill: var(--muted); }
+.gn.hn.flip .box { stroke: var(--c); stroke-width: 2.6; }
+.gn.hn.head .box { stroke: var(--ink); stroke-width: 1.6; }
+.chart.history { min-width: min(calc(var(--w) * 1px), 440px); }
+
+/* fixes, history */
+.fix-note { max-width: 70ch; }
+.fixblock { margin-top: 16px; }
+.fix-lead { font: 400 1.25rem/1.35 var(--serif); max-width: 62ch; }
+ol.cands { list-style: none; padding: 0; margin-top: 8px; }
+ol.cands li { display: flex; gap: 12px 20px; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+ol.cands .cname { background: none; border: 0; font-size: 1.125rem; }
+ol.cands p { max-width: 60ch; }
+ol.cands .ghost { flex: none; color: var(--accent); }
+.wi-sum2 { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.linktest { border-top-color: var(--ok) !important; }
+.linktest h3 { color: var(--ok) !important; }
+.tablewrap { overflow-x: auto; margin-top: 12px; }
+table.hist { border-collapse: collapse; width: 100%; max-width: 760px; }
+.hist th, .hist td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); text-align: left; font-weight: 400; }
+.hist thead th { font: 600 0.8125rem var(--sans); border-bottom: 1px solid var(--ink); }
+.hist .num { text-align: right; font: 500 1rem var(--mono); font-variant-numeric: tabular-nums; }
+.hist thead .num { font: 600 0.8125rem var(--mono); }
+.history h4 { margin-top: 16px !important; }
+@media (max-width: 620px) { ol.cands li { flex-direction: column; align-items: flex-start; } }
+@media (min-width: 1100px) { .demos ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 821px) and (max-width: 1099px) { .demos ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.demo[data-v="OK"] { --c: var(--ok); }
+
+@media (max-width: 520px) { .hist th, .hist td { padding-right: 6px; font-size: 0.875rem; } .hist thead th { font-size: 0.6875rem; } .hist .num { font-size: 0.875rem; } }

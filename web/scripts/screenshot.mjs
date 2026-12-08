@@ -18,7 +18,10 @@ const CASES = {
   "overshoot": "254900IEQ8586NMY0F81",
   "group-hsbc": "MLU0ZO3ML4LN2LL2TL39",
   "group-tata": "335800YLT7FVL71YN622",
+  "fix-list": "21380018R31CY58TNW27",
+  "history-anz": "JHE42UYNWWTJB8YTTU19",
 };
+const FIXLINK = "#/lei/21380018R31CY58TNW27/link/8945002Q8CO1BE22YD65/9845009C87FD8753EC91";
 const WHATIF = "#/lei/213800ERO439T4OK4R61/without/213800T2FNIBQHLJ2U02";
 const run = async (name, vp, steps, loadingShot) => {
   const ctx = await browser.newContext({ viewport: vp });
@@ -56,6 +59,7 @@ await run("desktop", { width: 1440, height: 900 }, async (p) => {
   for (const [k, lei] of Object.entries(CASES)) await open(p, "#/lei/" + lei, `${k}-1440.png`);
   await open(p, "#/lei/AAAAAAAAAAAAAAAAAA00", "unknown-lei-1440.png", false);
   await open(p, WHATIF, "whatif-1440.png");
+  await open(p, FIXLINK, "link-test-1440.png");
   await p.click(".cy >> nth=0 >> summary");
 }, "loading-1440.png");
 await run("mobile", { width: 390, height: 844 }, async (p) => {
@@ -69,6 +73,8 @@ await run("mobile", { width: 390, height: 844 }, async (p) => {
     console.log("mobile", k, "scrollWidth", (await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth])).join(" / "));
   }
   await open(p, WHATIF, "whatif-390.png");
+  await open(p, FIXLINK, "link-test-390.png");
+  await open(p, "#/lei/" + CASES["history-anz"], "history-anz-390.png");
   console.log("mobile whatif scrollWidth", (await p.evaluate(() => [document.documentElement.scrollWidth, innerWidth])).join(" / "));
 }, "loading-390.png");
 await browser.close();
