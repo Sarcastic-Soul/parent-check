@@ -94,7 +94,12 @@ def scratch_copy(store: Path | str = DEFAULT_STORE) -> Path:
     # MCP clients usually stop a stdio server with SIGTERM/SIGHUP. A normal exit can
     # hang on the worker thread, so delete the copy here and leave at once.
     # SIGKILL is covered by the sweep on the next start.
+    clone: list[subprocess.Popen] = []
+
     def _bye(*_):
+        for c in clone:  # a clone still running would re-create files after the delete
+            c.kill()
+            c.wait()
         shutil.rmtree(d, ignore_errors=True)
         os._exit(0)
 
@@ -103,13 +108,19 @@ def scratch_copy(store: Path | str = DEFAULT_STORE) -> Path:
             if signal.getsignal(sig) in (signal.SIG_DFL, None):
                 signal.signal(sig, _bye)
     dest = d / "scratch.rl"
+    part = d / "partial" / "scratch.rl"  # clone here, then rename: scratch.rl only ever appears complete
     env = os.environ | {"DO_NOT_TRACK": "1"}
-    res = subprocess.run([exe, "clone", str(store), str(dest)], env=env,
-                         stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-    if res.returncode != 0:
+    proc = subprocess.Popen([exe, "clone", str(store), str(part)], env=env,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    clone.append(proc)
+    _, err = proc.communicate()
+    clone.clear()
+    if proc.returncode != 0:
         shutil.rmtree(d, ignore_errors=True)
-        detail = (res.stderr.strip().splitlines() or ["unknown error"])[-1]
+        detail = (err.strip().splitlines() or ["unknown error"])[-1]
         raise PCError(f"relate clone failed for {store}: {detail}")
+    os.replace(part, dest)
+    shutil.rmtree(part.parent, ignore_errors=True)
     return dest
 
 
