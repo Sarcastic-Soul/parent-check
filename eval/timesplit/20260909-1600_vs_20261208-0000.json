@@ -1,0 +1,391 @@
+{
+  "old": "20260909-1600",
+  "new": "20261208-0000",
+  "pairs_old": 119203,
+  "pairs_new": 120366,
+  "by_verdict": {
+    "LIVE_CONFLICT": {
+      "n": 111,
+      "fixed": 17,
+      "same": 83,
+      "dropped": 4,
+      "reparented": 7,
+      "changed": 28,
+      "changed_pct": 25.23,
+      "changed_ci95_pct": [
+        18.07,
+        34.04
+      ],
+      "changed_not_dropped": 24,
+      "now": {
+        "OK": 17,
+        "LIVE_CONFLICT": 78,
+        "BENIGN_GAP": 3,
+        "dropped": 4,
+        "reparented": 7,
+        "STALE": 2
+      },
+      "changed_distinct_ultimates": 15,
+      "distinct_ultimates": 59,
+      "vs_control_changed": {
+        "diff": 0.2383846558229612,
+        "diff_lo": 0.15758732823963867,
+        "diff_hi": 0.31918198340628373,
+        "z": 21.291941393686784,
+        "p": 1.3482552438847967e-100,
+        "ratio": 18.190048545070653,
+        "ratio_lo": 13.155870422748176,
+        "ratio_hi": 25.150587185770465
+      },
+      "vs_control_changed_not_dropped": {
+        "diff": 0.2138158868279498,
+        "diff_lo": 0.13723297817765734,
+        "diff_hi": 0.29039879547824227,
+        "z": 44.14690450208251,
+        "p": 0.0,
+        "ratio": 90.0777273623989,
+        "ratio_lo": 62.00761429576141,
+        "ratio_hi": 130.85484837511817
+      },
+      "vs_control_by_ultimate": {
+        "diff": 0.22649609616983754,
+        "diff_lo": 0.11537614345964388,
+        "diff_hi": 0.3376160488800312,
+        "z": 10.517606072288345,
+        "p": 7.167145650559653e-26,
+        "ratio": 9.164612985967912,
+        "ratio_lo": 5.895101628089152,
+        "ratio_hi": 14.247444146233724
+      }
+    },
+    "STALE": {
+      "n": 2104,
+      "reparented": 43,
+      "same": 2018,
+      "dropped": 32,
+      "fixed": 11,
+      "changed": 86,
+      "changed_pct": 4.09,
+      "changed_ci95_pct": [
+        3.32,
+        5.02
+      ],
+      "changed_not_dropped": 54,
+      "now": {
+        "reparented": 43,
+        "STALE": 2003,
+        "LIVE_CONFLICT": 1,
+        "dropped": 32,
+        "OK": 11,
+        "BENIGN_GAP": 14
+      },
+      "changed_distinct_ultimates": 41,
+      "distinct_ultimates": 1049,
+      "vs_control_changed": {
+        "diff": 0.02700692828553787,
+        "diff_lo": 0.018519405218752012,
+        "diff_hi": 0.03549445135232373,
+        "z": 10.319289381445403,
+        "p": 5.764823486764675e-25,
+        "ratio": 2.9474844413913037,
+        "ratio_lo": 2.382775454328729,
+        "ratio_hi": 3.6460273738598166
+      },
+      "vs_control_changed_not_dropped": {
+        "diff": 0.02326506985127731,
+        "diff_lo": 0.01650211914553735,
+        "diff_hi": 0.030028020557017268,
+        "z": 19.936259983844984,
+        "p": 1.9727434673276358e-88,
+        "ratio": 10.69244886347867,
+        "ratio_lo": 8.01185879764036,
+        "ratio_hi": 14.269904848020806
+      },
+      "vs_control_by_ultimate": {
+        "diff": 0.011343650741584648,
+        "diff_lo": -0.0005044833328184343,
+        "diff_hi": 0.02319178481598773,
+        "z": 2.1934396641883884,
+        "p": 0.028275717215990176,
+        "ratio": 1.4089099976521373,
+        "ratio_lo": 1.0373493435352705,
+        "ratio_hi": 1.9135572735017143
+      }
+    },
+    "BENIGN_GAP": {
+      "n": 2562,
+      "same": 2466,
+      "reparented": 8,
+      "dropped": 62,
+      "fixed": 26,
+      "changed": 96,
+      "changed_pct": 3.75,
+      "changed_ci95_pct": [
+        3.08,
+        4.55
+      ],
+      "changed_not_dropped": 34,
+      "now": {
+        "BENIGN_GAP": 2464,
+        "reparented": 8,
+        "dropped": 62,
+        "OK": 26,
+        "STALE": 2
+      },
+      "changed_distinct_ultimates": 50,
+      "distinct_ultimates": 664,
+      "vs_control_changed": {
+        "diff": 0.02360312956602513,
+        "diff_lo": 0.016218109761198155,
+        "diff_hi": 0.030988149370852106,
+        "z": 9.922478593807416,
+        "p": 3.3239747903795995e-23,
+        "ratio": 2.7020346450355874,
+        "ratio_lo": 2.207246298823552,
+        "ratio_hi": 3.307737440476839
+      },
+      "vs_control_changed_not_dropped": {
+        "diff": 0.010870552735074722,
+        "diff_lo": 0.006430411424184177,
+        "diff_hi": 0.015310694045965266,
+        "z": 10.60668058450853,
+        "p": 2.7743073824904136e-26,
+        "ratio": 5.528775420662462,
+        "ratio_lo": 3.8796601136495266,
+        "ratio_hi": 7.8788751480003265
+      },
+      "vs_control_by_ultimate": {
+        "diff": 0.04756001285352143,
+        "diff_lo": 0.02741849094813074,
+        "diff_hi": 0.06770153475891212,
+        "z": 7.2875331065242195,
+        "p": 3.156817489709903e-13,
+        "ratio": 2.714418504880055,
+        "ratio_lo": 2.065133858305966,
+        "ratio_hi": 3.5678403073006195
+      }
+    },
+    "CYCLE": {
+      "n": 5,
+      "dropped": 2,
+      "same": 3,
+      "changed": 2,
+      "changed_pct": 40.0,
+      "changed_ci95_pct": [
+        11.76,
+        76.93
+      ],
+      "changed_not_dropped": 0,
+      "now": {
+        "dropped": 2,
+        "CYCLE": 3
+      },
+      "changed_distinct_ultimates": 2,
+      "distinct_ultimates": 5
+    },
+    "OVERSHOOT": {
+      "n": 270,
+      "same": 238,
+      "reparented": 26,
+      "dropped": 6,
+      "changed": 32,
+      "changed_pct": 11.85,
+      "changed_ci95_pct": [
+        8.52,
+        16.25
+      ],
+      "changed_not_dropped": 26,
+      "now": {
+        "OVERSHOOT": 230,
+        "reparented": 26,
+        "dropped": 6,
+        "OK": 8
+      },
+      "changed_distinct_ultimates": 18,
+      "distinct_ultimates": 159,
+      "vs_control_changed": {
+        "diff": 0.1046509220892275,
+        "diff_lo": 0.0660912672801933,
+        "diff_hi": 0.1432105768982617,
+        "z": 14.56013185311041,
+        "p": 5.0360576211026414e-48,
+        "ratio": 8.54643550689034,
+        "ratio_lo": 6.150662998333728,
+        "ratio_hi": 11.875396179765266
+      },
+      "vs_control_changed_not_dropped": {
+        "diff": 0.09389596690802987,
+        "diff_lo": 0.05870767648208129,
+        "diff_hi": 0.12908425733397844,
+        "z": 30.135481758260994,
+        "p": 1.6623135724774368e-199,
+        "ratio": 40.11795079751284,
+        "ratio_lo": 27.323780449520108,
+        "ratio_hi": 58.902902516182685
+      },
+      "vs_control_by_ultimate": {
+        "diff": 0.08546635520405564,
+        "diff_lo": 0.03618840941063562,
+        "diff_hi": 0.13474430099747567,
+        "z": 6.505655586968424,
+        "p": 7.735527341521041e-11,
+        "ratio": 4.080846537147976,
+        "ratio_lo": 2.6301618775758353,
+        "ratio_hi": 6.331666731897745
+      }
+    },
+    "OK": {
+      "n": 114151,
+      "same": 112568,
+      "dropped": 1309,
+      "reparented": 203,
+      "broke": 71,
+      "changed": 1583,
+      "changed_pct": 1.39,
+      "changed_ci95_pct": [
+        1.32,
+        1.46
+      ],
+      "changed_not_dropped": 274,
+      "now": {
+        "OK": 112550,
+        "dropped": 1309,
+        "reparented": 203,
+        "LIVE_CONFLICT": 22,
+        "STALE": 26,
+        "OVERSHOOT": 18,
+        "BENIGN_GAP": 23
+      },
+      "changed_distinct_ultimates": 1011,
+      "distinct_ultimates": 36444
+    }
+  },
+  "examples_fixed_live_conflict": [
+    {
+      "child": "2138007OHYP5BK59Q632",
+      "ultimate": "213800T9Y5XCOVRZ4Y57",
+      "old_chain": [
+        "213800UBOO1UXZFFL982"
+      ],
+      "new_chain": [
+        "213800UBOO1UXZFFL982",
+        "213800T9Y5XCOVRZ4Y57"
+      ],
+      "old_direct": [
+        "213800UBOO1UXZFFL982"
+      ],
+      "new_direct": [
+        "213800UBOO1UXZFFL982"
+      ],
+      "new_ultimate": [
+        "213800T9Y5XCOVRZ4Y57"
+      ],
+      "name": "LAND POWER S.R.L."
+    },
+    {
+      "child": "213800D6OT2RCAU2Q151",
+      "ultimate": "213800T9Y5XCOVRZ4Y57",
+      "old_chain": [
+        "213800UBOO1UXZFFL982"
+      ],
+      "new_chain": [
+        "213800UBOO1UXZFFL982",
+        "213800T9Y5XCOVRZ4Y57"
+      ],
+      "old_direct": [
+        "213800UBOO1UXZFFL982"
+      ],
+      "new_direct": [
+        "213800UBOO1UXZFFL982"
+      ],
+      "new_ultimate": [
+        "213800T9Y5XCOVRZ4Y57"
+      ],
+      "name": "\u0391\u0399\u039f\u039b\u0399\u039a\u039f \u03a0\u0391\u03a1\u039a\u039f \u039a\u039f\u03a5\u039a\u039f\u03a5\u039b\u0399 \u039c\u039f\u039d\u039f\u03a0\u03a1\u039f\u03a3\u03a9\u03a0\u0397 \u0391\u039d\u03a9\u039d\u03a5\u039c\u0397 \u0395\u03a4\u0391\u0399\u03a1\u0395\u0399\u0391 \u03a0\u0391\u03a1\u0391\u0393\u03a9\u0393\u0397\u03a3 \u039a\u0391\u0399 \u0395\u039c\u03a0\u039f\u03a1\u0399\u0391\u03a3 \u0395\u039d\u0395\u03a1\u0393\u0395\u0399\u0391\u03a3"
+    },
+    {
+      "child": "213800WDJNEJ2NZ9H306",
+      "ultimate": "213800T9Y5XCOVRZ4Y57",
+      "old_chain": [
+        "213800UBOO1UXZFFL982"
+      ],
+      "new_chain": [
+        "213800UBOO1UXZFFL982",
+        "213800T9Y5XCOVRZ4Y57"
+      ],
+      "old_direct": [
+        "213800UBOO1UXZFFL982"
+      ],
+      "new_direct": [
+        "213800UBOO1UXZFFL982"
+      ],
+      "new_ultimate": [
+        "213800T9Y5XCOVRZ4Y57"
+      ],
+      "name": "\u03a6\u039f\u0399\u0392\u0397 \u0395\u039d\u0395\u03a1\u0393\u0395\u0399\u0391\u039a\u0397 \u039c\u039f\u039d\u039f\u03a0\u03a1\u039f\u03a3\u03a9\u03a0\u0397 \u0391\u039d\u03a9\u039d\u03a5\u039c\u0397 \u0395\u03a4\u0391\u0399\u03a1\u0395\u0399\u0391"
+    },
+    {
+      "child": "213800Z6LFUOLRDJMG46",
+      "ultimate": "213800T9Y5XCOVRZ4Y57",
+      "old_chain": [
+        "213800UBOO1UXZFFL982"
+      ],
+      "new_chain": [
+        "213800UBOO1UXZFFL982",
+        "213800T9Y5XCOVRZ4Y57"
+      ],
+      "old_direct": [
+        "213800UBOO1UXZFFL982"
+      ],
+      "new_direct": [
+        "213800UBOO1UXZFFL982"
+      ],
+      "new_ultimate": [
+        "213800T9Y5XCOVRZ4Y57"
+      ],
+      "name": "\u0391\u039d\u0395\u039c\u039f\u03a3 \u039c\u0391\u039d\u0397\u03a3 \u039c\u039f\u039d\u039f\u03a0\u03a1\u039f\u03a3\u03a9\u03a0\u0397 \u0391\u039d\u03a9\u039d\u03a5\u039c\u0397 \u0395\u03a4\u0391\u0399\u03a1\u0395\u0399\u0391"
+    },
+    {
+      "child": "391200OWNULAR9OHWS43",
+      "ultimate": "5299005PBRMP33GHX798",
+      "old_chain": [
+        "529900F7IHZ75MRRLV93"
+      ],
+      "new_chain": [
+        "529900F7IHZ75MRRLV93",
+        "5299005PBRMP33GHX798"
+      ],
+      "old_direct": [
+        "529900F7IHZ75MRRLV93"
+      ],
+      "new_direct": [
+        "529900F7IHZ75MRRLV93"
+      ],
+      "new_ultimate": [
+        "5299005PBRMP33GHX798"
+      ],
+      "name": "Hamburger Energiewerke GmbH"
+    },
+    {
+      "child": "815600760CBA5CAB8350",
+      "ultimate": "815600B6D9B24FA05447",
+      "old_chain": [
+        "815600FD1072DB9CF749"
+      ],
+      "new_chain": [
+        "815600FD1072DB9CF749",
+        "815600B6D9B24FA05447"
+      ],
+      "old_direct": [
+        "815600FD1072DB9CF749"
+      ],
+      "new_direct": [
+        "815600FD1072DB9CF749"
+      ],
+      "new_ultimate": [
+        "815600B6D9B24FA05447"
+      ],
+      "name": "\"A.D.R. - S.P.A.\""
+    }
+  ]
+}

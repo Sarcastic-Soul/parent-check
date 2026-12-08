@@ -1,0 +1,38 @@
+# OPTIONAL: a real Neo4j as the central registry. Not needed for the demo:
+# neo4j/serve-standin.sh does the same job with no Docker.
+#
+# Needs the HTTP Query API v2. `relate pull` works on neo4j:5.26; `relate push` sends
+# versioned typed JSON (application/vnd.neo4j.query.v1.2) that 5.26 answers with HTTP 415,
+# so the default is neo4j:2026. About 0.5 GB image, 0.5 GB data.
+#   neo4j/load.sh        # import data/csv/<stamp> and start the server
+name: parent-check-registry
+x-neo4j: &neo4j
+  image: ${NEO4J_IMAGE:-neo4j:2026}
+  environment:
+    NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-parent-check-demo}
+  volumes:
+    - data:/data
+    - ${CSV_DIR:-../data/csv/20261208-0000}:/import:ro
+    - ./schema.cypher:/schema.cypher:ro
+
+services:
+  # one-shot bulk import into the empty database (profile "load")
+  loader:
+    <<: *neo4j
+    profiles: ["load"]
+    entrypoint: ["neo4j-admin", "database", "import", "full", "neo4j", "--overwrite-destination",
+                 "--nodes=Entity=/import/entities.csv",
+                 "--relationships=DIRECT_PARENT=/import/direct.csv",
+                 "--relationships=ULTIMATE_PARENT=/import/ultimate.csv"]
+  neo4j:
+    <<: *neo4j
+    ports:
+      - "${NEO4J_HTTP_PORT:-7474}:7474"
+      - "${NEO4J_BOLT_PORT:-7687}:7687"
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p $${NEO4J_AUTH#neo4j/} 'RETURN 1' >/dev/null"]
+      interval: 5s
+      retries: 30
+
+volumes:
+  data:

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parent Check: who really owns this company?</title>
+<meta name="description" content="Check a company's direct-parent chain against its reported ultimate parent, using the public GLEIF ownership register in a graph database that runs in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%238a2a1b'/%3E%3Crect x='4' y='3' width='2' height='10' fill='%23f4f0e8'/%3E%3Crect x='4' y='3' width='7' height='2' fill='%23f4f0e8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="vendor/relate.js">
+</head>
+<body>
+<a class="skip" href="#main">Skip to results</a>
+<header class="top">
+  <div class="brand">
+    <h1>Parent Check</h1>
+    <p>Who really owns this company? Compare the ownership chain with the ultimate parent the company reports.</p>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite">Starting the database...</p>
+</header>
+
+<div class="shell">
+  <aside class="rail" aria-label="Find a company">
+    <form id="searchForm" role="search" autocomplete="off">
+      <label for="q">Company name or LEI</label>
+      <div class="field">
+        <span data-icon="magnifying-glass"></span>
+        <input id="q" name="q" type="search" placeholder="Try &quot;HSBC&quot; or &quot;Tata Sons&quot;" disabled>
+      </div>
+    </form>
+    <ol class="results" id="results" aria-label="Search results" hidden></ol>
+    <p class="hint" id="searchHint" hidden></p>
+
+    <section class="examples" aria-labelledby="exH">
+      <h2 id="exH">Real cases from the register</h2>
+      <ul id="chips"></ul>
+    </section>
+
+    <section class="examples" aria-labelledby="grH">
+      <h2 id="grH">Large groups</h2>
+      <ul id="groups"></ul>
+    </section>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <div id="summaryView"></div>
+    <article id="entityView" hidden></article>
+  </main>
+</div>
+
+<footer class="foot">
+  <p>Data: GLEIF Golden Copy relationship files, <span id="pubDate">...</span> (CC0). Not endorsed by GLEIF or Neo4j. Runs on <a href="https://relatedb.ai/">Relate</a> compiled to WebAssembly; nothing you type leaves your browser.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

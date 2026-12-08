@@ -1,0 +1,22 @@
+{
+  "name": "parent-check-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Parent Check in the browser: Relate WASM, in-memory slice of the GLEIF ownership register.",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "serve": "python3 -m http.server 8080",
+    "test": "node ../tests/web_parity.mjs"
+  },
+  "dependencies": {
+    "@relate/relate-wasm": "1.5.0"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "5.2.5",
+    "@fontsource/ibm-plex-sans": "5.2.5",
+    "@fontsource/newsreader": "5.2.5",
+    "@phosphor-icons/core": "2.1.1",
+    "playwright": "1.56.1"
+  }
+}

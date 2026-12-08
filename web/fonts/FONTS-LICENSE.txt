@@ -1,0 +1,4 @@
+Bundled fonts, all under the SIL Open Font License 1.1 (https://openfontlicense.org):
+- IBM Plex Sans and IBM Plex Mono, Copyright IBM Corp.
+- Newsreader, Copyright The Newsreader Project Authors (Production Type).
+Files are the latin subsets from the @fontsource npm packages.

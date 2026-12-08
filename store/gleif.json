@@ -1,0 +1,30 @@
+{
+  "source": {
+    "publish_date": "2026-12-08 00:00:00",
+    "rr": {
+      "url": "https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/08/1310555/20261208-0000-gleif-goldencopy-rr-golden-copy.csv.zip",
+      "record_count": 494820
+    },
+    "repex": {
+      "url": "https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/08/1310597/20261208-0000-gleif-goldencopy-repex-golden-copy.csv.zip",
+      "record_count": 6532113
+    },
+    "lei2": {
+      "url": "https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/08/1310510/20261208-0000-gleif-goldencopy-lei2-golden-copy.csv.zip",
+      "record_count": 3520171
+    }
+  },
+  "stats": {
+    "entities": 185456,
+    "direct": 127896,
+    "ultimate": 134075,
+    "branch": 163,
+    "with_exception": 64622,
+    "with_name": 185452
+  },
+  "import": {
+    "nodes": 185456,
+    "relationships": 262134,
+    "elapsed_ms": 1772
+  }
+}
