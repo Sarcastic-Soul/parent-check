@@ -24,6 +24,24 @@ def connect(store: Path | str = DEFAULT_STORE, read_only: bool = True):
     return relate.connect(str(store), read_only=read_only)
 
 
+SCRATCH_PREFIX = "parent-check-scratch-"
+
+
+def _sweep_stale_copies() -> None:
+    """Delete scratch copies left by processes that no longer exist (pid in the dir name)."""
+    import shutil
+    import tempfile
+
+    for d in Path(tempfile.gettempdir()).glob(f"{SCRATCH_PREFIX}*"):
+        try:
+            pid = int(d.name[len(SCRATCH_PREFIX):].split("-", 1)[0])
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            shutil.rmtree(d, ignore_errors=True)
+        except (ValueError, PermissionError, OSError):
+            continue
+
+
 def scratch_copy(store: Path | str = DEFAULT_STORE) -> Path:
     """A private writable copy of the store (via `relate clone`) in a temp dir.
 
@@ -33,11 +51,24 @@ def scratch_copy(store: Path | str = DEFAULT_STORE) -> Path:
     """
     import atexit
     import shutil
+    import signal
     import subprocess
     import tempfile
 
-    d = Path(tempfile.mkdtemp(prefix="parent-check-"))
+    _sweep_stale_copies()
+    d = Path(tempfile.mkdtemp(prefix=f"{SCRATCH_PREFIX}{os.getpid()}-"))
     atexit.register(shutil.rmtree, d, True)
+
+    # MCP clients usually stop a stdio server with SIGTERM/SIGHUP. A normal exit can
+    # hang on the worker thread, so delete the copy here and leave at once.
+    # SIGKILL is covered by the sweep on the next start.
+    def _bye(*_):
+        shutil.rmtree(d, ignore_errors=True)
+        os._exit(0)
+
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        if signal.getsignal(sig) in (signal.SIG_DFL, None):
+            signal.signal(sig, _bye)
     dest = d / "scratch.rl"
     env = os.environ | {"DO_NOT_TRACK": "1"}
     subprocess.run(["relate", "clone", str(store), str(dest)], check=True, env=env,

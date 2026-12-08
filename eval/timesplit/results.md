@@ -63,7 +63,7 @@ The per-pair test gives bigger ratios (for example 18x for LIVE_CONFLICT at 89 d
 - "Any change" mixes good outcomes (fixed) with neutral ones (a child leaving the data, reparenting). We do not know if a reparented pair is now right. The "excl. dropped" figures in the JSON leave out the children that left.
 - Only two old dates and one end date. We did not model time trends or GLEIF's own convergence rule.
 - STALE depends on Level 1 status at each date, so a STALE pair can leave STALE because a LEI was renewed, not because a link changed.
-- Today's publish is the only end point. The frozen flags (`frozen-20261208.csv`, 110 LIVE_CONFLICT and 2,055 STALE, sha256 in `frozen-20261208.sha256`) are meant to be checked again on Dec 11 with `recheck.py`, which gives a forward test where nothing was tuned after seeing the answer.
+- Today's publish is the only end point. The frozen flags (`frozen-20261208.csv`, 110 LIVE_CONFLICT and 2,055 STALE, sha256 in `frozen-20261208.sha256`) are meant to be checked again on Dec 11 with `recheck.py`, which gives a forward test where nothing was tuned after seeing the answer. These flags were frozen under the first rule set, before the BRANCH_GAP rule existed. Under the current rules 16 of the frozen items are explained by GLEIF branch links (12 LIVE_CONFLICT and 4 STALE) and would no longer be flagged. The recheck uses the frozen file as is; the rule change was not tuned on any later data.
 - Verdicts come from the pure-Python oracle (`reference.py`), not the Cypher audit.
 
 ## Reproduce

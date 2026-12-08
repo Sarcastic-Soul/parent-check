@@ -24,7 +24,7 @@ The two answers should agree: follow direct parents up and you should land on th
 
 **4,754 of 120,366 companies (3.9%) name an ultimate parent that is not on their own ownership chain.** A naive check flags all of them. Parent Check shows that most are harmless or stale, and leaves **98 live conflicts** for a person to read, each with its evidence path. Example: Glenkerie Wind Farm (GB) chains up through five UK companies to a holding company that reports its own owner as `NON_PUBLIC`, yet Glenkerie names a Luxembourg company as its ultimate parent.
 
-**Do these flags matter?** We ran the same rules on GLEIF's own published register from 89 days earlier. 15% of the live conflicts from then have since been fixed upstream (the missing link was added), against 1.4% of OK records that changed at all: about 9 times the background rate, counting one unit per ultimate parent ([details](eval/timesplit/results.md)). Today's flags are frozen with a SHA-256 ([`frozen-20261208.sha256`](eval/timesplit/frozen-20261208.sha256)) to re-check after the deadline.
+**Do these flags matter?** We ran the same rules on GLEIF's own published register from 89 days earlier. 15% of the live conflicts from then have since been fixed upstream (the missing link was added), against 1.4% of OK records that changed at all: about 9 times the background rate, counting one unit per ultimate parent ([details](eval/timesplit/results.md)). Today's flags are frozen with a SHA-256 ([`frozen-20261208.sha256`](eval/timesplit/frozen-20261208.sha256)) to re-check after the deadline. (They were frozen before the BRANCH_GAP rule was added; 16 of them are now explained by branch links.)
 
 The relationships that matter: `DIRECT_PARENT` chains (up to 9 hops), the `ULTIMATE_PARENT` claim, `BRANCH_OF` links to head offices, and reporting exceptions on the entity where a chain stops.
 
@@ -100,7 +100,7 @@ Rebuild from fresh GLEIF data (about 7 minutes, ~1 GB download, CC0):
 - **Browser = native.** The WebAssembly page gives the same verdicts as native Relate on all slice companies ([`tests/web_parity.mjs`](tests/web_parity.mjs)).
 - **Pulled group = full register.** Verdicts on a group pulled through `relate pull` equal the same group's verdicts in the full store (7 real groups tested).
 - **Time split against GLEIF's own later data**: see above and [`eval/timesplit/results.md`](eval/timesplit/results.md).
-- **Agents:** `<agent eval result>` ([`eval/agent/results.md`](eval/agent/results.md)).
+- **Agents:** Same questions, same model, same prompt; only the tools differ. Arm A gets the public GLEIF REST API, arm B gets the Parent Check MCP tools over the Relate graph, both through Claude Code headless with every built-in tool off. Accuracy is close: Haiku 99% (71/72) with the API vs 100% (72/72) with the graph; Sonnet 97% (29/30) vs 100% (30/30). Effort is not: on group and what-if questions the API arm needs a median of 20 to 46 tool calls and up to 250 calls or 5 minutes, the graph arm 2 to 3 calls and at most 29 s. 204 runs, $3.62 list price in total ([`eval/agent/results.md`](eval/agent/results.md)).
 
 ## Honest limits
 
