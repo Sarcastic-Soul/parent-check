@@ -63,7 +63,7 @@ Every answer in every surface (CLI, MCP, web page, tests) comes from a file in [
 
 ## Setup and run
 
-Prerequisites: Linux or macOS, [uv](https://docs.astral.sh/uv/) (it fetches Python 3.13 if you do not have it; 3.11+ works), and the Relate CLI 1.5.0:
+Prerequisites: Linux or macOS, [uv](https://docs.astral.sh/uv/) (it fetches Python 3.13 if you do not have it; 3.11+ works), and the Relate CLI (1.6.0 or 1.5.0; the store and Python package `relate-db` 1.6.0 work with both):
 
 ```bash
 curl -sSfL https://relatedb.ai/install.sh | bash      # Relate CLI (or: brew install relatedb/tap/relate)
@@ -148,7 +148,7 @@ Tools: `search_entity`, `check_parent`, `group_members`, `connect_entities`, `wh
 
 ## Tools and AI use
 
-- **Relate** 1.5.0 (CLI, Python `relate-db`, `@relate/relate-wasm`), Python 3.13, `mcp` 2.x, pytest, Node for the WebAssembly parity test, Neo4j 2026.10 community in Docker for the registry run.
+- **Relate** 1.6.0 (CLI and Python `relate-db`; also tested with the 1.5.0 CLI, which built the store), `@relate/relate-wasm`, Python 3.13, `mcp` 2.x, pytest, Node for the WebAssembly parity test, Neo4j 2026.10 community in Docker for the registry run.
 - **Data:** GLEIF Golden Copy Level 1, Level 2 relationship and reporting-exception files, CC0. Not endorsed by GLEIF or Neo4j.
 - **AI:** built with Claude Code (Anthropic Claude models), which wrote most of the code under my direction, ran the data checks, the source check and drafted docs. The agent test uses Claude models through Claude Code in headless mode; Parent Check itself needs no API key.
 - **Reused code:** none. Started 2026-12-08.

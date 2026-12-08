@@ -47,3 +47,27 @@ def test_stale_scratch_swept_after_kill(fixture_store):
     q.send_signal(signal.SIGTERM)
     q.wait(timeout=60)
     assert _mine(q.pid) == []
+
+
+def test_clone_in_unreadable_format_falls_back_to_plain_copy(fixture_store, monkeypatch, capsys):
+    """A newer `relate` CLI can clone into a format the installed relate-db cannot read
+    (seen when CI got CLI 1.6.0 with relate-db 1.5.0). The copy must still be usable."""
+    from parent_check import audit
+
+    def too_new(*a, **k):
+        raise RuntimeError("storage error: unsupported snapshot version 9")
+
+    monkeypatch.setattr(audit.relate, "connect", too_new)
+    dest = audit.scratch_copy(fixture_store)
+    assert dest.read_bytes() == Path(fixture_store).read_bytes()
+    assert "plain copy" in capsys.readouterr().err
+
+
+def test_other_open_errors_keep_the_clone(fixture_store, monkeypatch):
+    from parent_check import audit
+
+    def busy(*a, **k):
+        raise RuntimeError("database is locked")
+
+    monkeypatch.setattr(audit.relate, "connect", busy)
+    assert audit._opens(Path(fixture_store)) is True

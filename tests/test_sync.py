@@ -29,7 +29,14 @@ def _free_port() -> int:
 
 
 def _relate(*args):
-    subprocess.run(["relate", *args], check=True, capture_output=True, env={**__import__("os").environ, "DO_NOT_TRACK": "1"})
+    try:
+        subprocess.run(["relate", *args], check=True, capture_output=True, text=True,
+                       env={**__import__("os").environ, "DO_NOT_TRACK": "1"})
+    except subprocess.CalledProcessError as e:
+        if "unsupported snapshot version" in (e.stderr or ""):
+            pytest.skip("the `relate` CLI is older than relate-db and cannot read the test store "
+                        "(install the matching CLI to run the registry tests)")
+        raise
 
 
 @pytest.fixture(scope="module")

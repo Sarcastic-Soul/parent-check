@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 import shutil
 import threading
 import unicodedata
@@ -116,13 +117,38 @@ def scratch_copy(store: Path | str = DEFAULT_STORE) -> Path:
     clone.append(proc)
     _, err = proc.communicate()
     clone.clear()
+    if proc.returncode != 0 and _format_mismatch(err):
+        # An older `relate` CLI cannot read a store written by a newer relate-db.
+        print(f"note: this `relate` CLI cannot read {store} (CLI and Python package versions "
+              f"differ); using a plain copy", file=sys.stderr)
+        shutil.rmtree(part.parent, ignore_errors=True)
+        shutil.copyfile(store, dest)
+        return dest
     if proc.returncode != 0:
         shutil.rmtree(d, ignore_errors=True)
-        detail = (err.strip().splitlines() or ["unknown error"])[-1]
+        detail = (err.strip().splitlines() or ["unknown error"])[0]
         raise PCError(f"relate clone failed for {store}: {detail}")
     os.replace(part, dest)
     shutil.rmtree(part.parent, ignore_errors=True)
+    if not _opens(dest):
+        # A newer `relate` CLI can write a file format the installed Python package cannot
+        # read yet. The committed store is in a format it reads, so a plain byte copy works.
+        print(f"note: the `relate clone` copy uses a file format this relate-db cannot read "
+              f"(CLI and Python package versions differ); using a plain copy of {store}", file=sys.stderr)
+        shutil.copyfile(store, dest)
     return dest
+
+
+def _format_mismatch(err: str) -> bool:
+    return "unsupported snapshot version" in (err or "").lower()
+
+
+def _opens(path: Path) -> bool:
+    try:
+        relate.connect(str(path), read_only=True).close()
+        return True
+    except Exception as e:  # noqa: BLE001
+        return not _format_mismatch(str(e))  # only a format mismatch triggers the fallback
 
 
 MAX_LIMIT = 1000
