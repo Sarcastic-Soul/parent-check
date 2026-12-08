@@ -2,7 +2,7 @@
 
 Who really owns this company? Parent Check walks the global LEI ownership register (GLEIF, 185,456 legal entities) as a graph in Relate, checks each company's chain of direct parents against the ultimate parent it reports, and explains every mismatch with the path that proves it.
 
-- **Try it in the browser, no install:** `<GitHub Pages link>` (WebAssembly, nothing leaves your tab)
+- **Try it in the browser, no install:** https://sarcastic-soul.github.io/parent-check/ (WebAssembly, nothing leaves your tab)
 - **Demo video (2 min):** `<YouTube link>`
 - **Committed graph:** [`store/gleif.rl`](store/gleif.rl) (16 MB, single file)
 
@@ -53,7 +53,7 @@ Prerequisites: Linux or macOS, Python 3.11+, [uv](https://docs.astral.sh/uv/), a
 ```bash
 curl -sSfL https://relatedb.ai/install.sh | bash      # Relate CLI (or: brew install relatedb/tap/relate)
 export DO_NOT_TRACK=1                                 # turn off Relate's usage metrics
-git clone <repo> && cd parent-check
+git clone https://github.com/Sarcastic-Soul/parent-check && cd parent-check
 uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python -e '.[dev]'
 ```
 
