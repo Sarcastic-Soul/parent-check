@@ -5,7 +5,7 @@ Freeze (done once, on 2026-12-08):
     writes frozen-20261208.csv (child, ultimate, verdict; LIVE_CONFLICT + STALE, sorted)
     and frozen-20261208.sha256
 
-Re-check (on a newer publish, e.g. Dec 11):
+Re-check (on any newer publish):
   python eval/timesplit/recheck.py --new data/csv/<newer_stamp> [--old data/csv/20261208-0000]
     1. verifies the frozen file still matches its sha256
     2. for each frozen pair, finds its outcome in the newer publish:
