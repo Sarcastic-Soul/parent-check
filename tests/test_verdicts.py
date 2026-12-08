@@ -30,7 +30,7 @@ def test_group_chain_vs_field(conn):
 
 
 def test_search(conn):
-    hits = audit.rows(conn, "search", q="Gamma", limit=5)
+    hits = audit.rows(conn, "search", q="Gamma", text="gamma", pool=50, limit=5)
     assert {h["lei"] for h in hits} >= {"C1", "C2", "C9"}
 
 

@@ -25,7 +25,17 @@ def test_tools_registered():
 def test_check_parent(graph):
     r = mcp_server.check_parent("f1")
     assert r["verdict"] == "LIVE_CONFLICT"
-    assert mcp_server.check_parent("ZZ")["verdict"] == "NOT_IN_GRAPH"
+    assert mcp_server.check_parent("ZZZZZZZZZZZZZZZZZZ00")["verdict"] == "NOT_IN_GRAPH"
+
+
+def test_check_and_group_accept_names_and_reject_junk(graph):
+    r = mcp_server.check_parent("Phi Sub")
+    assert r["lei"] == "F1" and r["matchedName"] == "Phi Sub" and r["verdict"] == "LIVE_CONFLICT"
+    g = mcp_server.group_members("Alpha Top")
+    assert g["matchedName"] == "Alpha Top" and g["chainCount"] == 2
+    assert "empty" in mcp_server.check_parent("  ")["error"]
+    assert "no company name matches" in mcp_server.check_parent("qqqqxxxx")["error"]
+    assert "no company name matches" in mcp_server.group_members("qqqqxxxx")["error"]
 
 
 def test_search_and_group(graph):

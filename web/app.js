@@ -141,7 +141,9 @@ function buildTrie(paths) {
 function nodeLine(n, o) {
   const notes = [];
   if (o.isUltimate) notes.push(h("span", { class: "tag ult" }, "Reported ultimate parent"));
-  if (o.isTop) notes.push(h("span", { class: "tag top" }, o.top.directException
+  // The exception explains a chain that stops short of the reported ultimate parent. When the top IS the
+  // reported ultimate parent (an OK chain) it only confuses, e.g. "parent does not consolidate it".
+  if (o.isTop && !o.isUltimate) notes.push(h("span", { class: "tag top" }, o.top.directException
     ? `Top of chain: ${exc(o.top.directException)}`
     : "Top of chain: reports no parent"));
   for (const hq of o.top?.branchOf || []) notes.push(h("span", { class: "tag branch" }, "Branch of ",
@@ -666,13 +668,6 @@ const hintEl = $("#searchHint");
 const HINT = "The ID is the LEI, the 20-character global company ID.";
 let searchSeq = 0, timer = null;
 
-function rank(text, rows) {
-  const t = text.trim().toLowerCase();
-  return rows
-    .map((r) => ({ r, k: [(r.name || "").toLowerCase().startsWith(t) ? 0 : 1, (r.name || "").length] }))
-    .sort((a, b) => a.k[0] - b.k[0] || a.k[1] - b.k[1])
-    .map((x) => x.r);
-}
 const setHint = (text, bad = false, note = false) => { hintEl.textContent = text; hintEl.classList.toggle("bad", bad); hintEl.classList.toggle("note-on", note); };
 
 async function runSearch() {
@@ -688,7 +683,7 @@ async function runSearch() {
   }
   const res = await locked(() => api.search(text, 60));
   if (seq !== searchSeq) return;
-  const rows = (res.fuzzy ? res.rows : rank(text, res.rows)).slice(0, 12);
+  const rows = res.rows.slice(0, 12);  // already ranked by search.cypher
   const tokens = searchTokens(text);
   resultsEl.replaceChildren(...(res.fuzzy && rows.length ? [h("li", { class: "fznote" }, `No exact match for "${text}". Closest matches:`)] : []), ...rows.map((r) => {
     const v = sliceVerdict.get(r.lei);

@@ -32,9 +32,9 @@ A check that reads the field alone cannot see any of this; one that only compare
 
 - National Bank of Greece's 2025 annual report shows NBG Cyprus at 100% and Stopanska Banka at 94.64%. GLEIF removed both parent links between the November and December publishes, so 5 companies below them now point at a top owner their chain no longer reaches.
 - Companies House lists SoftBank Group Corp as the 75%+ owner of SoftBank Group Capital, where GLEIF's chain stops with "owner not made public".
-- One missing link above UK VENTIENT FINCO LIMITED accounts for 25 of the 98: 16 UK wind farms and 9 Spanish wind companies.
+- 25 of the 98 chains stop at UK VENTIENT FINCO LIMITED: 16 UK wind farms that name Lux Blue HoldCo as their ultimate parent and 9 Spanish wind companies that name IIF Int'l Holding, so two missing links explain a quarter of the list.
 
-**Does GLEIF fix them?** On GLEIF's own register from 89 days earlier, 25% of the unexplained conflicts had changed by today (15% fixed outright), against 1.4% of matching records. Counting one unit per group, that is 9.2 times the background rate (95% interval 5.9 to 14.3; [details](eval/timesplit/results.md)). Today's list is frozen with a SHA-256 ([`frozen-20261208.sha256`](eval/timesplit/frozen-20261208.sha256)) to re-check against a later publish.
+**Does GLEIF fix them?** On GLEIF's own register from 89 days earlier, 25% of the unexplained conflicts had changed by today (15% fixed outright), against 1.4% of matching records. Counting one unit per group, that is 9.2 times the background rate (95% interval 5.9 to 14.3; [details](eval/timesplit/results.md)). The flags as first computed (110 unexplained conflicts and 2,055 out-of-date records, before the foreign-branch rule explained 12 of the 110) are frozen with a SHA-256 ([`frozen-20261208.csv`](eval/timesplit/frozen-20261208.csv), [`.sha256`](eval/timesplit/frozen-20261208.sha256)) to re-check against a later publish.
 
 **Can it suggest the fix?** For each conflict, `pc suggest` lists the links that would close the gap: the reported ultimate parent itself, then members of its group. `pc whatif --add-link` tests one in a transaction. Back-tested on the September register, all 17 conflicts GLEIF later fixed were fixed with a link on our shortlist (16 of them straight to the ultimate parent). On today's 98, one suggested link per chain top would resolve 88 with no new conflicts; the 10 left are 9 companies under UK VENTIENT FINCO that name a second ultimate parent, and 1 with no candidate ([details](eval/suggest/results.md)). A hit is close to built in, since any fix must reach the reported parent; the value is the short list and the tested effect, not a prediction. The full list, grouped by chain top, with suggested links and source evidence: [`reports/live-conflicts-20261208.md`](reports/live-conflicts-20261208.md) (CSV alongside).
 
@@ -63,7 +63,7 @@ Every answer in every surface (CLI, MCP, web page, tests) comes from a file in [
 
 ## Setup and run
 
-Prerequisites: Linux or macOS, Python 3.11+, [uv](https://docs.astral.sh/uv/), and the Relate CLI 1.5.0:
+Prerequisites: Linux or macOS, [uv](https://docs.astral.sh/uv/) (it fetches Python 3.13 if you do not have it; 3.11+ works), and the Relate CLI 1.5.0:
 
 ```bash
 curl -sSfL https://relatedb.ai/install.sh | bash      # Relate CLI (or: brew install relatedb/tap/relate)
@@ -84,7 +84,7 @@ First results, on the committed store (no download, no API key):
                                                   # what changed in a group between two publishes
 .venv/bin/pc connect 549300ZHPISVPN0QZ116 549300VE1VLZB8T28366   # how two companies are linked
 .venv/bin/pc report                               # export the 98 unexplained conflicts to reports/ (md + csv, ~40 s)
-.venv/bin/python -m pytest -q                     # 200+ tests, incl. Cypher vs an independent Python audit on all 120,366
+.venv/bin/python -m pytest -q                     # 200+ tests (~4 min), incl. Cypher vs an independent Python audit on all 120,366
 ```
 
 Agent tools (MCP over stdio), for Claude Code or any MCP client. The `relate` CLI must be on the server's `PATH` (it is used for `relate clone`):
@@ -94,7 +94,7 @@ Agent tools (MCP over stdio), for Claude Code or any MCP client. The `relate` CL
   "args": ["-m", "parent_check.mcp_server", "--store", "/abs/path/parent-check/store/gleif.rl"]}}}
 ```
 
-Tools: `search_entity`, `check_parent`, `group_members`, `connect_entities`, `what_if_remove`, `suggest_fix`, `what_if_add_link`, `entity_history`, `group_diff`, `audit_summary`, `run_cypher` (read-only, 2 s limit).
+Tools: `search_entity`, `check_parent`, `group_members`, `connect_entities`, `what_if_remove`, `suggest_fix`, `what_if_add_link`, `entity_history`, `group_diff`, `audit_summary`, `run_cypher` (read-only, 2 s limit). `check_parent` and `group_members` take an LEI or a company name. Most calls return in well under a second; `audit_summary`, `what_if_*` and `suggest_fix` take 10 to 15 s, and the first history call about 30 s while it makes its private copy of the history store, so give the client a timeout of 60 s or more.
 
 <details>
 <summary>Central registry (Neo4j), browser page, rebuild from fresh GLEIF data</summary>

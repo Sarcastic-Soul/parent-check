@@ -123,6 +123,22 @@ def _clean(fn):
         return {"error": str(e)}
 
 
+LEI_RE = re.compile(r"^[A-Z0-9]{18}[0-9]{2}$")
+
+
+def _lei(c, text: str) -> tuple[str, str | None]:
+    """An LEI as given, or the best name match. Returns (lei, matched name or None)."""
+    t = (text or "").strip()
+    if not t:
+        raise audit.PCError("empty LEI or name")
+    if LEI_RE.match(t.upper()) or audit.entity_exists(c, t.upper()):
+        return t.upper(), None
+    hits, _ = audit.search_ex(c, t, limit=1)
+    if not hits:
+        raise audit.PCError(f"{t!r} is not an LEI and no company name matches it")
+    return hits[0]["lei"], hits[0]["name"]
+
+
 @mcp.tool()
 def search_entity(name: str, limit: int = 10) -> list[dict]:
     """Find legal entities by name (fulltext, accent-insensitive, tolerates one typo per word).
@@ -133,33 +149,37 @@ def search_entity(name: str, limit: int = 10) -> list[dict]:
 
 @mcp.tool()
 def check_parent(lei: str) -> dict:
-    """Check one entity (by 20-character LEI): walk its direct-parent chain, compare with the reported
+    """Check one entity (20-character LEI, or a company name: the best match is used): walk its direct-parent chain, compare with the reported
     ultimate parent, and return a verdict (OK, OVERSHOOT, BENIGN_GAP, BRANCH_GAP, STALE, LIVE_CONFLICT,
     CYCLE, NO_DIRECT, NO_ULTIMATE) with the reason and the chain as evidence."""
     def f(c):
-        res = audit.rows(c, "check", lei=lei.upper())
+        key, matched = _lei(c, lei)
+        extra = {"matchedName": matched} if matched else {}
+        res = audit.rows(c, "check", lei=key)
         if not res:
-            return {"lei": lei, "verdict": "NOT_IN_GRAPH",
-                    "reason": "This LEI reports no parent and is no one's parent in GLEIF Level 2"}
+            return {"lei": key, **extra, "verdict": "NOT_IN_GRAPH",
+                    "reason": "Not in the ownership graph: this LEI reports no parent and is no one's "
+                              "parent in GLEIF Level 2, or it is not a registered LEI"}
         v, why = audit.explain(res[0])
-        return {"lei": lei, "verdict": v, "reason": why, **res[0]}
-    return _g().run(f)
+        return {"lei": key, **extra, "verdict": v, "reason": why, **res[0]}
+    return _clean(lambda: _g().run(f))
 
 
 @mcp.tool()
 def group_members(lei: str, include_lists: bool = False) -> dict:
-    """Members of the group headed by `lei`, two ways: entities whose direct-parent chain reaches it
+    """Members of the group headed by `lei` (20-character LEI, or a company name: the best match is used), two ways: entities whose direct-parent chain reaches it
     (graph walk) vs entities that name it as ultimate parent (flat field). Shows who each way misses."""
     def f(c):
-        res = audit.rows(c, "group", lei=lei.upper())
+        key, matched = _lei(c, lei)
+        res = audit.rows(c, "group", lei=key)
         if not res:
-            return {"lei": lei, "error": "not in graph"}
-        r = res[0]
+            return {"lei": key, "error": "not in graph"}
+        r = res[0] if not matched else {"matchedName": matched, **res[0]}
         if not include_lists:
             r = {**r, "onlyChain": r["onlyChain"][:25], "onlyField": r["onlyField"][:25],
                  "onlyChainCount": len(r["onlyChain"]), "onlyFieldCount": len(r["onlyField"])}
         return r
-    return _g().run(f)
+    return _clean(lambda: _g().run(f))
 
 
 @mcp.tool()

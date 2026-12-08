@@ -357,7 +357,7 @@ LEI_RE = re.compile(r"^[A-Z0-9]{18}[0-9]{2}$")
 def resolve(conn, text: str) -> str:
     if LEI_RE.match(text.upper()):
         return text.upper()
-    hits = rows(conn, "search", q=text, limit=5)
+    hits = audit.search(conn, text, 5)
     if not hits:
         raise audit.PCError(f"no entity matches {text!r}")
     if len(hits) > 1 and sys.stderr.isatty():

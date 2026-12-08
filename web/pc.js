@@ -139,6 +139,41 @@ export function toFuzzy(text) {
   return searchTokens(text).map((w) => (w.length >= 3 ? `${w}~` : `${w}*`)).join(" ");
 }
 
+/** Fulltext hits ranked by search.cypher before the list is cut to `limit`. Same as SEARCH_POOL in audit.py. */
+export const SEARCH_POOL = 500;
+
+/** Lower case, accents removed: the same folding the name index uses. Mirrors audit._fold. */
+export const fold = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+
+/** Edits to turn a into b: insert, delete, replace, or swap two neighbours (each counts 1). Mirrors audit.edit_distance. */
+export function editDistance(a, b) {
+  let prev2 = null, prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] !== b[j - 1] ? 1 : 0));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
+    }
+    prev2 = prev; prev = cur;
+  }
+  return prev[b.length];
+}
+
+/** Typos allowed in a query word: none up to 3 letters, 1 for 4 to 7 letters, 2 for 8 or more. */
+export const maxEdits = (w) => (w.length <= 3 ? 0 : w.length <= 7 ? 1 : 2);
+
+/** Fuzzy-hit rule, same as audit.fuzzy_closeness. A hit stays only if at least one query word is
+ *  within its allowed typos of some word in the name. Returns [matched letters, total edits], or null to drop it. */
+export function fuzzyCloseness(tokens, name) {
+  const words = fold((String(name || "").match(/[\p{L}\p{N}_]+/gu) || []).join(" ")).split(" ").filter(Boolean);
+  let letters = 0, edits = 0;
+  for (const t of tokens.map(fold)) {
+    const best = Math.min(99, ...words.map((w) => editDistance(t, w)));
+    if (best <= maxEdits(t)) { letters += t.length; edits += best; }
+  }
+  return letters ? [letters, edits] : null;
+}
+
 export const clampLimit = (n, dflt = 12) => {
   const v = Number.parseInt(n, 10);
   return Number.isFinite(v) ? Math.max(1, Math.min(v, MAX_LIMIT)) : dflt;
@@ -151,15 +186,22 @@ export function makeApi(exec, queries) {
   const api = {
     queries,
     run,
-    /** Returns {rows, ms, fuzzy}. fuzzy is true when the exact search found nothing and the typo-tolerant retry ran. */
+    /** Returns {rows, ms, fuzzy}. Rows come ranked by search.cypher. fuzzy is true when the exact search found
+     *  nothing and the typo-tolerant retry ran; its hits are kept only if one query word is close to a word in
+     *  the name, and ordered by matched letters, fewer typos, bigger group (same as audit.search_ex). */
     async search(text, limit = 12) {
       const q = toFulltext(text);
       if (!q) return { rows: [], ms: 0, fuzzy: false };
       limit = clampLimit(limit);
-      const exact = await run("search", { q, limit });
+      const pool = Math.max(SEARCH_POOL, limit);
+      const plain = searchTokens(text).join(" ");
+      const exact = await run("search", { q, text: plain, pool, limit });
       if (exact.rows.length) return { ...exact, fuzzy: false };
-      const fz = await run("search", { q: toFuzzy(text), limit });
-      return { ...fz, ms: exact.ms + fz.ms, fuzzy: true };
+      const fz = await run("search", { q: toFuzzy(text), text: plain, pool, limit: pool });
+      const tokens = searchTokens(text);
+      const close = fz.rows.map((r, i) => ({ r, i, c: fuzzyCloseness(tokens, r.name) })).filter((x) => x.c);
+      close.sort((a, b) => b.c[0] - a.c[0] || a.c[1] - b.c[1] || (b.r.members || 0) - (a.r.members || 0) || a.i - b.i);
+      return { ...fz, rows: close.map((x) => x.r).slice(0, limit), ms: exact.ms + fz.ms, fuzzy: true };
     },
     /** Verdicts for the given children (or all, if leis is null). Rows: {child, ultimate, verdict}. */
     verdicts(leis = null) {

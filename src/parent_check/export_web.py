@@ -220,7 +220,7 @@ def export(store: Path, out: Path) -> dict:
 
     groups = []
     for term in GROUP_SEARCHES:
-        hits = audit.rows(conn, "search", q=term, limit=60)
+        hits = audit.search(conn, term, 60)
         best = None
         for h in hits:
             n = len(descendants(h["lei"], down))

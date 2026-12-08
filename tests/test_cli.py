@@ -71,6 +71,13 @@ def test_search_typo(fixture_store, capsys):
     assert json.loads(capsys.readouterr().out)[0]["lei"].startswith("A")
 
 
+def test_search_typo_with_no_close_word_finds_nothing(fixture_store, capsys):
+    run(fixture_store, "--json", "search", "Alpah", "zzqx")  # one close word is enough
+    assert json.loads(capsys.readouterr().out)[0]["lei"].startswith("A")
+    run(fixture_store, "--json", "search", "Qwerty", "zzqx")  # no word is close to any name: no junk list
+    assert json.loads(capsys.readouterr().out) == []
+
+
 def test_connect(fixture_store, capsys):
     run(fixture_store, "--json", "connect", "A1", "A3")
     r = json.loads(capsys.readouterr().out)

@@ -46,7 +46,7 @@ Today's GLEIF API gave the same answer as our snapshot for all 40 pairs (`api_ch
 
 **Orphan mortgage-bond issuers.** Twin Bridges 2023-2 and two Braccan Mortgage Funding issuers name Apollo as ultimate parent through Paratus AMC. Companies House shows each is owned by a holdings company that is itself owned by a corporate share-trustee firm. These look like orphan vehicles owned by a trustee, not Apollo subsidiaries. This is why a conflict is not always an error. We found no statement on how they are consolidated, so we label them LEGIT_STRUCTURE with medium confidence.
 
-Smaller notes: the ANZ pair is a real missing link, but U (Australia and New Zealand Banking Group) is itself only the middle layer, because ANZ Group Holdings has been the top since 2023. Fremtind's parent SpareBank 1 Gruppen holds 51.44% and treats it as a sub-group; GLEIF's `NATURAL_PERSONS` exception hides that.
+Smaller notes: the ANZ pair is a real missing link, but the reported ultimate parent (Australia and New Zealand Banking Group) is itself only the middle layer, because ANZ Group Holdings has been the top since 2023. Fremtind's parent SpareBank 1 Gruppen holds 51.44% and treats it as a sub-group; GLEIF's `NATURAL_PERSONS` exception hides that.
 
 ## Suggested README sentence
 
@@ -58,7 +58,7 @@ Do not write "98 errors". "The data cannot explain it" is what the flag says. Th
 
 - **One reviewer, an AI agent.** No second reader, so no agreement measure. Search results and fetched pages can be wrong or invented; the research agents each reported a page that failed or was read only through search results, and we marked those `[medium]` or UNCLEAR. A person should open the 17 `[strong]` sources before we call this settled.
 - **Public sources only.** UNCLEAR (25%) mostly means "private company, paid register". It is not evidence the data is right.
-- **Ownership versus consolidation.** GLEIF records accounting consolidation. A company can be owned by U yet absent from the chain because it is not consolidated, or the other way round. We counted ownership or group membership as a missing link; a stricter reading would move some `[medium]` items to LEGIT_STRUCTURE or UNCLEAR.
+- **Ownership versus consolidation.** GLEIF records accounting consolidation. A company can be owned by its reported ultimate parent yet absent from the chain because it is not consolidated, or the other way round. We counted ownership or group membership as a missing link; a stricter reading would move some `[medium]` items to LEGIT_STRUCTURE or UNCLEAR.
 - **The sample is not a simple random draw.** It caps big clusters and over-samples small groups. The re-weighted figures are a check, and their uncertainty is not given. The other 24 pairs under UK Ventient Finco (including the 9 Spanish ones) were not examined; the one sampled pair there (Blackstone Edge Wind Farm) is UNCLEAR.
 - **Check on the API is weak** (same publish). No claim of "fixed already" can be made yet.
 - **Coverage of this evidence.** 40 of 98 pairs from 40 chain tops; 46 chain tops exist in all.

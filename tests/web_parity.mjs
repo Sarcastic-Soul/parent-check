@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const web = join(root, "web");
 const { default: init, RelateDb } = await import(join(web, "vendor/relate.js"));
-const { loadSlice, makeApi, QUERY_NAMES, VERDICTS } = await import(join(web, "pc.js"));
+const { loadSlice, makeApi, QUERY_NAMES, VERDICTS, editDistance, maxEdits, fuzzyCloseness } = await import(join(web, "pc.js"));
 
 await init({ module_or_path: readFileSync(join(web, "vendor/relate_bg.wasm")) });
 const db = new RelateDb();
@@ -80,6 +80,29 @@ for (const g of slice.groups) {
   if (!hits.includes(g.lei)) searchMiss.push(g.search);
 }
 
+// ranking and the fuzzy-hit rule (same vectors as tests/test_search_rank.py)
+const rankBad = [];
+const top = async (q) => { const r = await api.search(q, 12); return { ...r, names: r.rows.map((x) => x.name) }; };
+const hsbc = await top("HSBC");
+if (hsbc.fuzzy || hsbc.names[0] !== "HSBC HOLDINGS PLC") rankBad.push(["HSBC first", hsbc.names.slice(0, 3)]);
+for (const q of ["HSBCC", "HSBCC typo"]) {
+  const r = await top(q);
+  if (!r.fuzzy || r.names[0] !== "HSBC HOLDINGS PLC" || r.names.includes("MYRO AS")) rankBad.push([q, r.names.slice(0, 3)]);
+}
+const gone = await top("xqzvw");
+if (gone.names.length) rankBad.push(["xqzvw", gone.names.slice(0, 3)]);
+const fz = await top("glenkeri wnd");
+if (!fz.fuzzy || fz.names[0] !== "GLENKERIE WIND FARM LIMITED") rankBad.push(["glenkeri wnd", fz.names.slice(0, 3)]);
+for (const [a, b, d] of [["hsbcc", "hsbc", 1], ["alpah", "alpha", 1], ["typo", "myro", 2], ["wnd", "wind", 1], ["", "abc", 3], ["same", "same", 0], ["glenkeri", "glenkerie", 1]])
+  if (editDistance(a, b) !== d) rankBad.push(["editDistance", a, b]);
+for (const [w, n] of [["ab", 0], ["wnd", 0], ["typo", 1], ["hsbcc", 1], ["siemens", 1], ["glenkeri", 2], ["osterich", 2]])
+  if (maxEdits(w) !== n) rankBad.push(["maxEdits", w]);
+for (const [t, name, want] of [
+  [["hsbcc"], "HSBC HOLDINGS PLC", [5, 1]], [["hsbcc", "typo"], "HSBC HOLDINGS PLC", [5, 1]], [["hsbcc", "typo"], "MYRO AS", null],
+  [["hsbcc"], "HUBCO", null], [["glenkeri", "wnd"], "GLENKERIE WIND FARM LIMITED", [8, 1]],
+  [["osterich"], "Siemens Aktiengesellschaft Österreich", [8, 2]], [["wnd"], "AIR PRODUCTS AND CHEMICALS", null]])
+  if (JSON.stringify(fuzzyCloseness(t, name)) !== JSON.stringify(want)) rankBad.push(["fuzzyCloseness", t, name]);
+
 const summary = {
   slice: { nodes: slice.nodes.length, direct: slice.direct.length, ultimate: slice.ultimate.length },
   children: want.size, mismatches, extraChildrenInWasm: extra, singleChecked: singleN, singleBad,
@@ -89,9 +112,9 @@ const summary = {
   whatIfExample: { ...ex, changed: exRun.changed.length, before: exBefore.verdict, after: exRun.result.verdict, ok: exOk },
   addLinkExample: { ...fx, candidates: undefined, wasm: { below: fixRun.entitiesBelow, before: fixRun.conflictsBefore, after: fixRun.conflictsAfter, resolved: fixRun.resolved, new: fixRun.newConflicts, candidatesMatch: candsOk, total: sugTop && sugTop.total }, ok: fixOk },
   edgesRestored: edgesBefore === edgesAfter, verdictsChangedAfterWhatIf: again,
-  searchMiss, sample: fail,
+  searchMiss, rankBad, sample: fail,
 };
 console.log(JSON.stringify(summary, null, 1));
 const ok = mismatches === 0 && extra === 0 && singleBad === 0 && edgesBefore === edgesAfter && again === 0 &&
-  searchMiss.length === 0 && exOk && fixOk && VERDICTS.length === parity.verdicts.length;
+  searchMiss.length === 0 && rankBad.length === 0 && exOk && fixOk && VERDICTS.length === parity.verdicts.length;
 process.exit(ok ? 0 : 1);

@@ -156,7 +156,8 @@ export function chainGraph(res, o = {}) {
     const tags = [];
     if (t === root && o.showVerdict) tags.push({ text: LABELS[verdict] || verdict, kind: "verd" });
     if (o.removed === n.lei) tags.push({ text: "Cut for this test", kind: "cut" });
-    if (isLeaf && top && top.directException && onChain.has(n.lei)) tags.push({ text: cap(exc(top.directException)), kind: "top" });
+    // Not on the reported ultimate parent: there the exception explains nothing and reads as a warning.
+    if (isLeaf && top && top.directException && onChain.has(n.lei) && !(ult && n.lei === ult.lei)) tags.push({ text: cap(exc(top.directException)), kind: "top" });
     if (isLeaf && top && top.category === "BRANCH" && !(top.branchOf || []).length && onChain.has(n.lei))
       tags.push({ text: "Branch, no head office reported", kind: "warn" });
     t.isUlt = !!ult && n.lei === ult.lei;

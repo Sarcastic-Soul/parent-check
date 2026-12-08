@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import threading
+import unicodedata
 from collections import Counter
 from functools import cache
 from pathlib import Path
@@ -146,16 +147,64 @@ def sanitize_query(text: str) -> list[str]:
     return tokens
 
 
+SEARCH_POOL = 500  # fulltext hits ranked by search.cypher before the list is cut to `limit`
+
+
+def _fold(text: str) -> str:
+    """Lower case, accents removed: the same folding the name index uses."""
+    return "".join(c for c in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(c))
+
+
+def edit_distance(a: str, b: str) -> int:
+    """Edits to turn a into b: insert, delete, replace, or swap two neighbours (each counts 1)."""
+    prev2, prev = None, list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        cur = [i] + [0] * len(b)
+        for j in range(1, len(b) + 1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] != b[j - 1]))
+            if i > 1 and j > 1 and a[i - 1] == b[j - 2] and a[i - 2] == b[j - 1]:
+                cur[j] = min(cur[j], prev2[j - 2] + 1)
+        prev2, prev = prev, cur
+    return prev[-1]
+
+
+def max_edits(word: str) -> int:
+    """Typos allowed in a query word: none up to 3 letters, 1 for 4 to 7 letters, 2 for 8 or more."""
+    return 0 if len(word) <= 3 else 1 if len(word) <= 7 else 2
+
+
+def fuzzy_closeness(tokens: list[str], name: str) -> tuple[int, int] | None:
+    """Fuzzy-hit rule. A hit stays only if at least one query word is within its allowed typos
+    of some word in the name. Returns (letters in the query words that matched, total edits), or
+    None to drop it. Longer matched words count more: they are the more telling part of a name."""
+    words = _fold(_LUCENE_JUNK.sub(" ", name or "")).split()
+    letters = edits = 0
+    for t in map(_fold, tokens):
+        best = min((edit_distance(t, w) for w in words), default=99)
+        if best <= max_edits(t):
+            letters += len(t)
+            edits += best
+    return (letters, edits) if letters else None
+
+
 def search_ex(conn, text: str, limit=10) -> tuple[list[dict], bool]:
-    """Fulltext name search with safe input. If nothing matches, retry each word as a
-    fuzzy term (`wind~`) so one typo does not return an empty list.
-    Returns (hits, fuzzy_used)."""
+    """Fulltext name search with safe input, ranked by search.cypher (name equals the query, then
+    group heads, then text score). If nothing matches, retry each word as a fuzzy term
+    (`wind~`) so one typo does not return an empty list. A fuzzy hit is kept only if one of the
+    query words is within a few typos of a word in its name (see fuzzy_closeness). Order: more
+    matched letters, fewer typos, bigger group, then the search.cypher order. Returns (hits, fuzzy_used)."""
     tokens = sanitize_query(text)
     n = clamp_limit(limit)
-    hits = rows(conn, "search", q=" ".join(tokens), limit=n)
+    pool = max(SEARCH_POOL, n)
+    plain = " ".join(t.lower() for t in tokens)
+    hits = rows(conn, "search", q=" ".join(tokens), text=plain, pool=pool, limit=n)
     if hits:
         return hits, False
-    return rows(conn, "search", q=" ".join(f"{t}~" if len(t) >= 3 else t for t in tokens), limit=n), True
+    fuzzy = rows(conn, "search", q=" ".join(f"{t}~" if len(t) >= 3 else t for t in tokens), text=plain,
+                 pool=pool, limit=pool)
+    close = [(c, h) for h in fuzzy if (c := fuzzy_closeness(tokens, h["name"]))]
+    close.sort(key=lambda x: (-x[0][0], x[0][1], -(x[1].get("members") or 0)))  # stable
+    return [h for _, h in close][:n], True
 
 
 def search(conn, text: str, limit=10) -> list[dict]:

@@ -1,6 +1,6 @@
 # Agent instructions: parent-check
 
-Hackathon entry for Relate by Neo4j (deadline 2026-12-12 07:30 IST). Plan: `../notes/build-plan.md`.
+Hackathon entry for Relate by Neo4j.
 
 - Python 3.13 venv at `.venv` (uv). Run tests: `DO_NOT_TRACK=1 .venv/bin/python -m pytest -q`.
 - Set `DO_NOT_TRACK=1` for every `relate` CLI call (Relate telemetry is on by default).
