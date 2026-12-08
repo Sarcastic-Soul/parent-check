@@ -16,9 +16,11 @@ neo4j/README.md) or `relate serve --http` on a copy of store/gleif.rl.
 Group of a head entity H (what the pull copies):
   members  = H, every entity whose direct-parent chain reaches H (<= hops),
              every entity that reports H as its ultimate parent
-  chain    = members plus all their direct-parent ancestors (upward closed, so
-             every verdict can be computed offline)
-  edges    = DIRECT_PARENT and ULTIMATE_PARENT edges that start at a chain node
+  chain    = members plus all their direct-parent ancestors, plus the head offices
+             of the chain's international branches (BRANCH_OF) and their direct-parent
+             ancestors (upward closed, so every verdict, BRANCH_GAP too, can be
+             computed offline)
+  edges    = DIRECT_PARENT, ULTIMATE_PARENT and BRANCH_OF edges that start at a chain node
 The pull query uses plain variable-length paths so it also runs on Neo4j 5.
 """
 
@@ -54,11 +56,18 @@ WITH h, byChain, collect(DISTINCT b) AS byField
 WITH byChain + byField + [h] AS ms
 UNWIND ms AS m
 MATCH (m)-[:DIRECT_PARENT*0..{hops}]->(x:Entity)
+WITH collect(DISTINCT x) AS xs
+UNWIND xs AS x0
+OPTIONAL MATCH (x0)-[:BRANCH_OF]->(b:Entity)
+WITH xs, collect(DISTINCT b) AS bs
+UNWIND xs + bs AS m2
+MATCH (m2)-[:DIRECT_PARENT*0..{hops}]->(x:Entity)
 WITH DISTINCT x
 """
 _EDGES = {
     "DIRECT_PARENT": "MATCH (x)-[r:DIRECT_PARENT]->(p:Entity) RETURN x, r, p",
     "ULTIMATE_PARENT": "MATCH (x)-[r:ULTIMATE_PARENT]->(p:Entity) RETURN x, r, p",
+    "BRANCH_OF": "MATCH (x)-[r:BRANCH_OF]->(p:Entity) RETURN x, r, p",
 }
 
 LOCAL_SCHEMA = [
@@ -98,6 +107,14 @@ def _need_registry_env(env: dict | None) -> None:
     missing = [k for k in ("NEO4J_URI", "NEO4J_USERNAME", "NEO4J_PASSWORD") if not e.get(k)]
     if missing:
         raise SyncError("registry credentials missing from environment: " + ", ".join(missing))
+
+
+def _need_store(path: Path | str, what: str = "file") -> Path:
+    """The pulled file must already exist. Opening a typo would silently create an empty store."""
+    p = Path(path)
+    if not p.exists():
+        raise SyncError(f"{p} not found: {what} must be an existing .rl made by `sync pull`")
+    return p
 
 
 def _check_lei(lei: str) -> str:
@@ -203,7 +220,7 @@ def check_offline(dest: Path | str, head: str | None = None, conn=None) -> dict:
     """
     own = conn is None
     if own:
-        conn = audit.connect(dest, read_only=False)
+        conn = audit.connect(_need_store(dest), read_only=False)  # writes the Findings: not read-only
     try:
         head = _check_lei(head) if head else read_head(conn)
         verdicts = group_verdicts(conn, head)
@@ -223,6 +240,7 @@ def check_offline(dest: Path | str, head: str | None = None, conn=None) -> dict:
                          "verdict": verdict, "reason": reason, "checkedAt": checked_at,
                          "tool": TOOL, "group": head})
         conn.execute("MATCH (f:Finding {group: $g, tool: $t}) DETACH DELETE f", {"g": head, "t": TOOL})
+        conn.execute("MATCH (m:PullMeta {head: $g}) SET m.checkedAt = $t", {"g": head, "t": checked_at})
         if rows:
             conn.execute(
                 "UNWIND $rows AS r "
@@ -240,6 +258,22 @@ def check_offline(dest: Path | str, head: str | None = None, conn=None) -> dict:
 FINDINGS_QUERY = f"MATCH (f:Finding {{tool: '{TOOL}'}})-[r:ABOUT]->(e:Entity) RETURN f, r, e"
 
 
+def _local_findings(dest: Path) -> tuple[int, bool]:
+    """(number of Finding nodes, whether `check` has run on this file). Opens read-only."""
+    import relate
+
+    try:
+        conn = relate.connect(str(dest), read_only=True)
+    except Exception as e:  # not a relate store, locked, ...
+        raise SyncError(f"cannot open {dest} read-only: {e}")
+    try:
+        n = next(iter(conn.execute("MATCH (f:Finding {tool: $t}) RETURN count(f) AS n", {"t": TOOL})))["n"]
+        checked = any(r["c"] for r in conn.execute("MATCH (m:PullMeta) RETURN m.checkedAt IS NOT NULL AS c"))
+    finally:
+        conn.close()
+    return n, checked
+
+
 def push_findings(dest: Path | str, dry_run: bool = True, env: dict | None = None,
                   allow_plaintext: bool = False) -> dict:
     """Push the Findings (and the entities they are about) to the registry.
@@ -249,6 +283,10 @@ def push_findings(dest: Path | str, dry_run: bool = True, env: dict | None = Non
     remote data. Returns the `relate push --json` report.
     """
     _need_registry_env(env)
+    dest = _need_store(dest)  # `relate push` would create an empty store and report 0 rows
+    n_findings, checked = _local_findings(dest)
+    if n_findings == 0 and not checked:
+        raise SyncError(f"{dest} has no Finding nodes and was never checked: run `sync check {dest}` first")
     uri = _env(env)["NEO4J_URI"]
     cmd = ["push", "--to", uri, "--database", str(dest), "--query", FINDINGS_QUERY,
            "--merge-key", "Finding:id", "--merge-key", "Entity:lei",
@@ -266,6 +304,8 @@ def push_findings(dest: Path | str, dry_run: bool = True, env: dict | None = Non
     except json.JSONDecodeError:
         raise SyncError(f"could not read the push report: {res.stdout[:300]!r}")
     report["seconds"] = round(time.perf_counter() - t0, 2)
+    if n_findings == 0:
+        report["warning"] = "no findings in the file (every verdict is OK): nothing to push"
     return report
 
 
@@ -332,7 +372,7 @@ def main(argv: list[str] | None = None) -> int:
             _print(push_findings(a.dest, dry_run=True, allow_plaintext=a.allow_plaintext))
             if a.real:
                 _print(push_findings(a.dest, dry_run=False, allow_plaintext=a.allow_plaintext))
-    except (SyncError, ValueError) as e:
+    except (SyncError, ValueError, audit.PCError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
     return 0

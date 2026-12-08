@@ -3,8 +3,9 @@
 #
 # Needs the HTTP Query API v2. `relate pull` works on neo4j:5.26; `relate push` sends
 # versioned typed JSON (application/vnd.neo4j.query.v1.2) that 5.26 answers with HTTP 415,
-# so the default is neo4j:2026. About 0.5 GB image, 0.5 GB data.
-#   neo4j/load.sh        # import data/csv/<stamp> and start the server
+# so the default is neo4j:2026 (community edition, tested: 2026.10.2).
+# Disk: image about 650 MB, data volume about 700 MB, CSV export about 40 MB.
+#   neo4j/load.sh        # CSVs from store/gleif.rl (or CSV_DIR=...), import, start the server
 name: parent-check-registry
 x-neo4j: &neo4j
   image: ${NEO4J_IMAGE:-neo4j:2026}
@@ -12,7 +13,7 @@ x-neo4j: &neo4j
     NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-parent-check-demo}
   volumes:
     - data:/data
-    - ${CSV_DIR:-../data/csv/20261208-0000}:/import:ro
+    - ${CSV_DIR:-../data/csv/store-export}:/import:ro
     - ./schema.cypher:/schema.cypher:ro
 
 services:
@@ -20,10 +21,8 @@ services:
   loader:
     <<: *neo4j
     profiles: ["load"]
-    entrypoint: ["neo4j-admin", "database", "import", "full", "neo4j", "--overwrite-destination",
-                 "--nodes=Entity=/import/entities.csv",
-                 "--relationships=DIRECT_PARENT=/import/direct.csv",
-                 "--relationships=ULTIMATE_PARENT=/import/ultimate.csv"]
+    # BRANCH_OF only when branch.csv exists (older data/csv folders have none)
+    entrypoint: ["sh", "-c", "set -e; B=; if [ -f /import/branch.csv ]; then B=--relationships=BRANCH_OF=/import/branch.csv; fi; exec neo4j-admin database import full neo4j --overwrite-destination --nodes=Entity=/import/entities.csv --relationships=DIRECT_PARENT=/import/direct.csv --relationships=ULTIMATE_PARENT=/import/ultimate.csv $$B"]
   neo4j:
     <<: *neo4j
     ports:

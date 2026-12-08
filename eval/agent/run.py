@@ -99,7 +99,7 @@ def write_configs() -> dict[str, Path]:
 
 
 def summarize_events(events: list[dict]) -> dict:
-    calls, errors, names, init_tools, text = {}, 0, [], None, None
+    calls, errors, init_tools = {}, 0, None
     result = None
     for e in events:
         t = e.get("type")

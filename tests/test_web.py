@@ -68,3 +68,12 @@ def test_wasm_verdicts_equal_native():
     out = json.loads(res.stdout)
     assert out["mismatches"] == 0 and out["extraChildrenInWasm"] == 0 and out["children"] > 1000
     assert out["edgesRestored"] and out["verdictsChangedAfterWhatIf"] == 0
+    assert out["whatIfExample"]["ok"] and out["whatIfExample"]["changed"] >= 3
+
+
+@NEEDS_SLICE
+def test_whatif_example_is_in_the_slice(slice_data):
+    """The page's what-if demo needs both owners in the slice (the parity script checks it changes verdicts)."""
+    leis = {n[0] for n in slice_data["nodes"]}
+    ex = slice_data["whatIf"]
+    assert ex["lei"] in leis and ex["removed"] in leis

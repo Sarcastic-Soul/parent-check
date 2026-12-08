@@ -14,7 +14,7 @@ ENTITIES = {
     # OVERSHOOT: B1 -> B2 -> B3, ultimate B2
     "B1": ("Beta Sub", "ISSUED", ""), "B2": ("Beta Mid", "ISSUED", ""), "B3": ("Beta Top", "ISSUED", ""),
     # BENIGN_GAP: C1 -> C2 (NO_LEI above it), ultimate C9; C2 also reports C9
-    "C1": ("Gamma Sub", "ISSUED", ""), "C2": ("Gamma Hold", "ISSUED", "NO_LEI"), "C9": ("Gamma Ultimate", "ISSUED", ""),
+    "C1": ("Gamma Sub", "ISSUED", ""), "C2": ("Gamma Hold", "ISSUED", "NO_LEI"), "C9": ("Gamma Österreich Ultimate", "ISSUED", ""),
     # STALE: D1 (LAPSED) -> D2, ultimate D9
     "D1": ("Delta Sub", "LAPSED", ""), "D2": ("Delta Top", "ISSUED", ""), "D9": ("Delta Elsewhere", "ISSUED", ""),
     # STALE via intermediate: E1 -> E2 (RETIRED) -> E3, ultimate E9
@@ -47,16 +47,21 @@ EXPECTED = {
 }
 
 
-def write_fixture_csvs(d: Path) -> Path:
+def write_fixture_csvs(d: Path, entities=None, direct=None, ultimate=None, branch=None) -> Path:
+    """CSVs for a tiny graph (default: the verdict-per-case fixture above)."""
+    entities = ENTITIES if entities is None else entities
+    direct = DIRECT if direct is None else direct
+    ultimate = ULTIMATE if ultimate is None else ultimate
+    branch = BRANCH if branch is None else branch
     d.mkdir(parents=True, exist_ok=True)
     with open(d / "entities.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["lei:ID(Entity)"] + [f"{c}:string" for c in ENTITY_FIELDS])
-        for lei, (name, reg, dexc) in ENTITIES.items():
+        for lei, (name, reg, dexc) in entities.items():
             vals = {"name": name, "country": "IN" if lei.startswith("A") else "US",
                     "regStatus": reg, "directException": dexc}
             w.writerow([lei] + [vals.get(c, "") for c in ENTITY_FIELDS])
-    for fname, edges in (("direct", DIRECT), ("ultimate", ULTIMATE), ("branch", BRANCH)):
+    for fname, edges in (("direct", direct), ("ultimate", ultimate), ("branch", branch)):
         with open(d / f"{fname}.csv", "w", newline="") as f:
             w = csv.writer(f)
             w.writerow([":START_ID(Entity)", ":END_ID(Entity)"] + [f"{c}:string" for c in REL_FIELDS])

@@ -30,16 +30,18 @@ export async function loadSlice(exec, slice, progress = () => {}) {
       progress(rel, Math.min(i + BATCH, edges.length), edges.length);
     }
   }
-  await exec("CREATE FULLTEXT INDEX entity_name IF NOT EXISTS FOR (e:Entity) ON EACH [e.name]");
+  // Accent folding, same as the store: "osterreich" finds "Österreich".
+  await exec("CREATE FULLTEXT INDEX entity_name IF NOT EXISTS FOR (e:Entity) ON EACH [e.name] " +
+             "OPTIONS {indexConfig: {`fulltext.analyzer`: 'standard-folding'}}");
   progress("indexes", 1, 1);
 }
 
-/** Plain-English labels. Codes are the product's own verdict names and stay as they are. */
+/** Plain-English labels. The verdict codes are the product's own names; the page shows them only in detail views. */
 export const LABELS = {
   OK: "Chain matches",
   OVERSHOOT: "Chain goes past the reported parent",
-  BENIGN_GAP: "Gap explained by an owner with no LEI",
-  BRANCH_GAP: "Gap explained by a branch and its head office",
+  BENIGN_GAP: "Gap explained: top owner has no ID",
+  BRANCH_GAP: "Gap explained: branch of a foreign head office",
   STALE: "Out-of-date record",
   LIVE_CONFLICT: "Unexplained conflict",
   CYCLE: "Ownership loop",
@@ -47,19 +49,40 @@ export const LABELS = {
   NO_DIRECT: "No direct parent reported",
 };
 
-/** One-line reason for a check.cypher row and its verdict. Mirrors audit.explain() in Python. */
+/** The three groups the summary uses. */
+export const GROUPS = [
+  { id: "fine", title: "Chain matches", blurb: "The reported ultimate parent is on the chain.", verdicts: ["OK", "OVERSHOOT"] },
+  { id: "explained", title: "Gap, but explained", blurb: "The two disagree, and a known reason covers it.", verdicts: ["BENIGN_GAP", "BRANCH_GAP", "STALE"] },
+  { id: "human", title: "Needs a human", blurb: "Nothing explains it. A person should look.", verdicts: ["LIVE_CONFLICT", "CYCLE"] },
+];
+
+/** GLEIF "reporting exception" codes in plain words (used in labels and tags). */
+export const EXCEPTIONS = {
+  NON_PUBLIC: "parent not made public",
+  NON_CONSOLIDATING: "parent does not consolidate it",
+  NATURAL_PERSONS: "owned by individuals",
+  NO_LEI: "owner has no ID",
+  NO_KNOWN_PERSON: "no known owner",
+  LEGAL_OBSTACLES: "law blocks reporting the parent",
+  CONSENT_NOT_OBTAINED: "parent did not consent",
+  DETRIMENT_NOT_EXCLUDED: "disclosure could cause harm",
+  BINDING_LEGAL_COMMITMENTS: "legal commitments block reporting",
+};
+export const exc = (code) => EXCEPTIONS[code] || String(code || "").toLowerCase().replace(/_/g, " ");
+
+/** One-line reason for a check.cypher row and its verdict. Mirrors audit.explain() in Python, in plain words. */
 export function explain(r, verdict) {
   const { entity: e, ultimate: u, tops, paths } = r;
   const nm = (x) => x.name || x.lei;
-  if (!u && !r.hasDirect) return ["NO_ULTIMATE", "This entity reports no parent at all, so it is the top of its group" +
-    (e.directException || e.ultimateException ? ` (exception: ${e.directException || e.ultimateException}).` : ".")];
-  if (!u) return ["NO_ULTIMATE", "No ultimate parent is reported for this entity" +
-    (e.ultimateException ? ` (exception: ${e.ultimateException}).` : ".")];
-  if (!r.hasDirect) return ["NO_DIRECT", "No direct parent is reported for this entity" +
-    (e.directException ? ` (exception: ${e.directException}).` : ".")];
+  if (!u && !r.hasDirect) return ["NO_ULTIMATE", "This company reports no parent at all, so it is the top of its group" +
+    (e.directException || e.ultimateException ? ` (${exc(e.directException || e.ultimateException)}).` : ".")];
+  if (!u) return ["NO_ULTIMATE", "No ultimate parent is reported for this company" +
+    (e.ultimateException ? ` (${exc(e.ultimateException)}).` : ".")];
+  if (!r.hasDirect) return ["NO_DIRECT", "No direct parent is reported for this company" +
+    (e.directException ? ` (${exc(e.directException)}).` : ".")];
   switch (verdict) {
     case "CYCLE":
-      return [verdict, "Following direct parents leads back to this entity. The register contains an ownership loop."];
+      return [verdict, "Following the direct parents leads back to this company. The register contains an ownership loop."];
     case "OK":
       return [verdict, `The direct-parent chain ends at ${nm(u)}, which is the reported ultimate parent.`];
     case "OVERSHOOT":
@@ -67,7 +90,7 @@ export function explain(r, verdict) {
     case "BENIGN_GAP": {
       const t = (tops || []).find((x) => x.directException && (x.ultimate || []).includes(u.lei));
       return [verdict, t
-        ? `The chain stops at ${nm(t)}, which reports no direct parent (${t.directException}) but names the same ultimate parent, ${nm(u)}.`
+        ? `The chain stops at ${nm(t)}, which reports no direct parent (${exc(t.directException)}) but names the same ultimate parent, ${nm(u)}.`
         : "The chain stops at an owner that reports no direct parent but names the same ultimate parent."];
     }
     case "BRANCH_GAP": {
@@ -88,7 +111,7 @@ export function explain(r, verdict) {
     default: {
       const hints = [];
       for (const t of tops || []) {
-        if (t.directException) hints.push(`the chain stops at ${nm(t)}, which reports ${t.directException} for its own parent but does not name the same ultimate parent`);
+        if (t.directException) hints.push(`the chain stops at ${nm(t)}, which says ${exc(t.directException)}, but it does not name the same ultimate parent`);
         if (t.category === "BRANCH" && !(t.branchOf || []).length) hints.push(`${nm(t)} is registered as a branch but reports no head office`);
       }
       return ["LIVE_CONFLICT", `Every record is live, yet ${nm(u)} is not on the direct-parent chain and no reporting exception explains it` +
@@ -97,11 +120,29 @@ export function explain(r, verdict) {
   }
 }
 
+export const MAX_LIMIT = 1000;
+const OPERATORS = new Set(["AND", "OR", "NOT"]);
+
+/** Safe search words. Mirrors audit.sanitize_query in Python: Lucene special characters become
+ *  spaces and bare AND / OR / NOT are dropped. Returns [] when nothing searchable is left. */
+export function searchTokens(text) {
+  return (String(text || "").match(/[\p{L}\p{N}_]+/gu) || []).filter((t) => !OPERATORS.has(t)).map((t) => t.toLowerCase());
+}
+
 /** Turn the free-text box into a fulltext query: every word as a prefix, all words required. */
 export function toFulltext(text) {
-  const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
-  return words.map((w) => `${w}*`).join(" AND ");
+  return searchTokens(text).map((w) => `${w}*`).join(" AND ");
 }
+
+/** If nothing matches, retry every word as a fuzzy term so one typo still finds something. */
+export function toFuzzy(text) {
+  return searchTokens(text).map((w) => (w.length >= 3 ? `${w}~` : `${w}*`)).join(" ");
+}
+
+export const clampLimit = (n, dflt = 12) => {
+  const v = Number.parseInt(n, 10);
+  return Number.isFinite(v) ? Math.max(1, Math.min(v, MAX_LIMIT)) : dflt;
+};
 
 export const LEI_RE = /^[A-Z0-9]{18}[0-9]{2}$/;
 
@@ -110,10 +151,15 @@ export function makeApi(exec, queries) {
   const api = {
     queries,
     run,
+    /** Returns {rows, ms, fuzzy}. fuzzy is true when the exact search found nothing and the typo-tolerant retry ran. */
     async search(text, limit = 12) {
       const q = toFulltext(text);
-      if (!q) return { rows: [], ms: 0 };
-      return run("search", { q, limit });
+      if (!q) return { rows: [], ms: 0, fuzzy: false };
+      limit = clampLimit(limit);
+      const exact = await run("search", { q, limit });
+      if (exact.rows.length) return { ...exact, fuzzy: false };
+      const fz = await run("search", { q: toFuzzy(text), limit });
+      return { ...fz, ms: exact.ms + fz.ms, fuzzy: true };
     },
     /** Verdicts for the given children (or all, if leis is null). Rows: {child, ultimate, verdict}. */
     verdicts(leis = null) {
@@ -142,12 +188,13 @@ export function makeApi(exec, queries) {
      */
     async whatIf(lei, removed) {
       const stmts = [];
-      const keep = async (cypher, params) => {
+      const keep = async (label, cypher, params) => {
         const r = await exec(cypher, params);
-        stmts.push({ cypher, ms: r.ms });
+        stmts.push({ label, cypher, ms: r.ms });
         return r;
       };
-      const edges = await keep(
+      const beforeResult = await api.check(lei);
+      const edges = await keep("1. save the links that touch the owner",
         "MATCH (a:Entity)-[:DIRECT_PARENT]->(b:Entity) WHERE a.lei = $lei OR b.lei = $lei RETURN a.lei AS a, b.lei AS b",
         { lei: removed });
       const below = await api.descendants(removed);
@@ -155,11 +202,11 @@ export function makeApi(exec, queries) {
       const before = leisBelow.length ? (await api.verdicts(leisBelow)).rows : [];
       let after = [], res = null;
       try {
-        await keep("MATCH (:Entity {lei: $lei})-[r:DIRECT_PARENT]-(:Entity) DELETE r", { lei: removed });
+        await keep("2. cut the links (then re-run the checks)", "MATCH (:Entity {lei: $lei})-[r:DIRECT_PARENT]-(:Entity) DELETE r", { lei: removed });
         res = await api.check(lei);
         after = leisBelow.length ? (await api.verdicts(leisBelow)).rows : [];
       } finally {
-        await keep(
+        await keep("3. put the links back",
           "UNWIND $rows AS r MATCH (a:Entity {lei: r[0]}), (b:Entity {lei: r[1]}) CREATE (a)-[:DIRECT_PARENT]->(b)",
           { rows: edges.rows.map((x) => [x.a, x.b]) });
       }
@@ -167,7 +214,7 @@ export function makeApi(exec, queries) {
       const changed = after
         .map((r) => ({ child: r.child, ultimate: r.ultimate, from: was.get(r.child + "|" + r.ultimate), to: r.verdict }))
         .filter((r) => r.from !== r.to);
-      return { result: res, removedEdges: edges.rows.length, below: leisBelow.length, checkedBelow: after.length, changed, stmts };
+      return { beforeResult, result: res, removedEdges: edges.rows.length, below: leisBelow.length, checkedBelow: after.length, changed, stmts };
     },
   };
   return api;

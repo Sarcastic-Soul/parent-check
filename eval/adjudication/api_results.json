@@ -1,0 +1,1110 @@
+{
+ "5493001RARH9G4TEWB39": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "5493001RARH9G4TEWB39",
+   "registration": "ISSUED",
+   "name": "FREMTIND LIVSFORSIKRING AS",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "HSA1LEEL3Z4C0T5M5X84",
+    "894500NS2U5TK4NVXX83"
+   ],
+   "rels": [
+    {
+     "from": "5493001RARH9G4TEWB39",
+     "to": "HSA1LEEL3Z4C0T5M5X84",
+     "status": "ACTIVE",
+     "validFrom": "2026-08-07T16:00:00Z"
+    },
+    {
+     "from": "HSA1LEEL3Z4C0T5M5X84",
+     "to": "894500NS2U5TK4NVXX83",
+     "status": "ACTIVE",
+     "validFrom": "2026-03-10T16:00:00Z"
+    }
+   ],
+   "ultimate": "5967007LIEEXZX8MRS16",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "894500NS2U5TK4NVXX83",
+   "top_direct_exception": "NATURAL_PERSONS",
+   "top_ultimate": null
+  }
+ },
+ "HSA1LEEL3Z4C0T5M5X84": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "HSA1LEEL3Z4C0T5M5X84",
+   "registration": "ISSUED",
+   "name": "FREMTIND FORSIKRING AS",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "894500NS2U5TK4NVXX83"
+   ],
+   "rels": [
+    {
+     "from": "HSA1LEEL3Z4C0T5M5X84",
+     "to": "894500NS2U5TK4NVXX83",
+     "status": "ACTIVE",
+     "validFrom": "2026-03-10T16:00:00Z"
+    }
+   ],
+   "ultimate": "5967007LIEEXZX8MRS16",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "894500NS2U5TK4NVXX83",
+   "top_direct_exception": "NATURAL_PERSONS",
+   "top_ultimate": null
+  }
+ },
+ "894500J9CD9VJXDBWR58": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "894500J9CD9VJXDBWR58",
+   "registration": "ISSUED",
+   "name": "ALCOWAVE ETHANOL PRIVATE LIMITED",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "984500362A08469F7443"
+   ],
+   "rels": [
+    {
+     "from": "894500J9CD9VJXDBWR58",
+     "to": "984500362A08469F7443",
+     "status": "ACTIVE",
+     "validFrom": "2026-09-02T08:00:00Z"
+    }
+   ],
+   "ultimate": "984500BE7B973DDA0750",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "984500362A08469F7443",
+   "top_direct_exception": "NATURAL_PERSONS",
+   "top_ultimate": null
+  }
+ },
+ "894500LH3570H5SY9I04": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "894500LH3570H5SY9I04",
+   "registration": "ISSUED",
+   "name": "BUILDING MATERIAL CORPORATION TRADING AS",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "98450051A868A1ABD802"
+   ],
+   "rels": [
+    {
+     "from": "894500LH3570H5SY9I04",
+     "to": "98450051A868A1ABD802",
+     "status": "ACTIVE",
+     "validFrom": "2026-11-25T00:00:00Z"
+    }
+   ],
+   "ultimate": "213800HGS4BXIH738Q37",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "98450051A868A1ABD802",
+   "top_direct_exception": "NATURAL_PERSONS",
+   "top_ultimate": null
+  }
+ },
+ "549300VE1VLZB8T28366": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "549300VE1VLZB8T28366",
+   "registration": "ISSUED",
+   "name": "ANZ BANK (KIRIBATI) LIMITED",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "5493005I1DYIAZTUYW36"
+   ],
+   "rels": [
+    {
+     "from": "549300VE1VLZB8T28366",
+     "to": "5493005I1DYIAZTUYW36",
+     "status": "ACTIVE",
+     "validFrom": "2026-12-05T00:00:00Z"
+    }
+   ],
+   "ultimate": "JHE42UYNWWTJB8YTTU19",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "5493005I1DYIAZTUYW36",
+   "top_direct_exception": "",
+   "top_ultimate": null
+  }
+ },
+ "549300ZHPISVPN0QZ116": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "549300ZHPISVPN0QZ116",
+   "registration": "ISSUED",
+   "name": "ANZ BANK (SAMOA) LTD",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "5493005I1DYIAZTUYW36"
+   ],
+   "rels": [
+    {
+     "from": "549300ZHPISVPN0QZ116",
+     "to": "5493005I1DYIAZTUYW36",
+     "status": "ACTIVE",
+     "validFrom": "2026-12-05T00:00:00Z"
+    }
+   ],
+   "ultimate": "JHE42UYNWWTJB8YTTU19",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "5493005I1DYIAZTUYW36",
+   "top_direct_exception": "",
+   "top_ultimate": null
+  }
+ },
+ "213800QUZCO8ZQY85V33": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "213800QUZCO8ZQY85V33",
+   "registration": "ISSUED",
+   "name": "CORTELIANS LIMITED",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "5493008QZPPHVJ8Q4F45"
+   ],
+   "rels": [
+    {
+     "from": "213800QUZCO8ZQY85V33",
+     "to": "5493008QZPPHVJ8Q4F45",
+     "status": "ACTIVE",
+     "validFrom": "2026-03-19T00:00:00Z"
+    }
+   ],
+   "ultimate": "5UMCZOEYKCVFAW8ZLO05",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "5493008QZPPHVJ8Q4F45",
+   "top_direct_exception": "",
+   "top_ultimate": null
+  }
+ },
+ "213800WVPDEV4OXRG757": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "213800WVPDEV4OXRG757",
+   "registration": "ISSUED",
+   "name": "PACOLIA HOLDINGS LIMITED",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "5493008QZPPHVJ8Q4F45"
+   ],
+   "rels": [
+    {
+     "from": "213800WVPDEV4OXRG757",
+     "to": "5493008QZPPHVJ8Q4F45",
+     "status": "ACTIVE",
+     "validFrom": "2026-03-20T00:00:00Z"
+    }
+   ],
+   "ultimate": "5UMCZOEYKCVFAW8ZLO05",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "5493008QZPPHVJ8Q4F45",
+   "top_direct_exception": "",
+   "top_ultimate": null
+  }
+ },
+ "213800YJZ7T8POL1LO47": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "213800YJZ7T8POL1LO47",
+   "registration": "ISSUED",
+   "name": "OVELICIUM LTD",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "5493008QZPPHVJ8Q4F45"
+   ],
+   "rels": [
+    {
+     "from": "213800YJZ7T8POL1LO47",
+     "to": "5493008QZPPHVJ8Q4F45",
+     "status": "ACTIVE",
+     "validFrom": "2026-03-20T00:00:00Z"
+    }
+   ],
+   "ultimate": "5UMCZOEYKCVFAW8ZLO05",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "5493008QZPPHVJ8Q4F45",
+   "top_direct_exception": "",
+   "top_ultimate": null
+  }
+ },
+ "213800VNPB8E93OV5C52": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "213800VNPB8E93OV5C52",
+   "registration": "ISSUED",
+   "name": "ДРУШТВО ЗА ЛИЗИНГ СТОПАНСКА ЛИЗИНГ ДООЕЛ СКОПЈЕ",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "549300YJCGVJY9R30103"
+   ],
+   "rels": [
+    {
+     "from": "213800VNPB8E93OV5C52",
+     "to": "549300YJCGVJY9R30103",
+     "status": "ACTIVE",
+     "validFrom": "2025-11-08T00:00:00Z"
+    }
+   ],
+   "ultimate": "5UMCZOEYKCVFAW8ZLO05",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "549300YJCGVJY9R30103",
+   "top_direct_exception": "",
+   "top_ultimate": null
+  }
+ },
+ "213800I6N42TMC2CCC49": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "213800I6N42TMC2CCC49",
+   "registration": "ISSUED",
+   "name": "ECCLESIASTICAL LIFE LIMITED",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "984500B92DA38B2FUE85"
+   ],
+   "rels": [
+    {
+     "from": "213800I6N42TMC2CCC49",
+     "to": "984500B92DA38B2FUE85",
+     "status": "ACTIVE",
+     "validFrom": "2026-05-19T00:00:00Z"
+    }
+   ],
+   "ultimate": "213800ZR882L6CN5DP33",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "984500B92DA38B2FUE85",
+   "top_direct_exception": "",
+   "top_ultimate": null
+  }
+ },
+ "2138006QP9OIWZ8XHY17": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "2138006QP9OIWZ8XHY17",
+   "registration": "ISSUED",
+   "name": "TWIN BRIDGES 2023-2 PLC",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "213800H8MT7I3Q8U8R54"
+   ],
+   "rels": [
+    {
+     "from": "2138006QP9OIWZ8XHY17",
+     "to": "213800H8MT7I3Q8U8R54",
+     "status": "ACTIVE",
+     "validFrom": "2026-10-28T00:00:00Z"
+    }
+   ],
+   "ultimate": "254900LMFT1CY9IYB476",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "213800H8MT7I3Q8U8R54",
+   "top_direct_exception": "NON_CONSOLIDATING",
+   "top_ultimate": null
+  }
+ },
+ "6354003DBF3NI8QJRR63": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "6354003DBF3NI8QJRR63",
+   "registration": "ISSUED",
+   "name": "BRACCAN MORTGAGE FUNDING 2025-1 PLC",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "213800H8MT7I3Q8U8R54"
+   ],
+   "rels": [
+    {
+     "from": "6354003DBF3NI8QJRR63",
+     "to": "213800H8MT7I3Q8U8R54",
+     "status": "ACTIVE",
+     "validFrom": "2026-09-29T00:00:00Z"
+    }
+   ],
+   "ultimate": "254900LMFT1CY9IYB476",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "213800H8MT7I3Q8U8R54",
+   "top_direct_exception": "NON_CONSOLIDATING",
+   "top_ultimate": null
+  }
+ },
+ "635400RGKRFPCFMYJF13": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "635400RGKRFPCFMYJF13",
+   "registration": "ISSUED",
+   "name": "BRACCAN MORTGAGE FUNDING 2024-1 PLC",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "213800H8MT7I3Q8U8R54"
+   ],
+   "rels": [
+    {
+     "from": "635400RGKRFPCFMYJF13",
+     "to": "213800H8MT7I3Q8U8R54",
+     "status": "ACTIVE",
+     "validFrom": "2026-10-31T00:00:00Z"
+    }
+   ],
+   "ultimate": "254900LMFT1CY9IYB476",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "213800H8MT7I3Q8U8R54",
+   "top_direct_exception": "NON_CONSOLIDATING",
+   "top_ultimate": null
+  }
+ },
+ "635400RKRNPGLTBBK217": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "635400RKRNPGLTBBK217",
+   "registration": "ISSUED",
+   "name": "Hawthorn Life Designated Activity Company",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "254900DPI9EOKAHVUL95"
+   ],
+   "rels": [
+    {
+     "from": "635400RKRNPGLTBBK217",
+     "to": "254900DPI9EOKAHVUL95",
+     "status": "ACTIVE",
+     "validFrom": "2023-05-07T00:00:00Z"
+    }
+   ],
+   "ultimate": "5493000C01ZX7D35SD85",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "254900DPI9EOKAHVUL95",
+   "top_direct_exception": "NON_CONSOLIDATING",
+   "top_ultimate": null
+  }
+ },
+ "31570020000000004542": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "31570020000000004542",
+   "registration": "ISSUED",
+   "name": "Duslo, a.s.",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "5299003Q6IYR4N7VSS97"
+   ],
+   "rels": [
+    {
+     "from": "31570020000000004542",
+     "to": "5299003Q6IYR4N7VSS97",
+     "status": "ACTIVE",
+     "validFrom": "2026-12-08T00:00:00Z"
+    }
+   ],
+   "ultimate": "31570010000000033560",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "5299003Q6IYR4N7VSS97",
+   "top_direct_exception": "NON_CONSOLIDATING",
+   "top_ultimate": null
+  }
+ },
+ "9695009N2L2BE30HAL29": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "9695009N2L2BE30HAL29",
+   "registration": "ISSUED",
+   "name": "PIERREMONT PV",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "969500PO0Y0SLUB6Y294"
+   ],
+   "rels": [
+    {
+     "from": "9695009N2L2BE30HAL29",
+     "to": "969500PO0Y0SLUB6Y294",
+     "status": "ACTIVE",
+     "validFrom": "2026-05-12T08:00:00Z"
+    }
+   ],
+   "ultimate": "9695002J9O64K6CV7G13",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "969500PO0Y0SLUB6Y294",
+   "top_direct_exception": "NON_CONSOLIDATING",
+   "top_ultimate": null
+  }
+ },
+ "335800EBHYYZIFZCFN44": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "335800EBHYYZIFZCFN44",
+   "registration": "ISSUED",
+   "name": "DENTSU MEDIA INDIA PRIVATE LIMITED",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "335800DUOLKL8QX2O627"
+   ],
+   "rels": [
+    {
+     "from": "335800EBHYYZIFZCFN44",
+     "to": "335800DUOLKL8QX2O627",
+     "status": "ACTIVE",
+     "validFrom": "2026-06-27T16:00:00Z"
+    }
+   ],
+   "ultimate": "5299007PBBE83ZLJZG91",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "335800DUOLKL8QX2O627",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "3358003B6QIOY7YM6L87": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "3358003B6QIOY7YM6L87",
+   "registration": "ISSUED",
+   "name": "MITHRAM MOBIKES LLP",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "335800O7E5788A23E952"
+   ],
+   "rels": [
+    {
+     "from": "3358003B6QIOY7YM6L87",
+     "to": "335800O7E5788A23E952",
+     "status": "ACTIVE",
+     "validFrom": "2026-06-27T16:00:00Z"
+    }
+   ],
+   "ultimate": "335800TIA16U6NMX4B72",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "335800O7E5788A23E952",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "3358002KXIYI1KREXQ82": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "3358002KXIYI1KREXQ82",
+   "registration": "ISSUED",
+   "name": "PRAVIZ DEVELOPERS PRIVATE LIMITED",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "335800VYDXC1FR6MZA58"
+   ],
+   "rels": [
+    {
+     "from": "3358002KXIYI1KREXQ82",
+     "to": "335800VYDXC1FR6MZA58",
+     "status": "ACTIVE",
+     "validFrom": "2026-10-14T16:00:00Z"
+    }
+   ],
+   "ultimate": "335800BG7A5W9DTMO919",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "335800VYDXC1FR6MZA58",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "391200S0HBZAJNZVCW47": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "391200S0HBZAJNZVCW47",
+   "registration": "ISSUED",
+   "name": "Vorwerk Home & Co. KmG",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "391200Y35LNZ2HBJVY24"
+   ],
+   "rels": [
+    {
+     "from": "391200S0HBZAJNZVCW47",
+     "to": "391200Y35LNZ2HBJVY24",
+     "status": "ACTIVE",
+     "validFrom": "2026-05-29T16:00:00Z"
+    }
+   ],
+   "ultimate": "529900J64YQRPAX4US18",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "391200Y35LNZ2HBJVY24",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "815600A50F4D13156749": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "815600A50F4D13156749",
+   "registration": "ISSUED",
+   "name": "ANDRITZ SOVEMA S.R.L.",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "5299000YZY0XD7FQBA51"
+   ],
+   "rels": [
+    {
+     "from": "815600A50F4D13156749",
+     "to": "5299000YZY0XD7FQBA51",
+     "status": "ACTIVE",
+     "validFrom": "2026-05-01T08:00:00Z"
+    }
+   ],
+   "ultimate": "549300VZKC61IR5U8G96",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "5299000YZY0XD7FQBA51",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "9845000C9YO8D2C88448": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "9845000C9YO8D2C88448",
+   "registration": "ISSUED",
+   "name": "GREEN ENERGY FOR STEEL S.R.L.",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "8156000962B2EB41FE28"
+   ],
+   "rels": [
+    {
+     "from": "9845000C9YO8D2C88448",
+     "to": "8156000962B2EB41FE28",
+     "status": "ACTIVE",
+     "validFrom": "2026-05-16T00:00:00Z"
+    }
+   ],
+   "ultimate": "8156004C7FA814FB1B98",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "8156000962B2EB41FE28",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "815600B9603957EBB576": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "815600B9603957EBB576",
+   "registration": "ISSUED",
+   "name": "ANGELSTAR S.R.L.",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "81560011DF7243CFC226"
+   ],
+   "rels": [
+    {
+     "from": "815600B9603957EBB576",
+     "to": "81560011DF7243CFC226",
+     "status": "ACTIVE",
+     "validFrom": "2026-03-14T08:00:00Z"
+    }
+   ],
+   "ultimate": "815600BFD5004E85D746",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "81560011DF7243CFC226",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "81560019620C3DDBE968": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "81560019620C3DDBE968",
+   "registration": "ISSUED",
+   "name": "\"HDI IMMOBILIARE SOCIETA' A RESPONSABILITA' LIMITATA\" IN FORMA ABBREVIATA \" HDI IMMOBILIARE S.R.L.\"",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "8156001D0E28EF769631"
+   ],
+   "rels": [
+    {
+     "from": "81560019620C3DDBE968",
+     "to": "8156001D0E28EF769631",
+     "status": "ACTIVE",
+     "validFrom": "2026-04-10T08:00:00Z"
+    }
+   ],
+   "ultimate": "529900F2F9VZ5FRROH89",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "8156001D0E28EF769631",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "815600AEC2CAFFF98A07": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "815600AEC2CAFFF98A07",
+   "registration": "ISSUED",
+   "name": "STRUTTURE S.R.L.",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "8156003871A00C025A44"
+   ],
+   "rels": [
+    {
+     "from": "815600AEC2CAFFF98A07",
+     "to": "8156003871A00C025A44",
+     "status": "ACTIVE",
+     "validFrom": "2026-10-16T08:00:00Z"
+    }
+   ],
+   "ultimate": "8156001ECEDBFC66FA93",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "8156003871A00C025A44",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "815600678DF100F08983": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "815600678DF100F08983",
+   "registration": "ISSUED",
+   "name": "ELIND S.P.A.",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "8156004487B697B4CF04"
+   ],
+   "rels": [
+    {
+     "from": "815600678DF100F08983",
+     "to": "8156004487B697B4CF04",
+     "status": "ACTIVE",
+     "validFrom": "2026-10-01T16:00:00Z"
+    }
+   ],
+   "ultimate": "815600FBB13D685DA487",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "8156004487B697B4CF04",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "815600E83E4D6D449409": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "815600E83E4D6D449409",
+   "registration": "ISSUED",
+   "name": "FALCONERI S.R.L.",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "8156004AEA21B6920283"
+   ],
+   "rels": [
+    {
+     "from": "815600E83E4D6D449409",
+     "to": "8156004AEA21B6920283",
+     "status": "ACTIVE",
+     "validFrom": "2026-04-17T08:00:00Z"
+    }
+   ],
+   "ultimate": "815600F29DE80D0CF610",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "8156004AEA21B6920283",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "81560041E335F08CC048": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "81560041E335F08CC048",
+   "registration": "ISSUED",
+   "name": "TEA S.P.A.",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "8156008125A8F90A8E74"
+   ],
+   "rels": [
+    {
+     "from": "81560041E335F08CC048",
+     "to": "8156008125A8F90A8E74",
+     "status": "ACTIVE",
+     "validFrom": "2026-12-01T08:00:00Z"
+    }
+   ],
+   "ultimate": "81560094BC17432B5D56",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "8156008125A8F90A8E74",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "549300REAEF28VHJJV39": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "549300REAEF28VHJJV39",
+   "registration": "ISSUED",
+   "name": "LEGNANO TEKNOELECTRIC COMPANY MIDDLE EAST FZCO",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "8156009DFAE71760A415"
+   ],
+   "rels": [
+    {
+     "from": "549300REAEF28VHJJV39",
+     "to": "8156009DFAE71760A415",
+     "status": "ACTIVE",
+     "validFrom": "2026-07-28T00:00:00Z"
+    }
+   ],
+   "ultimate": "8156005B1DDFFAE73938",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "8156009DFAE71760A415",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "6488DEWQ8N6939KN1370": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "6488DEWQ8N6939KN1370",
+   "registration": "ISSUED",
+   "name": "BLACKSTONE EDGE WIND FARM LIMITED",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "213800UXQK8ODDGLAB19",
+    "213800OGSE3XN3HYLZ95",
+    "6488MDGFG1232H9R2779",
+    "8945002Q8CO1BE22YD65"
+   ],
+   "rels": [
+    {
+     "from": "6488DEWQ8N6939KN1370",
+     "to": "213800UXQK8ODDGLAB19",
+     "status": "ACTIVE",
+     "validFrom": "2026-08-04T16:00:00Z"
+    },
+    {
+     "from": "213800UXQK8ODDGLAB19",
+     "to": "213800OGSE3XN3HYLZ95",
+     "status": "ACTIVE",
+     "validFrom": "2026-11-28T16:00:00Z"
+    },
+    {
+     "from": "213800OGSE3XN3HYLZ95",
+     "to": "6488MDGFG1232H9R2779",
+     "status": "ACTIVE",
+     "validFrom": "2026-11-28T16:00:00Z"
+    },
+    {
+     "from": "6488MDGFG1232H9R2779",
+     "to": "8945002Q8CO1BE22YD65",
+     "status": "ACTIVE",
+     "validFrom": "2026-04-13T16:00:00Z"
+    }
+   ],
+   "ultimate": "9845009C87FD8753EC91",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "8945002Q8CO1BE22YD65",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "894500EZ7HFDPWI4CR80": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "894500EZ7HFDPWI4CR80",
+   "registration": "ISSUED",
+   "name": "EDINA UK LIMITED",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "8945002UJ8UJD7QNP122"
+   ],
+   "rels": [
+    {
+     "from": "894500EZ7HFDPWI4CR80",
+     "to": "8945002UJ8UJD7QNP122",
+     "status": "ACTIVE",
+     "validFrom": "2026-07-18T00:00:00Z"
+    }
+   ],
+   "ultimate": "33580054TVZREYZPXA56",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "8945002UJ8UJD7QNP122",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "213800XCE3WOYHCU2995": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "213800XCE3WOYHCU2995",
+   "registration": "ISSUED",
+   "name": "SB FAST HOLDINGS (CAYMAN) LIMITED",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "894500D95YBZA22T8U77"
+   ],
+   "rels": [
+    {
+     "from": "213800XCE3WOYHCU2995",
+     "to": "894500D95YBZA22T8U77",
+     "status": "ACTIVE",
+     "validFrom": "2026-01-23T08:00:00Z"
+    }
+   ],
+   "ultimate": "5493003BZYYYCDIO0R13",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "894500D95YBZA22T8U77",
+   "top_direct_exception": "NON_PUBLIC",
+   "top_ultimate": null
+  }
+ },
+ "984500ABEB6FCS82E588": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "984500ABEB6FCS82E588",
+   "registration": "ISSUED",
+   "name": "European Wind Farms Kåre 1 AB",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "21380051RCIXDBLT6P16"
+   ],
+   "rels": [
+    {
+     "from": "984500ABEB6FCS82E588",
+     "to": "21380051RCIXDBLT6P16",
+     "status": "ACTIVE",
+     "validFrom": "2026-08-18T16:00:00Z"
+    }
+   ],
+   "ultimate": "894500U4QFWGGYMFM680",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "21380051RCIXDBLT6P16",
+   "top_direct_exception": "NO_LEI",
+   "top_ultimate": null
+  }
+ },
+ "984500C94A8449D1FC18": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "984500C94A8449D1FC18",
+   "registration": "ISSUED",
+   "name": "Vindkraft i Grevekulla AB",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "21380051RCIXDBLT6P16"
+   ],
+   "rels": [
+    {
+     "from": "984500C94A8449D1FC18",
+     "to": "21380051RCIXDBLT6P16",
+     "status": "ACTIVE",
+     "validFrom": "2026-08-18T16:00:00Z"
+    }
+   ],
+   "ultimate": "894500U4QFWGGYMFM680",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "21380051RCIXDBLT6P16",
+   "top_direct_exception": "NO_LEI",
+   "top_ultimate": null
+  }
+ },
+ "984500A756AB09BG8E81": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "984500A756AB09BG8E81",
+   "registration": "ISSUED",
+   "name": "ETG PROCESSING PTY LTD",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "2549000PF8TI9INO9L09"
+   ],
+   "rels": [
+    {
+     "from": "984500A756AB09BG8E81",
+     "to": "2549000PF8TI9INO9L09",
+     "status": "ACTIVE",
+     "validFrom": "2026-11-26T00:00:00Z"
+    }
+   ],
+   "ultimate": "2549004AEHSC275JQX58",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "2549000PF8TI9INO9L09",
+   "top_direct_exception": "NO_LEI",
+   "top_ultimate": null
+  }
+ },
+ "815600573EF0C08EF007": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "815600573EF0C08EF007",
+   "registration": "ISSUED",
+   "name": "RENEWABLE ENERGY UTILITY SYSTEMS S.R.L.",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "5299004Z4G3CH5ZCO925"
+   ],
+   "rels": [
+    {
+     "from": "815600573EF0C08EF007",
+     "to": "5299004Z4G3CH5ZCO925",
+     "status": "ACTIVE",
+     "validFrom": "2026-01-16T08:00:00Z"
+    }
+   ],
+   "ultimate": "894500F1TPRFKL42HB66",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "5299004Z4G3CH5ZCO925",
+   "top_direct_exception": "NO_LEI",
+   "top_ultimate": null
+  }
+ },
+ "8156005EEFD7469E1069": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "8156005EEFD7469E1069",
+   "registration": "ISSUED",
+   "name": "PATRIMONIO SOLARE S.R.L.",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "5299004Z4G3CH5ZCO925"
+   ],
+   "rels": [
+    {
+     "from": "8156005EEFD7469E1069",
+     "to": "5299004Z4G3CH5ZCO925",
+     "status": "ACTIVE",
+     "validFrom": "2026-02-26T08:00:00Z"
+    }
+   ],
+   "ultimate": "894500F1TPRFKL42HB66",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "5299004Z4G3CH5ZCO925",
+   "top_direct_exception": "NO_LEI",
+   "top_ultimate": null
+  }
+ },
+ "815600C4BD799AC7F564": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "815600C4BD799AC7F564",
+   "registration": "ISSUED",
+   "name": "APRICUS SOCIETA' A RESPONSABILITA' LIMITATA",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "5299004Z4G3CH5ZCO925"
+   ],
+   "rels": [
+    {
+     "from": "815600C4BD799AC7F564",
+     "to": "5299004Z4G3CH5ZCO925",
+     "status": "ACTIVE",
+     "validFrom": "2026-01-16T08:00:00Z"
+    }
+   ],
+   "ultimate": "894500F1TPRFKL42HB66",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "5299004Z4G3CH5ZCO925",
+   "top_direct_exception": "NO_LEI",
+   "top_ultimate": null
+  }
+ },
+ "391200SV7AY1999ZFS73": {
+  "api_changed": "no",
+  "changes": [],
+  "live": {
+   "lei": "391200SV7AY1999ZFS73",
+   "registration": "ISSUED",
+   "name": "Athlon Rental Germany GmbH",
+   "golden_copy": "2026-12-08T00:00:00Z",
+   "chain": [
+    "89450055JGBW7B3FYH62"
+   ],
+   "rels": [
+    {
+     "from": "391200SV7AY1999ZFS73",
+     "to": "89450055JGBW7B3FYH62",
+     "status": "ACTIVE",
+     "validFrom": "2026-11-27T16:00:00Z"
+    }
+   ],
+   "ultimate": "529900R27DL06UVNT076",
+   "child_direct_exception": "",
+   "child_ultimate_exception": "",
+   "top": "89450055JGBW7B3FYH62",
+   "top_direct_exception": "NO_LEI",
+   "top_ultimate": null
+  }
+ }
+}

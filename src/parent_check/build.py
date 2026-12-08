@@ -123,9 +123,14 @@ def write_csvs(raw: Path, out: Path) -> dict:
     return stats
 
 
+# The name index folds accents ("osterreich" finds "Österreich"). CREATE ... IF NOT EXISTS
+# silently keeps an existing equivalent index, so drop first to be sure the analyzer applies.
 POST_IMPORT = [
-    "CREATE FULLTEXT INDEX entity_name IF NOT EXISTS FOR (e:Entity) ON EACH [e.name]",
+    "DROP INDEX entity_name IF EXISTS",
+    "CREATE FULLTEXT INDEX entity_name IF NOT EXISTS FOR (e:Entity) ON EACH [e.name] "
+    "OPTIONS {indexConfig: {`fulltext.analyzer`: 'standard-folding'}}",
     "CREATE INDEX entity_country IF NOT EXISTS FOR (e:Entity) ON (e.country)",
+    "CREATE CONSTRAINT entity_lei IF NOT EXISTS FOR (e:Entity) REQUIRE e.lei IS UNIQUE",
 ]
 
 

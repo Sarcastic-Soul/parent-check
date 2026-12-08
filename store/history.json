@@ -1,0 +1,48 @@
+{
+  "snapshots": [
+    {
+      "key": "20260909",
+      "date": "2026-09-09",
+      "stamp": "20260909-1600",
+      "hasBranch": false,
+      "entities": 183578,
+      "direct": 126627,
+      "ultimate": 132796,
+      "branch": 0
+    },
+    {
+      "key": "20261108",
+      "date": "2026-11-08",
+      "stamp": "20261108-1600",
+      "hasBranch": false,
+      "entities": 184905,
+      "direct": 127520,
+      "ultimate": 133720,
+      "branch": 0
+    },
+    {
+      "key": "20261208",
+      "date": "2026-12-08",
+      "stamp": "20261208-0000",
+      "hasBranch": true,
+      "entities": 185456,
+      "direct": 127896,
+      "ultimate": 134075,
+      "branch": 163
+    }
+  ],
+  "stats": {
+    "entities": 187433,
+    "direct": 129665,
+    "ultimate": 135957,
+    "branch": 163
+  },
+  "import": {
+    "nodes": 187436,
+    "relationships": 265785,
+    "elapsed_ms": 11774
+  },
+  "csv_seconds": 9.4,
+  "store_bytes": 16818176,
+  "note": "BRANCH_OF links exist only in snapshots with hasBranch=true; BRANCH_GAP can only be judged as of those dates."
+}

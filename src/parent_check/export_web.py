@@ -13,6 +13,7 @@ The slice holds:
   * the BRANCH_OF edges of every entity in the slice, plus the head offices and their chains (BRANCH_GAP)
   * a few well-known groups (Tata, Reliance, HSBC, Siemens, Toyota) and their members
   * a few hundred random OK entities
+  * the owners named in WHATIF (the page's what-if example)
 The slice is closed upward: every entity in it has all of its direct parents in it, so
 verdicts computed on the slice equal the verdicts computed on the full store.
 """
@@ -34,6 +35,9 @@ OK_SAMPLE = 300
 SEED = 12
 FORD = "549300RL1RRI2KDVNN22"  # branch case: SOCIETE GENERALE (GB branch) -> head office in FR
 VERDICTS = ["OK", "OVERSHOOT", "BENIGN_GAP", "BRANCH_GAP", "STALE", "LIVE_CONFLICT", "CYCLE"]
+# What-if demo: HSBC PROPERTY (UK) LIMITED, with HSBC INVESTMENT COMPANY LIMITED removed from its chain.
+# Cutting that one owner changes the verdict of 81 companies below it (found by scanning the slice).
+WHATIF = {"lei": "213800ERO439T4OK4R61", "removed": "213800T2FNIBQHLJ2U02"}
 NODE_FIELDS = ["lei", "name", "country", "regStatus", "directException", "ultimateException", "category"]
 
 
@@ -170,6 +174,7 @@ def export(store: Path, out: Path) -> dict:
     for c, u in rng.sample(ok_pool, OK_SAMPLE):
         seed.update((c, u))
 
+    seed.update(WHATIF.values())
     keep = close(seed, up, ult, branch)
     chips = pick_chips(verdicts, nodes, up, down, ult, prefer={FORD})
     keep.update(c["lei"] for c in chips)
@@ -206,6 +211,7 @@ def export(store: Path, out: Path) -> dict:
         "sliceNative": {v: slice_cnt.get(v, 0) for v in VERDICTS},
         "chips": chips,
         "groups": groups,
+        "whatIf": WHATIF,
     }
     out_data = out / "data"
     out_data.mkdir(parents=True, exist_ok=True)

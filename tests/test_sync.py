@@ -5,11 +5,13 @@ for Neo4j/Aura: same HTTP Query API v2). Skipped when the `relate` CLI is missin
 """
 
 import json
+import os
 import shutil
 import socket
 import subprocess
 import time
 import urllib.request
+from pathlib import Path
 
 import pytest
 
@@ -71,7 +73,7 @@ def registry(fixture_store, tmp_path_factory):
 
 def test_pull_query_is_bounded():
     q = sync.pull_query(7)
-    assert "*1..7" in q and "*0..7" in q and q.count("RETURN x, r, p") == 2
+    assert "*1..7" in q and "*0..7" in q and q.count("RETURN x, r, p") == 3
     with pytest.raises(ValueError):
         sync.pull_query(0)
     with pytest.raises(ValueError):
@@ -85,7 +87,7 @@ def test_missing_credentials(tmp_path, monkeypatch):
         sync.pull_group("B2", tmp_path / "x.rl")
 
 
-@pytest.mark.parametrize("head", ["A3", "B2", "C9", "D9", "E9", "F9", "G2", "H9"])
+@pytest.mark.parametrize("head", ["A3", "B2", "C9", "D9", "E9", "F9", "G2", "H9", "J9", "K9"])
 def test_pulled_group_equals_full_store(head, registry, full_copy, tmp_path):
     dest = tmp_path / f"{head}.rl"
     res = sync.pull_group(head, dest, env=registry)
@@ -190,3 +192,89 @@ def test_cli_run(registry, tmp_path, capsys, monkeypatch):
     capsys.readouterr()
     assert sync.main(["pull", "ZZ999", "--dest", str(tmp_path / "z.rl")]) == 1
     assert "empty pull" in capsys.readouterr().err
+
+
+# --- typos and unchecked files -----------------------------------------------------
+
+DUMMY_ENV = {"NEO4J_URI": "http://127.0.0.1:1", "NEO4J_USERNAME": "x", "NEO4J_PASSWORD": "x"}
+
+
+def test_check_typo_path_errors_and_creates_nothing(tmp_path):
+    typo = tmp_path / "typo.rl"
+    with pytest.raises(sync.SyncError, match="not found"):
+        sync.check_offline(typo)
+    assert not typo.exists()
+
+
+def test_push_typo_path_errors_and_creates_nothing(tmp_path):
+    typo = tmp_path / "typo.rl"
+    for dry in (True, False):
+        with pytest.raises(sync.SyncError, match="not found"):
+            sync.push_findings(typo, dry_run=dry, env=DUMMY_ENV)
+    assert not typo.exists()
+
+
+def test_cli_typo_paths_exit_1_without_traceback(tmp_path, capsys, monkeypatch):
+    for k, v in DUMMY_ENV.items():
+        monkeypatch.setenv(k, v)
+    typo = str(tmp_path / "typo.rl")
+    assert sync.main(["check", typo]) == 1
+    assert sync.main(["push", typo]) == 1
+    assert sync.main(["push", typo, "--real"]) == 1
+    err = capsys.readouterr().err
+    assert err.count("not found") == 3 and "Traceback" not in err
+    assert not (tmp_path / "typo.rl").exists()
+
+
+def test_push_before_check_errors(registry, tmp_path):
+    dest = tmp_path / "f9.rl"
+    sync.pull_group("F9", dest, env=registry)
+    with pytest.raises(sync.SyncError, match="never checked"):
+        sync.push_findings(dest, dry_run=True, env=registry)
+    sync.check_offline(dest)
+    assert sync.push_findings(dest, dry_run=True, env=registry)["dryRun"] is True
+
+
+def test_push_of_clean_group_warns(registry, tmp_path):
+    dest = tmp_path / "a3.rl"
+    sync.pull_group("A3", dest, env=registry)
+    assert sync.check_offline(dest)["findings"] == 0
+    rep = sync.push_findings(dest, dry_run=True, env=registry)
+    assert "no findings" in rep["warning"]
+
+
+# --- optional: a real Neo4j (docker, see neo4j/README.md) ----------------------------
+# PARENT_CHECK_NEO4J_URL=http://127.0.0.1:7474 NEO4J_USERNAME=neo4j NEO4J_PASSWORD=... \
+#   [PARENT_CHECK_NEO4J_HEAD=<LEI>] pytest tests/test_sync.py -k real_neo4j
+# It WRITES (:Finding) nodes into that server. Needs store/gleif.rl as the full register.
+
+REAL_URL = os.environ.get("PARENT_CHECK_NEO4J_URL")
+FULL_STORE = Path(__file__).resolve().parents[1] / "store" / "gleif.rl"
+
+
+@pytest.mark.skipif(not REAL_URL or not FULL_STORE.exists(),
+                    reason="set PARENT_CHECK_NEO4J_URL (and have store/gleif.rl) to run against a real Neo4j")
+def test_real_neo4j_pull_check_push(tmp_path):
+    head = os.environ.get("PARENT_CHECK_NEO4J_HEAD", "335800YLT7FVL71YN622")  # Tata Sons
+    env = {"NEO4J_URI": REAL_URL, "NEO4J_DATABASE": os.environ.get("NEO4J_DATABASE", "neo4j")}
+    full = tmp_path / "full.rl"
+    _relate("clone", str(FULL_STORE), str(full))  # never open the committed store itself
+    fc = audit.connect(full)
+    try:
+        dest = tmp_path / "g.rl"
+        sync.pull_group(head, dest, env=env)
+        pc = audit.connect(dest)
+        try:
+            assert sync.group_verdicts(pc, head) == sync.group_verdicts(fc, head)
+        finally:
+            pc.close()
+        sync.check_offline(dest)
+        sync.push_findings(dest, dry_run=False, env=env)
+        first = sync.findings_in_registry(env=env)
+        sync.push_findings(dest, dry_run=False, env=env)  # idempotent
+        again = sync.findings_in_registry(env=env)
+        assert [f["id"] for f in first] == [f["id"] for f in again]
+        assert {f["id"] for f in again} >= {f"parent-check:{k[0]}:{k[1]}"
+                                            for k, v in sync.group_verdicts(fc, head).items() if v != "OK"}
+    finally:
+        fc.close()

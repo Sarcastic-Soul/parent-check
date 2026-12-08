@@ -23,13 +23,17 @@ async function start() {
   say("data");
   const res = await fetch("./data/slice.json");
   const bytes = Number(res.headers.get("content-length")) || 0;
+  say("data", { bytes });
   const slice = await res.json();
   const tData = performance.now() - t0;
+  // Early peek so the page can show the examples and the full-register numbers while the database loads.
+  say("meta", { bytes, early: { publishDate: slice.publishDate, register: slice.register, chips: slice.chips,
+    groups: slice.groups, whatIf: slice.whatIf, entities: slice.nodes.length } });
   db = new RelateDb();
   await loadSlice(async (c, p) => exec(c, p), slice, (what, done, total) => say("load", { what, done, total }));
   const tLoad = performance.now() - t0;
   const { direct, ultimate, ...meta } = slice;
-  return { meta, edges: { direct: direct.length, ultimate: ultimate.length }, timings: { wasm: tWasm, data: tData, total: tLoad }, bytes };
+  return { meta, direct, edges: { direct: direct.length, ultimate: ultimate.length }, timings: { wasm: tWasm, data: tData, total: tLoad }, bytes };
 }
 
 self.onmessage = async (ev) => {

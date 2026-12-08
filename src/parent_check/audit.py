@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import os
+import re
+import shutil
+import threading
 from collections import Counter
 from functools import cache
 from pathlib import Path
@@ -10,7 +13,22 @@ from pathlib import Path
 import relate
 
 QUERIES = Path(__file__).parent / "queries"
-DEFAULT_STORE = Path(os.environ.get("PARENT_CHECK_STORE", "store/gleif.rl"))
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+class PCError(Exception):
+    """A problem the user can fix (missing store, bad input). CLI and MCP print it as one line."""
+
+
+def _default_store() -> Path:
+    env = os.environ.get("PARENT_CHECK_STORE")
+    if env:
+        return Path(env)
+    rel = Path("store/gleif.rl")
+    return rel if rel.exists() else REPO_ROOT / rel
+
+
+DEFAULT_STORE = _default_store()
 LIVE = ["ISSUED", "PENDING_TRANSFER", "PENDING_ARCHIVAL", ""]
 FLAGGED = ("BENIGN_GAP", "BRANCH_GAP", "STALE", "LIVE_CONFLICT")
 
@@ -21,7 +39,20 @@ def query(name: str) -> str:
 
 
 def connect(store: Path | str = DEFAULT_STORE, read_only: bool = True):
+    if not Path(store).exists():
+        raise PCError(f"store not found: {store} (set PARENT_CHECK_STORE or pass --store)")
     return relate.connect(str(store), read_only=read_only)
+
+
+def relate_cli() -> str:
+    """Path of the `relate` CLI: on PATH, else ~/.local/bin/relate."""
+    found = shutil.which("relate")
+    if found:
+        return found
+    home = Path.home() / ".local" / "bin" / "relate"
+    if home.exists():
+        return str(home)
+    raise PCError("`relate` CLI not found on PATH or in ~/.local/bin (needed to copy the store)")
 
 
 SCRATCH_PREFIX = "parent-check-scratch-"
@@ -29,7 +60,6 @@ SCRATCH_PREFIX = "parent-check-scratch-"
 
 def _sweep_stale_copies() -> None:
     """Delete scratch copies left by processes that no longer exist (pid in the dir name)."""
-    import shutil
     import tempfile
 
     for d in Path(tempfile.gettempdir()).glob(f"{SCRATCH_PREFIX}*"):
@@ -50,11 +80,13 @@ def scratch_copy(store: Path | str = DEFAULT_STORE) -> Path:
     stays byte-identical.
     """
     import atexit
-    import shutil
     import signal
     import subprocess
     import tempfile
 
+    if not Path(store).exists():
+        raise PCError(f"store not found: {store} (set PARENT_CHECK_STORE or pass --store)")
+    exe = relate_cli()
     _sweep_stale_copies()
     d = Path(tempfile.mkdtemp(prefix=f"{SCRATCH_PREFIX}{os.getpid()}-"))
     atexit.register(shutil.rmtree, d, True)
@@ -66,14 +98,91 @@ def scratch_copy(store: Path | str = DEFAULT_STORE) -> Path:
         shutil.rmtree(d, ignore_errors=True)
         os._exit(0)
 
-    for sig in (signal.SIGTERM, signal.SIGHUP):
-        if signal.getsignal(sig) in (signal.SIG_DFL, None):
-            signal.signal(sig, _bye)
+    if threading.current_thread() is threading.main_thread():  # signal.signal works only there
+        for sig in (signal.SIGTERM, signal.SIGHUP):
+            if signal.getsignal(sig) in (signal.SIG_DFL, None):
+                signal.signal(sig, _bye)
     dest = d / "scratch.rl"
     env = os.environ | {"DO_NOT_TRACK": "1"}
-    subprocess.run(["relate", "clone", str(store), str(dest)], check=True, env=env,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    res = subprocess.run([exe, "clone", str(store), str(dest)], env=env,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if res.returncode != 0:
+        shutil.rmtree(d, ignore_errors=True)
+        detail = (res.stderr.strip().splitlines() or ["unknown error"])[-1]
+        raise PCError(f"relate clone failed for {store}: {detail}")
     return dest
+
+
+MAX_LIMIT = 1000
+_LUCENE_JUNK = re.compile(r"[^\w]+", re.UNICODE)
+_OPERATORS = {"AND", "OR", "NOT"}
+
+
+def clamp_limit(limit, default: int = 10) -> int:
+    try:
+        n = int(limit)
+    except (TypeError, ValueError):
+        return default
+    return max(1, min(n, MAX_LIMIT))
+
+
+def sanitize_query(text: str) -> list[str]:
+    """User text -> safe fulltext tokens. Lucene special characters become spaces and
+    bare AND/OR/NOT are dropped. Raises PCError when nothing searchable is left."""
+    tokens = [t for t in _LUCENE_JUNK.sub(" ", text or "").split() if t not in _OPERATORS]
+    if not tokens:
+        raise PCError("empty search: type part of a company name")
+    return tokens
+
+
+def search_ex(conn, text: str, limit=10) -> tuple[list[dict], bool]:
+    """Fulltext name search with safe input. If nothing matches, retry each word as a
+    fuzzy term (`wind~`) so one typo does not return an empty list.
+    Returns (hits, fuzzy_used)."""
+    tokens = sanitize_query(text)
+    n = clamp_limit(limit)
+    hits = rows(conn, "search", q=" ".join(tokens), limit=n)
+    if hits:
+        return hits, False
+    return rows(conn, "search", q=" ".join(f"{t}~" if len(t) >= 3 else t for t in tokens), limit=n), True
+
+
+def search(conn, text: str, limit=10) -> list[dict]:
+    return search_ex(conn, text, limit)[0]
+
+
+def entity_exists(conn, lei: str) -> bool:
+    return bool(list(conn.execute("MATCH (e:Entity {lei: $lei}) RETURN 1 LIMIT 1", {"lei": lei})))
+
+
+def connect_path(conn, a: str, b: str) -> dict:
+    """Shortest ownership link between two LEIs (connect.cypher) plus their common owner.
+
+    The common owner is the one entity on the path that every link points into (the
+    top of the path). A path that zigzags has several peaks and no common owner."""
+    a, b = a.upper(), b.upper()
+    for x in (a, b):
+        if not entity_exists(conn, x):
+            raise PCError(f"{x} is not in the ownership graph")
+    if a == b:
+        raise PCError("pick two different entities")
+    res = rows(conn, "connect", a=a, b=b)
+    if not res:
+        return {"a": a, "b": b, "connected": False, "path": [], "common_owner": None,
+                "reason": "No chain of direct-parent or branch links joins these two entities"}
+    r = res[0]
+    nodes, froms, types = r["nodes"], r["froms"], r["types"]
+    steps = []
+    into = [0] * len(nodes)
+    for i, (t, f) in enumerate(zip(types, froms)):
+        child, owner = (i, i + 1) if nodes[i]["lei"] == f else (i + 1, i)
+        into[owner] += 1
+        steps.append({"from": nodes[child], "link": t, "to": nodes[owner]})
+    peaks = [i for i in range(len(nodes))
+             if into[i] == (1 if i in (0, len(nodes) - 1) else 2)]
+    owner = nodes[peaks[0]] if len(peaks) == 1 else None
+    return {"a": a, "b": b, "connected": True, "hops": len(steps), "path": nodes, "steps": steps,
+            "common_owner": owner}
 
 
 def rows(conn, name: str, **params) -> list[dict]:
@@ -119,7 +228,9 @@ def explain(r: dict) -> tuple[str, str]:
                                       f"{h['name'] or h['lei']} ({h.get('country') or '?'}), which "
                                       + ("is the reported ultimate parent" if h["lei"] == u["lei"]
                                          else "itself chains up to the reported ultimate parent"))
-    stale = [x for x in [e, u] + [n for p in chain_paths for n in p] + tops
+    # every chain member counts, not only those on the shortest path to a top (diamonds)
+    members = r.get("chainNodes") or [n for p in chain_paths for n in p]
+    stale = [x for x in [e, u] + members + tops
              if (x.get("regStatus") or "") not in LIVE]
     if stale:
         s = stale[0]

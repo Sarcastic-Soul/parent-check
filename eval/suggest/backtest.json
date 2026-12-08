@@ -1,0 +1,2091 @@
+{
+  "backtest": {
+    "old": "20260909-1600",
+    "new": "20261208-0000",
+    "cap": 10,
+    "checked_pairs_old": 119203,
+    "live_conflict_pairs_old": 111,
+    "distinct_tops": 60,
+    "tops_with_nonempty_shortlist": 60,
+    "tops_gained_parent": {
+      "x": 8,
+      "n": 60,
+      "pct": 13.3,
+      "ci95_pct": [
+        6.9,
+        24.2
+      ]
+    },
+    "hit_in_shortlist_capped": {
+      "x": 8,
+      "n": 8,
+      "pct": 100.0,
+      "ci95_pct": [
+        67.6,
+        100.0
+      ]
+    },
+    "hit_in_shortlist_uncapped": {
+      "x": 8,
+      "n": 8,
+      "pct": 100.0,
+      "ci95_pct": [
+        67.6,
+        100.0
+      ]
+    },
+    "link_straight_to_U": {
+      "x": 7,
+      "n": 8,
+      "pct": 87.5,
+      "ci95_pct": [
+        52.9,
+        97.8
+      ]
+    },
+    "straight_to_U_among_hits": {
+      "x": 7,
+      "n": 8
+    },
+    "gained_parent_and_conflict_now_fixed": {
+      "x": 8,
+      "n": 8,
+      "pct": 100.0,
+      "ci95_pct": [
+        67.6,
+        100.0
+      ]
+    },
+    "shortlist_size_capped": {
+      "median_all_tops": 5.5,
+      "median_hits": 1.5,
+      "max": 11
+    },
+    "shortlist_size_uncapped": {
+      "median_all_tops": 5.5,
+      "max": 439
+    },
+    "pairs_fixed_by_gleif": 17,
+    "pairs_fixed_hit_in_shortlist": {
+      "x": 17,
+      "n": 17,
+      "pct": 100.0,
+      "ci95_pct": [
+        81.6,
+        100.0
+      ]
+    },
+    "pairs_fixed_straight_to_U": {
+      "x": 16,
+      "n": 17
+    },
+    "rows": [
+      {
+        "top": "2138002NGLT66TU6QM49",
+        "name": "THE MAGNUM ICE CREAM COMPANY HOLDCO 1 NETHERLANDS B.V.",
+        "conflicts": 2,
+        "ultimates": [
+          "25490052LLF3XH6G9847"
+        ],
+        "shortlist_capped": 2,
+        "shortlist_total": 2,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "21380051RCIXDBLT6P16",
+        "name": "EUROPEAN ENERGY A/S",
+        "conflicts": 2,
+        "ultimates": [
+          "894500U4QFWGGYMFM680"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "213800O66553ESU7RD35",
+        "name": "SOCIETE GENERALE",
+        "conflicts": 1,
+        "ultimates": [
+          "O2RNE8IBXP4R0TD8PU41"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 304,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "213800UBOO1UXZFFL982",
+        "name": "\u039c\u039f\u039d\u039f\u03a0\u03a1\u039f\u03a3\u03a9\u03a0\u0397 \u0391\u039d\u03a9\u039d\u03a5\u039c\u0397 \u0395\u03a4\u0391\u0399\u03a1\u0395\u0399\u0391 \u0394\u0399\u0391\u03a7\u0395\u0399\u03a1\u0397\u03a3\u0397\u03a3 \u0391\u039d\u0391\u039d\u0395\u03a9\u03a3\u0399\u039c\u03a9\u039d \u03a0\u0397\u0393\u03a9\u039d \u0395\u039d\u0395\u03a1\u0393\u0395\u0399\u0391\u03a3",
+        "conflicts": 7,
+        "ultimates": [
+          "213800T9Y5XCOVRZ4Y57"
+        ],
+        "shortlist_capped": 9,
+        "shortlist_total": 9,
+        "gained_parents": [
+          "213800T9Y5XCOVRZ4Y57"
+        ],
+        "hit_capped": true,
+        "hit_uncapped": true,
+        "straight_to_U": true,
+        "any_conflict_fixed_now": true
+      },
+      {
+        "top": "2221008Z67MPBCL5XC03",
+        "name": "INDUSTEAM S.A.",
+        "conflicts": 1,
+        "ultimates": [
+          "549300GYGPG3EMPOIQ90"
+        ],
+        "shortlist_capped": 2,
+        "shortlist_total": 2,
+        "gained_parents": [
+          "549300GYGPG3EMPOIQ90"
+        ],
+        "hit_capped": true,
+        "hit_uncapped": true,
+        "straight_to_U": true,
+        "any_conflict_fixed_now": true
+      },
+      {
+        "top": "2549003Q5J2G7ALNU316",
+        "name": "BARCLAYS BANK PLC",
+        "conflicts": 1,
+        "ultimates": [
+          "213800LBQA1Y9L22JB70"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 107,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "254900C9EP3HFDT6EN57",
+        "name": "Tata Consultancy Services Limited",
+        "conflicts": 1,
+        "ultimates": [
+          "335800YLT7FVL71YN622"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 62,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "254900DPI9EOKAHVUL95",
+        "name": "COLUMBIA INSURANCE COMPANY",
+        "conflicts": 1,
+        "ultimates": [
+          "5493000C01ZX7D35SD85"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 83,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "3157002Q3I11LG1R1C12",
+        "name": "BTA Baltic Insurance Company, AAS",
+        "conflicts": 1,
+        "ultimates": [
+          "5299002V11Z638MWAS89"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 43,
+        "gained_parents": [
+          "549300JCRU23I1THU176"
+        ],
+        "hit_capped": true,
+        "hit_uncapped": true,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": true
+      },
+      {
+        "top": "33580013S142QYY9TR81",
+        "name": "THERMAX LIMITED.",
+        "conflicts": 2,
+        "ultimates": [
+          "254900270NV4XPMQ8U91"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "335800BUOJL2CSWZMN10",
+        "name": "SAI GREEN MOBILITY PRIVATE LIMITED",
+        "conflicts": 1,
+        "ultimates": [
+          "3358006VUZOK1Y5CS455"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [
+          "3358006VUZOK1Y5CS455"
+        ],
+        "hit_capped": true,
+        "hit_uncapped": true,
+        "straight_to_U": true,
+        "any_conflict_fixed_now": true
+      },
+      {
+        "top": "335800CDLYFRXP1CVR98",
+        "name": "TMF HOLDINGS LIMITED",
+        "conflicts": 1,
+        "ultimates": [
+          "335800BO2LHWJJ8TZI32"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 13,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "335800DRT861RF1NS126",
+        "name": "RAYMOND LIFESTYLE LIMITED",
+        "conflicts": 1,
+        "ultimates": [
+          "335800B168I54HROR215"
+        ],
+        "shortlist_capped": 6,
+        "shortlist_total": 6,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "335800DUOLKL8QX2O627",
+        "name": "DENTSU AEGIS NETWORK INDIA PRIVATE LIMITED",
+        "conflicts": 2,
+        "ultimates": [
+          "5299007PBBE83ZLJZG91"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 85,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "335800F57I44WOKMBV06",
+        "name": "LIGHTHOUSE LEARNING PRIVATE LIMITED",
+        "conflicts": 1,
+        "ultimates": [
+          "549300TO5VPGFTX8XT88"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "335800FPEJC7WFBUBF07",
+        "name": "ESCORTS KUBOTA LIMITED",
+        "conflicts": 1,
+        "ultimates": [
+          "549300CSY4INHEHQQT13"
+        ],
+        "shortlist_capped": 5,
+        "shortlist_total": 5,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "335800O7E5788A23E952",
+        "name": "INDEL AUTOMOTIVES PRIVATE LIMITED",
+        "conflicts": 1,
+        "ultimates": [
+          "335800TIA16U6NMX4B72"
+        ],
+        "shortlist_capped": 5,
+        "shortlist_total": 5,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "391200ADRFQ2G0BGGF13",
+        "name": "ContiTech Deutschland GmbH",
+        "conflicts": 1,
+        "ultimates": [
+          "529900A7YD9C0LLXM621"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 47,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "391200Y35LNZ2HBJVY24",
+        "name": "Vorwerk & Co. Interholding Gesellschaft mit beschr\u00e4nkter Haftung",
+        "conflicts": 2,
+        "ultimates": [
+          "529900J64YQRPAX4US18"
+        ],
+        "shortlist_capped": 7,
+        "shortlist_total": 7,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "5299000YZY0XD7FQBA51",
+        "name": "ANDRITZ Schuler GmbH",
+        "conflicts": 1,
+        "ultimates": [
+          "549300VZKC61IR5U8G96"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 59,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "5299004Z4G3CH5ZCO925",
+        "name": "BEEGO IPP GmbH",
+        "conflicts": 5,
+        "ultimates": [
+          "894500F1TPRFKL42HB66"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 19,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "5299005FT5U0QSJSN049",
+        "name": "Stellantis Bank SA (Niederlassung \u00d6sterreich)",
+        "conflicts": 1,
+        "ultimates": [
+          "R0MUWSFPU8MPRO8K5P83"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 439,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "529900F7IHZ75MRRLV93",
+        "name": "HGV Hamburger Gesellschaft f\u00fcr Verm\u00f6gens- und Beteiligungsmanagement mbH",
+        "conflicts": 2,
+        "ultimates": [
+          "5299005PBRMP33GHX798"
+        ],
+        "shortlist_capped": 4,
+        "shortlist_total": 4,
+        "gained_parents": [
+          "5299005PBRMP33GHX798"
+        ],
+        "hit_capped": true,
+        "hit_uncapped": true,
+        "straight_to_U": true,
+        "any_conflict_fixed_now": true
+      },
+      {
+        "top": "529900MQ15QY9DCJVN91",
+        "name": "Soci\u00e9t\u00e9 G\u00e9n\u00e9rale S.A.",
+        "conflicts": 1,
+        "ultimates": [
+          "O2RNE8IBXP4R0TD8PU41"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 304,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "5493000RQFON4P3ZMD94",
+        "name": "MACQUARIE CORPORATE HOLDINGS PTY LIMITED",
+        "conflicts": 2,
+        "ultimates": [
+          "ACMHD8HWFMFUIQQ8Y590"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 49,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "549300J1GYZL44TP7S95",
+        "name": "OHIO LIVING COMMUNITIES",
+        "conflicts": 1,
+        "ultimates": [
+          "549300XK6NWFS3SVJ806"
+        ],
+        "shortlist_capped": 2,
+        "shortlist_total": 2,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "549300MPRNPO6FWNKN78",
+        "name": "MACQUARIE BANK LIMITED",
+        "conflicts": 1,
+        "ultimates": [
+          "ACMHD8HWFMFUIQQ8Y590"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 49,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "549300MWWEH0DHL6ZL50",
+        "name": "CERESTAR DEUTSCHLAND HOLDING GMBH",
+        "conflicts": 1,
+        "ultimates": [
+          "QXZYQNMR4JZ5RIRN4T31"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 93,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "6354002HYUD7BHRA3L38",
+        "name": "OPTUM GLOBAL SOLUTIONS (INDIA) PRIVATE LIMITED",
+        "conflicts": 1,
+        "ultimates": [
+          "549300GHBMY8T5GXDE41"
+        ],
+        "shortlist_capped": 3,
+        "shortlist_total": 3,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "81560003DCB1CC9D2B26",
+        "name": "FINGIOCHI S.R.L.",
+        "conflicts": 2,
+        "ultimates": [
+          "815600203DAA10C23941"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8156000962B2EB41FE28",
+        "name": "ACCIAIERIA ARVEDI S.P.A.",
+        "conflicts": 1,
+        "ultimates": [
+          "8156004C7FA814FB1B98"
+        ],
+        "shortlist_capped": 9,
+        "shortlist_total": 9,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "81560011DF7243CFC226",
+        "name": "MER MEC S.P.A.",
+        "conflicts": 1,
+        "ultimates": [
+          "815600BFD5004E85D746"
+        ],
+        "shortlist_capped": 3,
+        "shortlist_total": 3,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8156001D0E28EF769631",
+        "name": "HDI ASSICURAZIONI S.P.A.",
+        "conflicts": 2,
+        "ultimates": [
+          "529900F2F9VZ5FRROH89"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 102,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8156003119C1945F9224",
+        "name": "FI.MA. HOLDING S.R.L.",
+        "conflicts": 1,
+        "ultimates": [
+          "815600D29861777B0245"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8156003871A00C025A44",
+        "name": "TESYA S.P.A.",
+        "conflicts": 5,
+        "ultimates": [
+          "8156001ECEDBFC66FA93"
+        ],
+        "shortlist_capped": 2,
+        "shortlist_total": 2,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8156004487B697B4CF04",
+        "name": "METALFAR PRODOTTI INDUSTRIALI S.P.A.",
+        "conflicts": 1,
+        "ultimates": [
+          "815600FBB13D685DA487"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8156004AEA21B6920283",
+        "name": "ONIVERSE HOLDING S.P.A.",
+        "conflicts": 2,
+        "ultimates": [
+          "815600F29DE80D0CF610"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "815600547147ACC93B07",
+        "name": "FINFLOOR SOCIETA' PER AZIONI O FINFLOOR S.P.A.",
+        "conflicts": 2,
+        "ultimates": [
+          "81560037FABD592BB802"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8156007ED75BCEDCE478",
+        "name": "ZUCCHETTI CENTRO SISTEMI S.P.A.",
+        "conflicts": 1,
+        "ultimates": [
+          "8156006BBD8A2B0E1230"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 20,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8156007F8FF7771AD104",
+        "name": "COVIVIO S.A.",
+        "conflicts": 1,
+        "ultimates": [
+          "969500P8M3W2XX376054"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 103,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8156008125A8F90A8E74",
+        "name": "IPER MONTEBELLO S.P.A.",
+        "conflicts": 1,
+        "ultimates": [
+          "81560094BC17432B5D56"
+        ],
+        "shortlist_capped": 2,
+        "shortlist_total": 2,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8156009DFAE71760A415",
+        "name": "LEGNANO TEKNOELECTRIC COMPANY SPA",
+        "conflicts": 1,
+        "ultimates": [
+          "8156005B1DDFFAE73938"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "815600B10AC4D217D141",
+        "name": "VEOLIA ITALIA SPA",
+        "conflicts": 1,
+        "ultimates": [
+          "969500LENY69X51OOT31"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 58,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "815600D6907FE7116F38",
+        "name": "RENO DE MEDICI SPA",
+        "conflicts": 2,
+        "ultimates": [
+          "54930054P2G7ZJB0KM79"
+        ],
+        "shortlist_capped": 6,
+        "shortlist_total": 6,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "815600FD1072DB9CF749",
+        "name": "\"R.P.F. S.P.A.\"",
+        "conflicts": 1,
+        "ultimates": [
+          "815600B6D9B24FA05447"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [
+          "815600B6D9B24FA05447"
+        ],
+        "hit_capped": true,
+        "hit_uncapped": true,
+        "straight_to_U": true,
+        "any_conflict_fixed_now": true
+      },
+      {
+        "top": "815600FEAA051A7F5D69",
+        "name": "EXCELLERA ADVISORY GROUP S.P.A.",
+        "conflicts": 1,
+        "ultimates": [
+          "8156001F0A84533E4380"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8945002Q8CO1BE22YD65",
+        "name": "UK VENTIENT FINCO LIMITED",
+        "conflicts": 20,
+        "ultimates": [
+          "254900TOFYHFKZTPCK07",
+          "9845009C87FD8753EC91"
+        ],
+        "shortlist_capped": 11,
+        "shortlist_total": 26,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8945002UJ8UJD7QNP122",
+        "name": "EDINA POWER SERVICES LIMITED",
+        "conflicts": 1,
+        "ultimates": [
+          "33580054TVZREYZPXA56"
+        ],
+        "shortlist_capped": 3,
+        "shortlist_total": 3,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8945004LZHLE4O6RV002",
+        "name": "Port of Hamburg Beteiligungsgesellschaft SE",
+        "conflicts": 3,
+        "ultimates": [
+          "529900F7IHZ75MRRLV93"
+        ],
+        "shortlist_capped": 5,
+        "shortlist_total": 5,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "8945008YKJPMF9U7AV41",
+        "name": "\u0424\u0418\u041d\u0410\u041d\u0421 \u0418\u041d\u0424\u041e \u0410\u0421\u0418\u0421\u0422\u0410\u041d\u0421",
+        "conflicts": 1,
+        "ultimates": [
+          "8945007ZRTM45H9HF550"
+        ],
+        "shortlist_capped": 3,
+        "shortlist_total": 3,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "894500CYJ690EOR3IL25",
+        "name": "WE SODA LTD",
+        "conflicts": 1,
+        "ultimates": [
+          "894500E0F2IV9RHG2544"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "894500D95YBZA22T8U77",
+        "name": "SOFTBANK GROUP CAPITAL LIMITED",
+        "conflicts": 2,
+        "ultimates": [
+          "5493003BZYYYCDIO0R13"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 36,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "894500NTXK2L5DK8ST13",
+        "name": "Banco Santander S.A",
+        "conflicts": 1,
+        "ultimates": [
+          "5493006QMFDDMYWIAM13"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 144,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "969500EP5KOQ005ELH55",
+        "name": "NORTH ATLANTIC FRANCE",
+        "conflicts": 3,
+        "ultimates": [
+          "984500D3660J5BD85937"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [
+          "984500D3660J5BD85937"
+        ],
+        "hit_capped": true,
+        "hit_uncapped": true,
+        "straight_to_U": true,
+        "any_conflict_fixed_now": true
+      },
+      {
+        "top": "969500NYSQS7Y3QH4S04",
+        "name": "UGITECH",
+        "conflicts": 1,
+        "ultimates": [
+          "529900PTQ0Z1J44SHZ08"
+        ],
+        "shortlist_capped": 8,
+        "shortlist_total": 8,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "969500O1P7Q1D4BHYU31",
+        "name": "BETCLIC TIPICO GROUP",
+        "conflicts": 2,
+        "ultimates": [
+          "222100DLH8KKOD63ZQ23"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "9845000F8Q4C8BACF397",
+        "name": "IRIS RENEWABLES ALPHA PRIVATE LIMITED",
+        "conflicts": 1,
+        "ultimates": [
+          "9845001F6380C9A70182"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [
+          "9845001F6380C9A70182"
+        ],
+        "hit_capped": true,
+        "hit_uncapped": true,
+        "straight_to_U": true,
+        "any_conflict_fixed_now": true
+      },
+      {
+        "top": "9845003C5536G045FD83",
+        "name": "ZURICH INSURANCE COMPANY LTD",
+        "conflicts": 1,
+        "ultimates": [
+          "529900QVNRBND50TXP03"
+        ],
+        "shortlist_capped": 10,
+        "shortlist_total": 46,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "984500B92DA38B2FUE85",
+        "name": "ECCLESIASTICAL INSURANCE OFFICE PLC",
+        "conflicts": 1,
+        "ultimates": [
+          "213800ZR882L6CN5DP33"
+        ],
+        "shortlist_capped": 1,
+        "shortlist_total": 1,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      },
+      {
+        "top": "D56MRZY2INAN94ZONZ37",
+        "name": "Medtronic, Inc.",
+        "conflicts": 1,
+        "ultimates": [
+          "549300GX3ZBSQWUXY261"
+        ],
+        "shortlist_capped": 7,
+        "shortlist_total": 7,
+        "gained_parents": [],
+        "hit_capped": false,
+        "hit_uncapped": false,
+        "straight_to_U": false,
+        "any_conflict_fixed_now": false
+      }
+    ]
+  },
+  "current": {
+    "live_conflict_pairs": 98,
+    "conflict_children": 98,
+    "with_nonempty_shortlist": {
+      "x": 97,
+      "n": 98,
+      "pct": 99.0,
+      "ci95_pct": [
+        94.4,
+        99.8
+      ]
+    },
+    "distinct_tops": 46,
+    "tops_naming_several_ultimates": 1,
+    "first_candidate_is_U": 46,
+    "pairs_top_ultimate": 47,
+    "resolved_by_one_link_per_top_best_choice": 88,
+    "resolved_if_every_pair_linked_to_its_first_candidate": 97,
+    "conflicts_under_all_tops": 97,
+    "tops": [
+      {
+        "top": "21380051RCIXDBLT6P16",
+        "ultimates": {
+          "894500U4QFWGGYMFM680": {
+            "first_candidate": {
+              "country": "DK",
+              "depth_to_U": 0,
+              "lei": "894500U4QFWGGYMFM680",
+              "name": "KEA Holding I ApS",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 2,
+            "resolved": 2,
+            "conflicts_under_top": 2,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "894500U4QFWGGYMFM680",
+        "best_resolved": 2
+      },
+      {
+        "top": "213800H8MT7I3Q8U8R54",
+        "ultimates": {
+          "254900LMFT1CY9IYB476": {
+            "first_candidate": {
+              "country": "US",
+              "depth_to_U": 0,
+              "lei": "254900LMFT1CY9IYB476",
+              "name": "APOLLO GLOBAL MANAGEMENT, INC.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 7,
+            "conflict_children": 8,
+            "resolved": 8,
+            "conflicts_under_top": 8,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "254900LMFT1CY9IYB476",
+        "best_resolved": 8
+      },
+      {
+        "top": "2549000PF8TI9INO9L09",
+        "ultimates": {
+          "2549004AEHSC275JQX58": {
+            "first_candidate": {
+              "country": "MU",
+              "depth_to_U": 0,
+              "lei": "2549004AEHSC275JQX58",
+              "name": "ETC Group",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 2,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "2549004AEHSC275JQX58",
+        "best_resolved": 1
+      },
+      {
+        "top": "254900DPI9EOKAHVUL95",
+        "ultimates": {
+          "5493000C01ZX7D35SD85": {
+            "first_candidate": {
+              "country": "US",
+              "depth_to_U": 0,
+              "lei": "5493000C01ZX7D35SD85",
+              "name": "BERKSHIRE HATHAWAY INC.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 82,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "5493000C01ZX7D35SD85",
+        "best_resolved": 1
+      },
+      {
+        "top": "33580013S142QYY9TR81",
+        "ultimates": {
+          "254900270NV4XPMQ8U91": {
+            "first_candidate": {
+              "country": "IN",
+              "depth_to_U": 0,
+              "lei": "254900270NV4XPMQ8U91",
+              "name": "RDA HOLDINGS PRIVATE LIMITED",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 2,
+            "resolved": 2,
+            "conflicts_under_top": 2,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "254900270NV4XPMQ8U91",
+        "best_resolved": 2
+      },
+      {
+        "top": "335800CDLYFRXP1CVR98",
+        "ultimates": {
+          "335800BO2LHWJJ8TZI32": {
+            "first_candidate": {
+              "country": "IN",
+              "depth_to_U": 0,
+              "lei": "335800BO2LHWJJ8TZI32",
+              "name": "TATA MOTORS PASSENGER VEHICLES LIMITED",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 13,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "335800BO2LHWJJ8TZI32",
+        "best_resolved": 1
+      },
+      {
+        "top": "335800DRT861RF1NS126",
+        "ultimates": {
+          "335800B168I54HROR215": {
+            "first_candidate": {
+              "country": "IN",
+              "depth_to_U": 0,
+              "lei": "335800B168I54HROR215",
+              "name": "RAYMOND LIMITED",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 6,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "335800B168I54HROR215",
+        "best_resolved": 1
+      },
+      {
+        "top": "335800DUOLKL8QX2O627",
+        "ultimates": {
+          "5299007PBBE83ZLJZG91": {
+            "first_candidate": {
+              "country": "JP",
+              "depth_to_U": 0,
+              "lei": "5299007PBBE83ZLJZG91",
+              "name": "\u682a\u5f0f\u4f1a\u793e\u96fb\u901a\u30b0\u30eb\u30fc\u30d7",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 85,
+            "conflict_children": 2,
+            "resolved": 2,
+            "conflicts_under_top": 2,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "5299007PBBE83ZLJZG91",
+        "best_resolved": 2
+      },
+      {
+        "top": "335800F57I44WOKMBV06",
+        "ultimates": {
+          "549300TO5VPGFTX8XT88": {
+            "first_candidate": {
+              "country": "SG",
+              "depth_to_U": 0,
+              "lei": "549300TO5VPGFTX8XT88",
+              "name": "ALPHA ASIA HOLDINGS II PTE. LTD.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "549300TO5VPGFTX8XT88",
+        "best_resolved": 1
+      },
+      {
+        "top": "335800FPEJC7WFBUBF07",
+        "ultimates": {
+          "549300CSY4INHEHQQT13": {
+            "first_candidate": {
+              "country": "JP",
+              "depth_to_U": 0,
+              "lei": "549300CSY4INHEHQQT13",
+              "name": "\u682a\u5f0f\u4f1a\u793e\u30af\u30dc\u30bf",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 5,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "549300CSY4INHEHQQT13",
+        "best_resolved": 1
+      },
+      {
+        "top": "335800O7E5788A23E952",
+        "ultimates": {
+          "335800TIA16U6NMX4B72": {
+            "first_candidate": {
+              "country": "IN",
+              "depth_to_U": 0,
+              "lei": "335800TIA16U6NMX4B72",
+              "name": "INDEL CORPORATION PRIVATE LIMITED",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 5,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "335800TIA16U6NMX4B72",
+        "best_resolved": 1
+      },
+      {
+        "top": "335800VYDXC1FR6MZA58",
+        "ultimates": {
+          "335800BG7A5W9DTMO919": {
+            "first_candidate": {
+              "country": "IN",
+              "depth_to_U": 0,
+              "lei": "335800BG7A5W9DTMO919",
+              "name": "GODREJ SEEDS & GENETICS LIMITED",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "335800BG7A5W9DTMO919",
+        "best_resolved": 1
+      },
+      {
+        "top": "391200Y35LNZ2HBJVY24",
+        "ultimates": {
+          "529900J64YQRPAX4US18": {
+            "first_candidate": {
+              "country": "DE",
+              "depth_to_U": 0,
+              "lei": "529900J64YQRPAX4US18",
+              "name": "Vorwerk SE & Co. KG",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 7,
+            "conflict_children": 2,
+            "resolved": 2,
+            "conflicts_under_top": 2,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "529900J64YQRPAX4US18",
+        "best_resolved": 2
+      },
+      {
+        "top": "5299000YZY0XD7FQBA51",
+        "ultimates": {
+          "549300VZKC61IR5U8G96": {
+            "first_candidate": {
+              "country": "AT",
+              "depth_to_U": 0,
+              "lei": "549300VZKC61IR5U8G96",
+              "name": "Andritz AG",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 60,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "549300VZKC61IR5U8G96",
+        "best_resolved": 1
+      },
+      {
+        "top": "5299003Q6IYR4N7VSS97",
+        "ultimates": {
+          "31570010000000033560": {
+            "first_candidate": {
+              "country": "CZ",
+              "depth_to_U": 0,
+              "lei": "31570010000000033560",
+              "name": "AGROFERT, a.s.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 51,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "31570010000000033560",
+        "best_resolved": 1
+      },
+      {
+        "top": "5299004Z4G3CH5ZCO925",
+        "ultimates": {
+          "894500F1TPRFKL42HB66": {
+            "first_candidate": {
+              "country": "DE",
+              "depth_to_U": 0,
+              "lei": "894500F1TPRFKL42HB66",
+              "name": "Blue Elephant Energy GmbH",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 21,
+            "conflict_children": 5,
+            "resolved": 5,
+            "conflicts_under_top": 5,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "894500F1TPRFKL42HB66",
+        "best_resolved": 5
+      },
+      {
+        "top": "5493005I1DYIAZTUYW36",
+        "ultimates": {
+          "JHE42UYNWWTJB8YTTU19": {
+            "first_candidate": {
+              "country": "AU",
+              "depth_to_U": 0,
+              "lei": "JHE42UYNWWTJB8YTTU19",
+              "name": "AUSTRALIA AND NEW ZEALAND BANKING GROUP LIMITED",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 10,
+            "conflict_children": 2,
+            "resolved": 2,
+            "conflicts_under_top": 2,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "JHE42UYNWWTJB8YTTU19",
+        "best_resolved": 2
+      },
+      {
+        "top": "5493008QZPPHVJ8Q4F45",
+        "ultimates": {
+          "5UMCZOEYKCVFAW8ZLO05": {
+            "first_candidate": {
+              "country": "GR",
+              "depth_to_U": 0,
+              "lei": "5UMCZOEYKCVFAW8ZLO05",
+              "name": "\u0395\u0398\u039d\u0399\u039a\u0397 \u03a4\u03a1\u0391\u03a0\u0395\u0396\u0391 \u03a4\u0397\u03a3 \u0395\u039b\u039b\u0391\u0394\u039f\u03a3 \u0391.\u0395.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 23,
+            "conflict_children": 4,
+            "resolved": 4,
+            "conflicts_under_top": 4,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "5UMCZOEYKCVFAW8ZLO05",
+        "best_resolved": 4
+      },
+      {
+        "top": "549300J1GYZL44TP7S95",
+        "ultimates": {
+          "549300XK6NWFS3SVJ806": {
+            "first_candidate": {
+              "country": "US",
+              "depth_to_U": 0,
+              "lei": "549300XK6NWFS3SVJ806",
+              "name": "Ohio Living",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 2,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "549300XK6NWFS3SVJ806",
+        "best_resolved": 1
+      },
+      {
+        "top": "549300YJCGVJY9R30103",
+        "ultimates": {
+          "5UMCZOEYKCVFAW8ZLO05": {
+            "first_candidate": {
+              "country": "GR",
+              "depth_to_U": 0,
+              "lei": "5UMCZOEYKCVFAW8ZLO05",
+              "name": "\u0395\u0398\u039d\u0399\u039a\u0397 \u03a4\u03a1\u0391\u03a0\u0395\u0396\u0391 \u03a4\u0397\u03a3 \u0395\u039b\u039b\u0391\u0394\u039f\u03a3 \u0391.\u0395.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 23,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "5UMCZOEYKCVFAW8ZLO05",
+        "best_resolved": 1
+      },
+      {
+        "top": "8156000962B2EB41FE28",
+        "ultimates": {
+          "8156004C7FA814FB1B98": {
+            "first_candidate": {
+              "country": "IT",
+              "depth_to_U": 0,
+              "lei": "8156004C7FA814FB1B98",
+              "name": "FINARVEDI S.P.A.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 9,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "8156004C7FA814FB1B98",
+        "best_resolved": 1
+      },
+      {
+        "top": "81560011DF7243CFC226",
+        "ultimates": {
+          "815600BFD5004E85D746": {
+            "first_candidate": {
+              "country": "IT",
+              "depth_to_U": 0,
+              "lei": "815600BFD5004E85D746",
+              "name": "ANGELO HOLDING S.R.L.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 4,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "815600BFD5004E85D746",
+        "best_resolved": 1
+      },
+      {
+        "top": "8156001D0E28EF769631",
+        "ultimates": {
+          "529900F2F9VZ5FRROH89": {
+            "first_candidate": {
+              "country": "DE",
+              "depth_to_U": 0,
+              "lei": "529900F2F9VZ5FRROH89",
+              "name": "HDI Haftpflichtverband der Deutschen Industrie Versicherungsverein auf Gegenseitigkeit",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 105,
+            "conflict_children": 2,
+            "resolved": 2,
+            "conflicts_under_top": 2,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "529900F2F9VZ5FRROH89",
+        "best_resolved": 2
+      },
+      {
+        "top": "8156003119C1945F9224",
+        "ultimates": {
+          "815600D29861777B0245": {
+            "first_candidate": {
+              "country": "IT",
+              "depth_to_U": 0,
+              "lei": "815600D29861777B0245",
+              "name": "FI.MA. - S.R.L.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "815600D29861777B0245",
+        "best_resolved": 1
+      },
+      {
+        "top": "8156003871A00C025A44",
+        "ultimates": {
+          "8156001ECEDBFC66FA93": {
+            "first_candidate": {
+              "country": "IT",
+              "depth_to_U": 0,
+              "lei": "8156001ECEDBFC66FA93",
+              "name": "CENTAURO S.R.L.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 2,
+            "conflict_children": 5,
+            "resolved": 5,
+            "conflicts_under_top": 5,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "8156001ECEDBFC66FA93",
+        "best_resolved": 5
+      },
+      {
+        "top": "8156004487B697B4CF04",
+        "ultimates": {
+          "815600FBB13D685DA487": {
+            "first_candidate": {
+              "country": "IT",
+              "depth_to_U": 0,
+              "lei": "815600FBB13D685DA487",
+              "name": "MONTICANO S.P.A.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "815600FBB13D685DA487",
+        "best_resolved": 1
+      },
+      {
+        "top": "8156004AEA21B6920283",
+        "ultimates": {
+          "815600F29DE80D0CF610": {
+            "first_candidate": {
+              "country": "IT",
+              "depth_to_U": 0,
+              "lei": "815600F29DE80D0CF610",
+              "name": "DE LA COSTA S.R.L.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 2,
+            "resolved": 2,
+            "conflicts_under_top": 2,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "815600F29DE80D0CF610",
+        "best_resolved": 2
+      },
+      {
+        "top": "8156007ED75BCEDCE478",
+        "ultimates": {
+          "8156006BBD8A2B0E1230": {
+            "first_candidate": {
+              "country": "IT",
+              "depth_to_U": 0,
+              "lei": "8156006BBD8A2B0E1230",
+              "name": "Z HOLDING SPA",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 21,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "8156006BBD8A2B0E1230",
+        "best_resolved": 1
+      },
+      {
+        "top": "8156008125A8F90A8E74",
+        "ultimates": {
+          "81560094BC17432B5D56": {
+            "first_candidate": {
+              "country": "IT",
+              "depth_to_U": 0,
+              "lei": "81560094BC17432B5D56",
+              "name": "FINIPER CANOVA GROUP S.R.L.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 2,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "81560094BC17432B5D56",
+        "best_resolved": 1
+      },
+      {
+        "top": "8156009DFAE71760A415",
+        "ultimates": {
+          "8156005B1DDFFAE73938": {
+            "first_candidate": {
+              "country": "IT",
+              "depth_to_U": 0,
+              "lei": "8156005B1DDFFAE73938",
+              "name": "3B HOLDING S.P.A.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "8156005B1DDFFAE73938",
+        "best_resolved": 1
+      },
+      {
+        "top": "815600B10AC4D217D141",
+        "ultimates": {
+          "969500LENY69X51OOT31": {
+            "first_candidate": {
+              "country": "FR",
+              "depth_to_U": 0,
+              "lei": "969500LENY69X51OOT31",
+              "name": "VEOLIA ENVIRONNEMENT",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 59,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "969500LENY69X51OOT31",
+        "best_resolved": 1
+      },
+      {
+        "top": "815600D6907FE7116F38",
+        "ultimates": {
+          "54930054P2G7ZJB0KM79": {
+            "first_candidate": {
+              "country": "US",
+              "depth_to_U": 0,
+              "lei": "54930054P2G7ZJB0KM79",
+              "name": "APOLLO ASSET MANAGEMENT, INC.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 6,
+            "conflict_children": 2,
+            "resolved": 2,
+            "conflicts_under_top": 2,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "54930054P2G7ZJB0KM79",
+        "best_resolved": 2
+      },
+      {
+        "top": "815600E71E1EBB9A3A20",
+        "ultimates": {
+          "8156001EC48B3FDC1742": {
+            "first_candidate": {
+              "country": "IT",
+              "depth_to_U": 0,
+              "lei": "8156001EC48B3FDC1742",
+              "name": "PHARMA GREEN HOLDING S.P.A. SOCIETA' BENEFIT",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "8156001EC48B3FDC1742",
+        "best_resolved": 1
+      },
+      {
+        "top": "8945002Q8CO1BE22YD65",
+        "ultimates": {
+          "254900TOFYHFKZTPCK07": {
+            "first_candidate": {
+              "country": "LU",
+              "depth_to_U": 0,
+              "lei": "254900TOFYHFKZTPCK07",
+              "name": "IIF Int'l Holding SCSp",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 9,
+            "resolved": 9,
+            "conflicts_under_top": 25,
+            "new_conflicts": 0
+          },
+          "9845009C87FD8753EC91": {
+            "first_candidate": {
+              "country": "LU",
+              "depth_to_U": 0,
+              "lei": "9845009C87FD8753EC91",
+              "name": "Lux Blue HoldCo S.\u00e0 r.l.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 24,
+            "conflict_children": 16,
+            "resolved": 16,
+            "conflicts_under_top": 25,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 2,
+        "best_ultimate": "9845009C87FD8753EC91",
+        "best_resolved": 16
+      },
+      {
+        "top": "8945002UJ8UJD7QNP122",
+        "ultimates": {
+          "33580054TVZREYZPXA56": {
+            "first_candidate": {
+              "country": "IN",
+              "depth_to_U": 0,
+              "lei": "33580054TVZREYZPXA56",
+              "name": "ENERGY EFFICIENCY SERVICES LIMITED",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 3,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "33580054TVZREYZPXA56",
+        "best_resolved": 1
+      },
+      {
+        "top": "89450055JGBW7B3FYH62",
+        "ultimates": {
+          "529900R27DL06UVNT076": {
+            "first_candidate": {
+              "country": "DE",
+              "depth_to_U": 0,
+              "lei": "529900R27DL06UVNT076",
+              "name": "Mercedes-Benz Group AG",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 56,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "529900R27DL06UVNT076",
+        "best_resolved": 1
+      },
+      {
+        "top": "8945008YKJPMF9U7AV41",
+        "ultimates": {
+          "8945007ZRTM45H9HF550": {
+            "first_candidate": {
+              "country": "BG",
+              "depth_to_U": 0,
+              "lei": "8945007ZRTM45H9HF550",
+              "name": "\u041d\u0415\u041a\u0421\u0422 \u0414\u0416\u0415\u041d\u0415\u0420\u0415\u0419\u0428\u042a\u041d \u041a\u041e\u041d\u0421\u0423\u041b\u0422",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 3,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "8945007ZRTM45H9HF550",
+        "best_resolved": 1
+      },
+      {
+        "top": "894500CYJ690EOR3IL25",
+        "ultimates": {
+          "894500E0F2IV9RHG2544": {
+            "first_candidate": {
+              "country": "GB",
+              "depth_to_U": 0,
+              "lei": "894500E0F2IV9RHG2544",
+              "name": "KEW SODA LTD",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "894500E0F2IV9RHG2544",
+        "best_resolved": 1
+      },
+      {
+        "top": "894500D95YBZA22T8U77",
+        "ultimates": {
+          "5493003BZYYYCDIO0R13": {
+            "first_candidate": {
+              "country": "JP",
+              "depth_to_U": 0,
+              "lei": "5493003BZYYYCDIO0R13",
+              "name": "\u30bd\u30d5\u30c8\u30d0\u30f3\u30af\u30b0\u30eb\u30fc\u30d7\u682a\u5f0f\u4f1a\u793e",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 38,
+            "conflict_children": 2,
+            "resolved": 2,
+            "conflicts_under_top": 2,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "5493003BZYYYCDIO0R13",
+        "best_resolved": 2
+      },
+      {
+        "top": "894500NS2U5TK4NVXX83",
+        "ultimates": {
+          "5967007LIEEXZX8MRS16": {
+            "first_candidate": {
+              "country": "NO",
+              "depth_to_U": 0,
+              "lei": "5967007LIEEXZX8MRS16",
+              "name": "SPAREBANK 1 GRUPPEN AS",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 14,
+            "conflict_children": 2,
+            "resolved": 2,
+            "conflicts_under_top": 2,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "5967007LIEEXZX8MRS16",
+        "best_resolved": 2
+      },
+      {
+        "top": "969500NYSQS7Y3QH4S04",
+        "ultimates": {
+          "529900PTQ0Z1J44SHZ08": {
+            "first_candidate": {
+              "country": "CH",
+              "depth_to_U": 0,
+              "lei": "529900PTQ0Z1J44SHZ08",
+              "name": "Swiss Steel Holding AG",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 8,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "529900PTQ0Z1J44SHZ08",
+        "best_resolved": 1
+      },
+      {
+        "top": "969500PO0Y0SLUB6Y294",
+        "ultimates": {
+          "9695002J9O64K6CV7G13": {
+            "first_candidate": {
+              "country": "FR",
+              "depth_to_U": 0,
+              "lei": "9695002J9O64K6CV7G13",
+              "name": "TSE",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "9695002J9O64K6CV7G13",
+        "best_resolved": 1
+      },
+      {
+        "top": "984500362A08469F7443",
+        "ultimates": {
+          "984500BE7B973DDA0750": {
+            "first_candidate": {
+              "country": "IN",
+              "depth_to_U": 0,
+              "lei": "984500BE7B973DDA0750",
+              "name": "CHANDIGARH DISTILLERS AND BOTTLERS LIMITED",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "984500BE7B973DDA0750",
+        "best_resolved": 1
+      },
+      {
+        "top": "98450051A868A1ABD802",
+        "ultimates": {
+          "213800HGS4BXIH738Q37": {
+            "first_candidate": null,
+            "first_is_U": false,
+            "total_candidates": 0,
+            "conflict_children": 1,
+            "resolved": 0,
+            "conflicts_under_top": null,
+            "new_conflicts": null
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "213800HGS4BXIH738Q37",
+        "best_resolved": 0
+      },
+      {
+        "top": "9845006E40A47B73BC65",
+        "ultimates": {
+          "815600584E7ACF522155": {
+            "first_candidate": {
+              "country": "IT",
+              "depth_to_U": 0,
+              "lei": "815600584E7ACF522155",
+              "name": "CRIBIS HOLDING S.R.L.",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 12,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "815600584E7ACF522155",
+        "best_resolved": 1
+      },
+      {
+        "top": "984500B92DA38B2FUE85",
+        "ultimates": {
+          "213800ZR882L6CN5DP33": {
+            "first_candidate": {
+              "country": "GB",
+              "depth_to_U": 0,
+              "lei": "213800ZR882L6CN5DP33",
+              "name": "BENEFACT TRUST LIMITED",
+              "reason": "is the reported ultimate parent; link the chain top straight to it"
+            },
+            "first_is_U": true,
+            "total_candidates": 1,
+            "conflict_children": 1,
+            "resolved": 1,
+            "conflicts_under_top": 1,
+            "new_conflicts": 0
+          }
+        },
+        "n_ultimates": 1,
+        "best_ultimate": "213800ZR882L6CN5DP33",
+        "best_resolved": 1
+      }
+    ]
+  }
+}

@@ -57,6 +57,13 @@ const wi = parent ? await api.whatIf(chip.lei, parent) : null;
 const edgesAfter = await cnt();
 const again = (await api.verdicts()).rows.filter((r) => got.get(`${r.child}|${r.ultimate}`) !== r.verdict).length;
 
+// the page's what-if example: cutting the named owner changes several verdicts, and the graph is restored
+const ex = slice.whatIf;
+const exBefore = await api.check(ex.lei);
+const exRun = await api.whatIf(ex.lei, ex.removed);
+const edgesAfterExample = await cnt();
+const exOk = !!ex && exRun.changed.length >= 3 && exRun.beforeResult.verdict === exBefore.verdict && edgesAfterExample === edgesBefore;
+
 // fulltext search finds the group tops
 const searchMiss = [];
 for (const g of slice.groups) {
@@ -70,10 +77,11 @@ const summary = {
   loadMs: Math.round(loadMs), allVerdictsMs: Math.round(verdictMs),
   whatIf: wi && { removed: parent, edgesRemoved: wi.removedEdges, below: wi.below, changed: wi.changed.length,
                   before: chk.verdict, after: wi.result.verdict },
+  whatIfExample: { ...ex, changed: exRun.changed.length, before: exBefore.verdict, after: exRun.result.verdict, ok: exOk },
   edgesRestored: edgesBefore === edgesAfter, verdictsChangedAfterWhatIf: again,
   searchMiss, sample: fail,
 };
 console.log(JSON.stringify(summary, null, 1));
 const ok = mismatches === 0 && extra === 0 && singleBad === 0 && edgesBefore === edgesAfter && again === 0 &&
-  searchMiss.length === 0 && VERDICTS.length === parity.verdicts.length;
+  searchMiss.length === 0 && exOk && VERDICTS.length === parity.verdicts.length;
 process.exit(ok ? 0 : 1);
