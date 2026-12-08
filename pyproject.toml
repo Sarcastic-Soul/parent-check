@@ -24,3 +24,4 @@ packages = ["src/parent_check"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["slow: several seconds each"]

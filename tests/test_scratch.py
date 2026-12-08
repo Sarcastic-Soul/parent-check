@@ -21,7 +21,7 @@ def _start(store: Path) -> subprocess.Popen:
     p = subprocess.Popen([sys.executable, "-m", "parent_check.mcp_server", "--store", str(store)],
                          stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                          env=os.environ | {"DO_NOT_TRACK": "1"})
-    for _ in range(100):
+    for _ in range(600):  # up to 60 s: `relate clone` is slow on a loaded machine
         if _mine(p.pid) and any(d.glob("scratch.rl") for d in _mine(p.pid)):
             return p
         time.sleep(0.1)
@@ -33,17 +33,17 @@ def _start(store: Path) -> subprocess.Popen:
 def test_scratch_removed_on_signal(fixture_store, sig):
     p = _start(fixture_store)
     p.send_signal(sig)
-    p.wait(timeout=10)
+    p.wait(timeout=60)
     assert _mine(p.pid) == []
 
 
 def test_stale_scratch_swept_after_kill(fixture_store):
     p = _start(fixture_store)
     p.kill()
-    p.wait(timeout=10)
+    p.wait(timeout=60)
     assert _mine(p.pid)  # SIGKILL leaves it behind
     q = _start(fixture_store)  # next start sweeps copies of dead processes
     assert _mine(p.pid) == []
     q.send_signal(signal.SIGTERM)
-    q.wait(timeout=10)
+    q.wait(timeout=60)
     assert _mine(q.pid) == []

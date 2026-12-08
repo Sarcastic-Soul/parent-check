@@ -32,7 +32,7 @@ A check that reads the field alone cannot see any of this; one that only compare
 
 **Does GLEIF fix them?** On GLEIF's own register from 89 days earlier, 25% of the unexplained conflicts had changed by today (15% fixed outright), against 1.4% of matching records. Counting one unit per group, that is 9.2 times the background rate (95% interval 5.9 to 14.3; [details](eval/timesplit/results.md)). Today's list is frozen with a SHA-256 ([`frozen-20261208.sha256`](eval/timesplit/frozen-20261208.sha256)) to re-check against a later publish.
 
-**Can it suggest the fix?** For each conflict, `pc suggest` lists the links that would close the gap: the reported ultimate parent itself, then members of its group. `pc whatif --add-link` tests one in a transaction. Back-tested on the September register, all 17 conflicts GLEIF later fixed were fixed with a link on our shortlist (16 of them straight to the ultimate parent). On today's 98, one suggested link per chain top would resolve 88 with no new conflicts; the 10 left are 9 companies under UK VENTIENT FINCO that name a second ultimate parent, and 1 with no candidate ([details](eval/suggest/results.md)). A hit is close to built in, since any fix must reach the reported parent; the value is the short list and the tested effect, not a prediction.
+**Can it suggest the fix?** For each conflict, `pc suggest` lists the links that would close the gap: the reported ultimate parent itself, then members of its group. `pc whatif --add-link` tests one in a transaction. Back-tested on the September register, all 17 conflicts GLEIF later fixed were fixed with a link on our shortlist (16 of them straight to the ultimate parent). On today's 98, one suggested link per chain top would resolve 88 with no new conflicts; the 10 left are 9 companies under UK VENTIENT FINCO that name a second ultimate parent, and 1 with no candidate ([details](eval/suggest/results.md)). A hit is close to built in, since any fix must reach the reported parent; the value is the short list and the tested effect, not a prediction. The full list, grouped by chain top, with suggested links and source evidence: [`reports/live-conflicts-20261208.md`](reports/live-conflicts-20261208.md) (CSV alongside).
 
 The relationships that matter: `DIRECT_PARENT` chains (up to 9 hops deep in this data), the `ULTIMATE_PARENT` claim, `BRANCH_OF` links to head offices, and the reporting exception on the company where a chain stops.
 
@@ -79,7 +79,8 @@ First results, on the committed store (no download, no API key):
 .venv/bin/pc history diff "Australia and New Zealand Banking Group" --from 2026-09-09
                                                   # what changed in a group between two publishes
 .venv/bin/pc connect 549300ZHPISVPN0QZ116 549300VE1VLZB8T28366   # how two companies are linked
-.venv/bin/python -m pytest -q                     # 190+ tests, incl. Cypher vs an independent Python audit on all 120,366
+.venv/bin/pc report                               # export the 98 unexplained conflicts to reports/ (md + csv, ~40 s)
+.venv/bin/python -m pytest -q                     # 200+ tests, incl. Cypher vs an independent Python audit on all 120,366
 ```
 
 Agent tools (MCP over stdio), for Claude Code or any MCP client. The `relate` CLI must be on the server's `PATH` (it is used for `relate clone`):
@@ -120,7 +121,7 @@ Tools: `search_entity`, `check_parent`, `group_members`, `connect_entities`, `wh
 | Criterion | Where to look |
 |---|---|
 | Relate and connected context | The feature table above; `pc check`, `pc history diff`, the [web page](https://sarcastic-soul.github.io/parent-check/) |
-| Functionality | `pc` commands above; 190+ tests; [real Neo4j run](docs/neo4j-run.md) |
+| Functionality | `pc` commands above; 200+ tests, run on every push ([CI](.github/workflows/test.yml)), including every README command; [real Neo4j run](docs/neo4j-run.md) |
 | Usefulness | [40 conflicts checked against public sources](eval/adjudication/results.md); [time split](eval/timesplit/results.md); [agent test](eval/agent/results.md) |
 | Docs and reproducibility | Setup above runs on the committed store; every number in this README has a script in `eval/` |
 | Creativity | A self-consistency audit of a global register, with time travel and suggested fixes, all in one file |

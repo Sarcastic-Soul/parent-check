@@ -9,6 +9,8 @@
   pc whatif --add-link TOP PARENT
                              add a direct-parent link in a transaction, diff verdicts, roll back
   pc suggest <LEI or name>   likely missing links for an unexplained conflict (shortlist, not a ranking)
+  pc report [--out reports/] [--format md,csv]
+                             analyst export of every unexplained conflict: chain, suggested link, source evidence
   pc history diff|entity|audit|snapshots|build
                              three GLEIF publishes in one store: what changed and when
                              (see `pc history --help`)
@@ -184,6 +186,17 @@ def cmd_suggest(conn, a) -> dict:
     return r
 
 
+def cmd_report(conn, a) -> dict:
+    from . import report
+
+    r = report.run(a.store, a.out, report.parse_formats(a.format), conn=conn)
+    if not a.json:
+        print(f"{r['rows']} unexplained conflicts in {r['groups']} groups; {r['with_evidence']} have public-source evidence")
+        for f in r["files"]:
+            print(f"  wrote {f}")
+    return r
+
+
 def main(argv=None) -> None:
     argv = sys.argv[1:] if argv is None else argv
     if argv and argv[0] == "sync":
@@ -211,6 +224,9 @@ def main(argv=None) -> None:
     p.add_argument("--add-link", nargs=2, metavar=("TOP", "PARENT"),
                    help="add TOP -[:DIRECT_PARENT]-> PARENT instead of removing an entity")
     p = sub.add_parser("suggest", parents=[common]); p.add_argument("entity")
+    p = sub.add_parser("report", parents=[common], help="analyst export of the unexplained conflicts")
+    p.add_argument("--out", type=Path, default=Path("reports"), help="output folder (default reports/)")
+    p.add_argument("--format", default="md,csv", help="md, csv or md,csv (default both)")
     sub.add_parser("sync", help="central registry pull/check/push (pc sync --help)")
     sub.add_parser("history", help="what changed between GLEIF publishes (pc history --help)")
     a = ap.parse_args(argv)
@@ -224,7 +240,7 @@ def main(argv=None) -> None:
             raise audit.PCError("whatif needs an entity to remove, or --add-link TOP PARENT")
         cmd = cmd_whatif_add if a.cmd == "whatif" and a.add_link else None
         out = (cmd or {"check": cmd_check, "audit": cmd_audit, "group": cmd_group, "search": cmd_search,
-                       "connect": cmd_connect, "whatif": cmd_whatif, "suggest": cmd_suggest}[a.cmd])(conn, a)
+                       "connect": cmd_connect, "whatif": cmd_whatif, "suggest": cmd_suggest, "report": cmd_report}[a.cmd])(conn, a)
     except audit.PCError as e:
         raise SystemExit(f"pc: {e}")
     finally:

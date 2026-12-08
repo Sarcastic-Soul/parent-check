@@ -1,0 +1,48 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  DO_NOT_TRACK: "1"  # turn off Relate usage metrics
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Relate CLI
+        run: |
+          curl -sSfL https://relatedb.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Python 3.13 environment and install
+        run: |
+          uv venv --python 3.13 .venv
+          uv pip install --python .venv/bin/python -e '.[dev]'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check tools
+        run: |
+          relate --version
+          .venv/bin/python --version
+          node --version
+
+      - name: Python tests (includes the README commands and the report)
+        run: .venv/bin/python -m pytest -q
+
+      - name: Browser parity test (Relate WebAssembly vs native)
+        run: node tests/web_parity.mjs
