@@ -1,0 +1,511 @@
+{
+  "q1_groups": {
+    "chain_only_by_class": {
+      "CLAIMS_HIGHER_HEAD": 450,
+      "CLAIMS_LOWER_HEAD": 238,
+      "NAMES_OTHER_HEAD": 592,
+      "NO_CLAIM": 889
+    },
+    "chain_only_groups_by_class": {
+      "CLAIMS_HIGHER_HEAD": 72,
+      "CLAIMS_LOWER_HEAD": 131,
+      "NAMES_OTHER_HEAD": 323,
+      "NO_CLAIM": 547
+    },
+    "chain_only_members": 2169,
+    "chain_only_names_other_head_by_verdict": {
+      "BENIGN_GAP": 15,
+      "LIVE_CONFLICT": 2,
+      "STALE": 575
+    },
+    "field_only_by_reason": {
+      "BENIGN_GAP": 2589,
+      "BRANCH_GAP": 16,
+      "CYCLE": 2,
+      "LIVE_CONFLICT": 98,
+      "STALE": 2051,
+      "UNCHECKED": 13709
+    },
+    "field_only_groups_by_reason": {
+      "BENIGN_GAP": 662,
+      "BRANCH_GAP": 11,
+      "CYCLE": 2,
+      "LIVE_CONFLICT": 46,
+      "STALE": 1049,
+      "UNCHECKED": 5064
+    },
+    "field_only_members": 18465,
+    "groups_differ": 6396,
+    "groups_differ_beyond_unchecked": 2475,
+    "groups_differ_only_by_unchecked": 3921,
+    "groups_differ_with_equal_size": 97,
+    "groups_same": 32891,
+    "groups_with_chain_only_members": 1008,
+    "groups_with_checked_field_only_members": 1615,
+    "groups_with_live_conflict_members": 46,
+    "heads": 39287,
+    "spotlight": {
+      "5493003BZYYYCDIO0R13": {
+        "chain": 53,
+        "chain_only": 1,
+        "field": 98,
+        "field_only": 46,
+        "field_only_by_reason": {
+          "BENIGN_GAP": 3,
+          "LIVE_CONFLICT": 2,
+          "STALE": 6,
+          "UNCHECKED": 35
+        },
+        "name": "\u30bd\u30d5\u30c8\u30d0\u30f3\u30af\u30b0\u30eb\u30fc\u30d7\u682a\u5f0f\u4f1a\u793e"
+      },
+      "784F5XWPLTWKTBV3E584": {
+        "chain": 438,
+        "chain_only": 1,
+        "field": 550,
+        "field_only": 113,
+        "field_only_by_reason": {
+          "BENIGN_GAP": 32,
+          "STALE": 6,
+          "UNCHECKED": 75
+        },
+        "name": "THE GOLDMAN SACHS GROUP, INC."
+      },
+      "IGJSJL3JD5P30I6NJZ34": {
+        "chain": 775,
+        "chain_only": 2,
+        "field": 1017,
+        "field_only": 244,
+        "field_only_by_reason": {
+          "BENIGN_GAP": 209,
+          "STALE": 8,
+          "UNCHECKED": 27
+        },
+        "name": "MORGAN STANLEY"
+      }
+    },
+    "top10_by_abs_difference": [
+      {
+        "chain": 154,
+        "chain_only": 0,
+        "cycle": 0,
+        "diff": 279,
+        "explained": 60,
+        "field": 433,
+        "field_only": 279,
+        "lei": "C6J3FGIWG6MBDGTE8F80",
+        "live_conflict": 0,
+        "name": "BROOKFIELD CORPORATION",
+        "stale": 39,
+        "unchecked": 180
+      },
+      {
+        "chain": 775,
+        "chain_only": 2,
+        "cycle": 0,
+        "diff": 242,
+        "explained": 209,
+        "field": 1017,
+        "field_only": 244,
+        "lei": "IGJSJL3JD5P30I6NJZ34",
+        "live_conflict": 0,
+        "name": "MORGAN STANLEY",
+        "stale": 8,
+        "unchecked": 27
+      },
+      {
+        "chain": 10,
+        "chain_only": 0,
+        "cycle": 0,
+        "diff": 149,
+        "explained": 106,
+        "field": 159,
+        "field_only": 149,
+        "lei": "5493001K8NJSB0VWJ635",
+        "live_conflict": 0,
+        "name": "STARWOOD REAL ESTATE INCOME TRUST, INC.",
+        "stale": 0,
+        "unchecked": 43
+      },
+      {
+        "chain": 438,
+        "chain_only": 1,
+        "cycle": 0,
+        "diff": 112,
+        "explained": 32,
+        "field": 550,
+        "field_only": 113,
+        "lei": "784F5XWPLTWKTBV3E584",
+        "live_conflict": 0,
+        "name": "THE GOLDMAN SACHS GROUP, INC.",
+        "stale": 6,
+        "unchecked": 75
+      },
+      {
+        "chain": 102,
+        "chain_only": 0,
+        "cycle": 0,
+        "diff": 107,
+        "explained": 0,
+        "field": 209,
+        "field_only": 107,
+        "lei": "549300G0CFPGEF6X2043",
+        "live_conflict": 0,
+        "name": "Johnson & Johnson",
+        "stale": 0,
+        "unchecked": 107
+      },
+      {
+        "chain": 105,
+        "chain_only": 104,
+        "cycle": 0,
+        "diff": -104,
+        "explained": 0,
+        "field": 1,
+        "field_only": 0,
+        "lei": "PSNL19R2RXX5U3QWHI44",
+        "live_conflict": 0,
+        "name": "MEDIOBANCA - BANCA DI CREDITO FINANZIARIO S.P.A.",
+        "stale": 0,
+        "unchecked": 0
+      },
+      {
+        "chain": 35,
+        "chain_only": 0,
+        "cycle": 0,
+        "diff": 90,
+        "explained": 25,
+        "field": 125,
+        "field_only": 90,
+        "lei": "5493000LKVGOO9PELI61",
+        "live_conflict": 0,
+        "name": "ABB Ltd",
+        "stale": 11,
+        "unchecked": 54
+      },
+      {
+        "chain": 137,
+        "chain_only": 0,
+        "cycle": 0,
+        "diff": 85,
+        "explained": 26,
+        "field": 222,
+        "field_only": 85,
+        "lei": "529900S21EQ1BO4ESM68",
+        "live_conflict": 0,
+        "name": "TotalEnergies SE",
+        "stale": 2,
+        "unchecked": 57
+      },
+      {
+        "chain": 64,
+        "chain_only": 0,
+        "cycle": 0,
+        "diff": 84,
+        "explained": 31,
+        "field": 148,
+        "field_only": 84,
+        "lei": "765LHXWGK1KXCLTFYQ30",
+        "live_conflict": 0,
+        "name": "PFIZER INC.",
+        "stale": 3,
+        "unchecked": 50
+      },
+      {
+        "chain": 58,
+        "chain_only": 0,
+        "cycle": 0,
+        "diff": 84,
+        "explained": 3,
+        "field": 142,
+        "field_only": 84,
+        "lei": "HQD377W2YR662HK5JX27",
+        "live_conflict": 0,
+        "name": "ABBOTT LABORATORIES",
+        "stale": 0,
+        "unchecked": 81
+      }
+    ],
+    "top5_by_live_conflicts": [
+      {
+        "chain": 25,
+        "field": 41,
+        "lei": "9845009C87FD8753EC91",
+        "live_conflict": 16,
+        "name": "Lux Blue HoldCo S.\u00e0 r.l."
+      },
+      {
+        "chain": 0,
+        "field": 32,
+        "lei": "254900TOFYHFKZTPCK07",
+        "live_conflict": 9,
+        "name": "IIF Int'l Holding SCSp"
+      },
+      {
+        "chain": 7,
+        "field": 23,
+        "lei": "254900LMFT1CY9IYB476",
+        "live_conflict": 8,
+        "name": "APOLLO GLOBAL MANAGEMENT, INC."
+      },
+      {
+        "chain": 35,
+        "field": 41,
+        "lei": "5UMCZOEYKCVFAW8ZLO05",
+        "live_conflict": 5,
+        "name": "\u0395\u0398\u039d\u0399\u039a\u0397 \u03a4\u03a1\u0391\u03a0\u0395\u0396\u0391 \u03a4\u0397\u03a3 \u0395\u039b\u039b\u0391\u0394\u039f\u03a3 \u0391.\u0395."
+      },
+      {
+        "chain": 1,
+        "field": 6,
+        "lei": "8156001ECEDBFC66FA93",
+        "live_conflict": 5,
+        "name": "CENTAURO S.R.L."
+      }
+    ]
+  },
+  "q2_rollup": {
+    "attributed_to_group_chain_does_not_reach": 4758,
+    "by_verdict": {
+      "BENIGN_GAP": 2589,
+      "BRANCH_GAP": 16,
+      "CYCLE": 4,
+      "LIVE_CONFLICT": 98,
+      "STALE": 2051
+    },
+    "chain_reaches_head_not_named_by_class": {
+      "CLAIMS_HIGHER_HEAD": {
+        "companies": 450,
+        "companies_head_is_top": 0,
+        "pairs": 450,
+        "pairs_head_is_top": 0
+      },
+      "CLAIMS_LOWER_HEAD": {
+        "companies": 221,
+        "companies_head_is_top": 191,
+        "pairs": 238,
+        "pairs_head_is_top": 191
+      },
+      "NAMES_OTHER_HEAD": {
+        "companies": 587,
+        "companies_head_is_top": 582,
+        "pairs": 592,
+        "pairs_head_is_top": 582
+      },
+      "NO_CLAIM": {
+        "companies": 878,
+        "companies_head_is_top": 873,
+        "pairs": 889,
+        "pairs_head_is_top": 873
+      }
+    },
+    "chain_reaches_head_not_named_companies": 2136,
+    "chain_reaches_head_not_named_pairs": 2169,
+    "chain_reaches_top_head_not_named_companies": 1646,
+    "chain_reaches_top_head_not_named_pairs": 1646,
+    "checked": 120366,
+    "companies_attributed_to_group_chain_does_not_reach": 4758,
+    "field_attributions": 134075,
+    "pct_of_checked": 4.0,
+    "unchecked": 13709
+  },
+  "q3_hops": {
+    "chain_length_by_verdict": {
+      "0": {
+        "BENIGN_GAP": 0,
+        "BRANCH_GAP": 0,
+        "CYCLE": 2,
+        "LIVE_CONFLICT": 0,
+        "OK": 0,
+        "OVERSHOOT": 0,
+        "STALE": 0
+      },
+      "1": {
+        "BENIGN_GAP": 2021,
+        "BRANCH_GAP": 16,
+        "CYCLE": 2,
+        "LIVE_CONFLICT": 80,
+        "OK": 90145,
+        "OVERSHOOT": 0,
+        "STALE": 1560
+      },
+      "2": {
+        "BENIGN_GAP": 379,
+        "BRANCH_GAP": 0,
+        "CYCLE": 0,
+        "LIVE_CONFLICT": 4,
+        "OK": 18426,
+        "OVERSHOOT": 182,
+        "STALE": 377
+      },
+      "3": {
+        "BENIGN_GAP": 153,
+        "BRANCH_GAP": 0,
+        "CYCLE": 0,
+        "LIVE_CONFLICT": 1,
+        "OK": 4152,
+        "OVERSHOOT": 61,
+        "STALE": 90
+      },
+      "4": {
+        "BENIGN_GAP": 30,
+        "BRANCH_GAP": 0,
+        "CYCLE": 0,
+        "LIVE_CONFLICT": 9,
+        "OK": 1881,
+        "OVERSHOOT": 13,
+        "STALE": 17
+      },
+      "5": {
+        "BENIGN_GAP": 3,
+        "BRANCH_GAP": 0,
+        "CYCLE": 0,
+        "LIVE_CONFLICT": 4,
+        "OK": 453,
+        "OVERSHOOT": 1,
+        "STALE": 7
+      },
+      "6": {
+        "BENIGN_GAP": 3,
+        "BRANCH_GAP": 0,
+        "CYCLE": 0,
+        "LIVE_CONFLICT": 0,
+        "OK": 193,
+        "OVERSHOOT": 0,
+        "STALE": 0
+      },
+      "7": {
+        "BENIGN_GAP": 0,
+        "BRANCH_GAP": 0,
+        "CYCLE": 0,
+        "LIVE_CONFLICT": 0,
+        "OK": 56,
+        "OVERSHOOT": 0,
+        "STALE": 0
+      },
+      "8": {
+        "BENIGN_GAP": 0,
+        "BRANCH_GAP": 0,
+        "CYCLE": 0,
+        "LIVE_CONFLICT": 0,
+        "OK": 40,
+        "OVERSHOOT": 0,
+        "STALE": 0
+      },
+      "9": {
+        "BENIGN_GAP": 0,
+        "BRANCH_GAP": 0,
+        "CYCLE": 0,
+        "LIVE_CONFLICT": 0,
+        "OK": 5,
+        "OVERSHOOT": 0,
+        "STALE": 0
+      }
+    },
+    "chain_length_distribution": {
+      "0": 2,
+      "1": 93824,
+      "2": 19368,
+      "3": 4457,
+      "4": 1950,
+      "5": 468,
+      "6": 196,
+      "7": 56,
+      "8": 40,
+      "9": 5
+    },
+    "flagged_needing_2_or_more": 1077,
+    "flagged_needing_3_or_more": 317,
+    "hops_needed_distribution": {
+      "0": 2,
+      "1": 94066,
+      "2": 19198,
+      "3": 4398,
+      "4": 1938,
+      "5": 467,
+      "6": 196,
+      "7": 56,
+      "8": 40,
+      "9": 5
+    },
+    "needed_2_or_more": 26298,
+    "needed_2_or_more_by_verdict": {
+      "BENIGN_GAP": 568,
+      "BRANCH_GAP": 0,
+      "CYCLE": 0,
+      "LIVE_CONFLICT": 18,
+      "OK": 25206,
+      "OVERSHOOT": 15,
+      "STALE": 491
+    },
+    "needed_3_or_more": 7100,
+    "needed_3_or_more_by_verdict": {
+      "BENIGN_GAP": 189,
+      "BRANCH_GAP": 0,
+      "CYCLE": 0,
+      "LIVE_CONFLICT": 14,
+      "OK": 6780,
+      "OVERSHOOT": 3,
+      "STALE": 114
+    }
+  },
+  "q4_other": {
+    "by_verdict_flagged": {
+      "BENIGN_GAP": 2589,
+      "BRANCH_GAP": 16,
+      "LIVE_CONFLICT": 98,
+      "STALE": 2051
+    },
+    "flagged": 4754,
+    "flagged_chain_length_distribution": {
+      "1": 3677,
+      "2": 760,
+      "3": 244,
+      "4": 56,
+      "5": 14,
+      "6": 3
+    },
+    "flagged_parent_field_agrees": 2861,
+    "live_chain_length_distribution": {
+      "1": 80,
+      "2": 4,
+      "3": 1,
+      "4": 9,
+      "5": 4
+    },
+    "live_chain_tops_distribution": {
+      "1": 98
+    },
+    "live_conflicts": 98,
+    "live_gap_2_or_more_and_parent_agrees": 18,
+    "live_gap_2_or_more_hops_up": 18,
+    "live_gap_3_or_more_hops_up": 14,
+    "live_parent_field_agrees": 18,
+    "parent_field_agrees_by_verdict": {
+      "BENIGN_GAP": 2588,
+      "BRANCH_GAP": 0,
+      "LIVE_CONFLICT": 18,
+      "STALE": 255
+    }
+  },
+  "register": {
+    "checked": 120366,
+    "claiming_companies": 134075,
+    "claims": 134075,
+    "heads": 39287,
+    "heads_with_a_direct_parent": 184,
+    "unchecked": 13709
+  },
+  "source": {
+    "publish_date": "2026-12-08",
+    "store": "store/gleif.rl"
+  },
+  "verdicts": {
+    "BENIGN_GAP": 2589,
+    "BRANCH_GAP": 16,
+    "CYCLE": 4,
+    "LIVE_CONFLICT": 98,
+    "OK": 115351,
+    "OVERSHOOT": 257,
+    "STALE": 2051
+  }
+}

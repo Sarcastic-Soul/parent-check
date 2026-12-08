@@ -26,6 +26,8 @@ The two answers should agree: follow direct parents up and you should reach the 
 
 A check that reads the field alone cannot see any of this; one that only compares the two fields flags 4,754 companies. Parent Check explains 4,656 of them and leaves **98 for a person**, each with its path.
 
+**Why walk the graph at all?** Grouping companies by the ultimate-parent field gives a different member list than walking the chain for 6,396 of the register's 39,287 groups (16%): Morgan Stanley has 1,017 members by the field and 775 by chain, SoftBank Group 98 and 53. A bank adding up exposure by the field would put 4,758 companies in a group their chain does not reach, and miss 2,136 whose chain reaches a group they do not name. 26,298 checkable companies need two or more hops to settle, and 7,100 need three or more; the longest chain is 9 ([details, every number computed two ways](eval/flatfield/results.md)).
+
 **Are the 98 real?** We checked 40 of them, sampled across groups, against public sources (UK Companies House, company annual reports). For **26 of 40 (65%, 95% interval 50 to 78%) the sources show a real owner that GLEIF's chain is missing**. 1 claim was out of date, 3 were legitimate structures, and 10 we could not settle ([method, sources per row](eval/adjudication/results.md)). Some examples:
 
 - National Bank of Greece's 2025 annual report shows NBG Cyprus at 100% and Stopanska Banka at 94.64%. GLEIF removed both parent links between the November and December publishes, so 5 companies below them now point at a top owner their chain no longer reaches.
