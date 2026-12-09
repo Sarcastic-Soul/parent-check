@@ -5,7 +5,7 @@ Who really owns this company? Parent Check loads the global company-ownership re
 [![tests](https://github.com/Sarcastic-Soul/parent-check/actions/workflows/test.yml/badge.svg)](https://github.com/Sarcastic-Soul/parent-check/actions/workflows/test.yml)
 
 - **Try it in your browser, no install:** https://sarcastic-soul.github.io/parent-check/ (WebAssembly; nothing leaves your tab)
-- **Demo video (2 min):** `<YouTube link>`
+- **Demo video (2 min):** https://youtu.be/zqF0HDO_0rw
 - **The graph itself:** [`store/gleif.rl`](store/gleif.rl), one 16 MB file, committed
 
 ## Use case
